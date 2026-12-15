@@ -559,7 +559,7 @@
     #hero { min-height: auto; padding-bottom: 56px; padding-top: 110px;
       background: radial-gradient(ellipse at 80% 20%, var(--rose-pale) 0%, transparent 55%),
                   linear-gradient(160deg, var(--cream) 0%, var(--blush) 55%, var(--rose-pale) 100%); }
-    #hero .hero-inner { grid-template-columns: 1fr 1.08fr; gap: 40px; }
+    #hero .hero-inner { grid-template-columns: .85fr 1.3fr; gap: 32px; }
     .hero-script { display: block; font-family: 'Caveat', cursive; font-size: 1.7rem; color: var(--rose); margin-bottom: 6px; transform: rotate(-2deg); transform-origin: left; }
     #hero .hero-title { font-size: clamp(2.5rem, 5.2vw, 4.1rem); font-weight: 700; line-height: 1.08; margin-bottom: 22px; }
     #hero .hero-title span { display: block; color: var(--rose); }
@@ -576,18 +576,22 @@
     .hero-proof strong { display: block; font-size: .92rem; color: var(--text-dark); }
     .hero-proof span { font-size: .8rem; color: var(--text-light); }
 
-    .hero-collage { position: relative; aspect-ratio: 1 / .92; z-index: 1; }
-    .pol { position: absolute; margin: 0; background: #fff; padding: 9px 9px 9px; border-radius: 4px;
+    .hero-collage { position: relative; aspect-ratio: 1 / .9; z-index: 1; }
+    @media (min-width: 1200px) { .hero-collage { width: 112%; margin-right: -12%; } }
+    .pol { --pad: 9px; position: absolute; margin: 0; background: #fff; padding: var(--pad); border-radius: 4px;
       box-shadow: 0 14px 34px rgba(60,40,90,.18); transition: transform .35s ease, z-index 0s; cursor: pointer; }
     [data-theme="dark"] .pol { background: #2a2236; }
     .pol img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 2px; }
-    .pol-1 { left: 2%;  top: 0;    width: 45%; height: 50%; transform: rotate(-4deg); }
-    .pol-2 { right: 1%; top: 3%;   width: 46%; height: 47%; transform: rotate(3.5deg); }
-    .pol-3 { left: 7%;  bottom: 0; width: 42%; height: 46%; transform: rotate(2.5deg); }
-    .pol-4 { right: 4%; bottom: 2%; width: 44%; height: 45%; transform: rotate(-3deg); }
+    .pol img.pol-next { position: absolute; top: var(--pad); left: var(--pad); width: calc(100% - 2 * var(--pad)); height: calc(100% - 2 * var(--pad));
+      opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+    .pol img.pol-next.show { opacity: 1; }
+    .pol-1 { left: 0;   top: 0;    width: 48%; height: 51%; transform: rotate(-4deg); }
+    .pol-2 { right: 0;  top: 3%;   width: 49%; height: 48%; transform: rotate(3.5deg); }
+    .pol-3 { left: 4%;  bottom: 0; width: 46%; height: 47%; transform: rotate(2.5deg); }
+    .pol-4 { right: 2%; bottom: 2%; width: 47%; height: 46%; transform: rotate(-3deg); }
     .pol:hover { transform: rotate(0) scale(1.04); z-index: 3; }
     .pol figcaption { position: absolute; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 6px;
-      background: rgba(255,255,255,.95); color: var(--text-dark); font-size: .78rem; font-weight: 600;
+      background: rgba(255,255,255,.95); color: #2E2438; font-size: .82rem; font-weight: 600;
       padding: 6px 12px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
     .pol figcaption svg { width: 14px; height: 14px; fill: none; stroke: var(--rose); stroke-width: 2; }
     .pol-2 figcaption { left: auto; right: 18px; }
@@ -603,10 +607,10 @@
       #hero .hero-inner { grid-template-columns: 1fr; }
       .hero-script { transform-origin: center; }
       .hero-proof { justify-content: center; text-align: left; }
-      .hero-collage { max-width: 460px; width: 100%; margin: 10px auto 0; }
+      .hero-collage { max-width: 560px; width: 100%; margin: 10px auto 0; }
     }
     @media (max-width: 480px) {
-      .pol { padding: 6px; }
+      .pol { --pad: 6px; }
       .pol figcaption { left: 10px; bottom: 10px; font-size: .68rem; padding: 4px 9px; }
       .pol-2 figcaption { left: auto; right: 10px; }
       .hero-note { font-size: 1.05rem; padding: 10px 12px; left: 37%; }
@@ -2700,17 +2704,37 @@
       .then(rows => {
         const keys = { indumentaria: 'indument', tazas: 'taza', eventos: 'evento', souvenirs: 'souvenir' };
         const thumbs = [];
-        document.querySelectorAll('#heroCollage .pol').forEach(fig => {
+        const figs = [...document.querySelectorAll('#heroCollage .pol')];
+        figs.forEach(fig => {
           const k = keys[fig.dataset.cat];
-          const r = rows.find(p => (p.categoria || '').toLowerCase().includes(k) && (p.imagenes || []).length);
-          if (!r) return;
-          const src = normImgCarrusel(r.imagenes[0]);
-          fig.querySelector('img').src = src;
-          fig.querySelector('img').alt = r.nombre || '';
-          thumbs.push(src);
+          fig._srcs = rows.filter(p => (p.categoria || '').toLowerCase().includes(k) && (p.imagenes || []).length)
+                          .map(p => ({ src: normImgCarrusel(p.imagenes[0]), alt: p.nombre || '' }));
+          fig._i = 0;
+          if (!fig._srcs.length) return;
+          const img = fig.querySelector('img');
+          img.src = fig._srcs[0].src; img.alt = fig._srcs[0].alt;
+          thumbs.push(fig._srcs[0].src);
         });
         const t = document.querySelectorAll('#heroThumbs img');
         thumbs.forEach((src, i) => { if (t[i]) t[i].src = src; });
+        // Las fotos van cambiando de a una, con fundido suave
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        let turno = 0;
+        setInterval(() => {
+          if (document.hidden) return;
+          const fig = figs[turno++ % figs.length];
+          if (!fig._srcs || fig._srcs.length < 2 || fig.matches(':hover')) return;
+          fig._i = (fig._i + 1) % fig._srcs.length;
+          const sig = fig._srcs[fig._i];
+          const img = fig.querySelector('img:not(.pol-next)');
+          let next = fig.querySelector('img.pol-next');
+          if (!next) { next = document.createElement('img'); next.className = 'pol-next'; next.alt = ''; img.after(next); }
+          next.onload = () => {
+            next.classList.add('show');
+            setTimeout(() => { img.src = sig.src; img.alt = sig.alt; img.onload = () => next.classList.remove('show'); }, 1500);
+          };
+          next.src = sig.src;
+        }, 2500);
       })
       .catch(() => {});
 
