@@ -2471,8 +2471,7 @@
       window.open('https://wa.me/5493329336646?text=' + encodeURIComponent(txt), '_blank');
     };
 
-    // ── Google Sheets integration ──────────────────────────────────────────
-    const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTKEFFjROx1fK5nF9SoqqXkMVvsUSSWL_sK51fUGiAzBddjzfvPhK_Y-w5of6ccQb17-xpjsbWs1o5w/pub?output=csv';
+    // ── Catálogo (datos desde Supabase) ────────────────────────────────────
     const CAT_LABELS = {
       indumentaria:'Indumentaria', ropa:'Indumentaria',
       eventos:'Eventos & Fiestas',
@@ -2595,20 +2594,33 @@
       if (window.catRender) { if (window.catResetPage) window.catResetPage(); window.catRender(); }
     }
 
-    // Fetch from Sheet — if successful replaces static cards; if fails, static cards stay
-    fetch(SHEET_CSV + '&t=' + Date.now())
-      .then(r => { if (!r.ok) throw new Error('not ok'); return r.text(); })
-      .then(text => { const prods = parseCSV(text); if (prods.length) renderSheetProducts(prods); })
-      .catch(() => { /* sheet not published yet — static cards remain */ });
-    // ── end Google Sheets integration ──────────────────────────────────────
+    // ── Supabase: productos ──────────────────────────────────────────────
+    // La URL y la clave "publishable" son públicas por diseño: la seguridad la dan las reglas (RLS) de la base.
+    const SUPA_URL = 'https://fkhvyrhgpjvocvbifszw.supabase.co';
+    const SUPA_KEY = 'sb_publishable_n4M8L1Cw6rw0ROQzGALfeg_-zUN0283';
+    function supaGet(path) {
+      return fetch(SUPA_URL + '/rest/v1/' + path, { headers: { apikey: SUPA_KEY } })
+        .then(r => { if (!r.ok) throw new Error('supabase ' + r.status); return r.json(); });
+    }
+    // Si Supabase responde, reemplaza las tarjetas estáticas; si falla, quedan las estáticas.
+    supaGet('products?select=*&order=orden.asc,id.asc')
+      .then(rows => {
+        const prods = rows.map(r => ({
+          nombre: (r.nombre || '').trim(),
+          categoria: r.categoria || '',
+          descripcion: r.descripcion || '',
+          precio: r.precio || '',
+          stock: r.stock || '',
+          imagen_url: (r.imagenes || []).join('|'),
+          badge: r.badge || ''
+        })).filter(p => p.nombre);
+        if (prods.length) renderSheetProducts(prods);
+      })
+      .catch(() => { /* sin conexión a la base — quedan las tarjetas estáticas */ });
+    // ── end catálogo ──────────────────────────────────────
 
-    // ── Carrusel del inicio desde Google Sheets (hoja "carrusel") ───────────
-    // Lee una pestaña llamada "carrusel" con una columna "imagen".
-    // Si la hoja no existe o está vacía, quedan las imágenes por defecto del HTML.
-    const SHEET_ID = '1OotdapegeiGhj-UsV1rcKh-DyFQDdUXmshSt7F-YIlM';
-    const CARRUSEL_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
-      '/gviz/tq?tqx=out:csv&sheet=carrusel';
-
+    // ── Carrusel del inicio desde Supabase (tabla "carousel") ──────────────
+    // Si la tabla está vacía, el carrusel se oculta; si falla la conexión, quedan las imágenes por defecto del HTML.
     function normImgCarrusel(v) {
       let s = (v||'').trim().replace(/^"|"$/g,'').trim();
       if (!s) return '';
@@ -2634,23 +2646,13 @@
       if (typeof window.initHeroCarousel === 'function') window.initHeroCarousel();
     }
 
-    fetch(CARRUSEL_URL + '&t=' + Date.now())
-      .then(r => { if (!r.ok) throw new Error('not ok'); return r.text(); })
-      .then(text => {
-        const lines = text.trim().split(/\r?\n/);
-        if (lines.length < 2) return; // sin filas de datos
-        // detecta columna "imagen" (o usa la primera columna)
-        const headers = lines[0].split(',').map(h => h.replace(/^"|"$/g,'').trim().toLowerCase());
-        let col = headers.indexOf('imagen');
-        if (col === -1) col = headers.indexOf('imagen_url');
-        if (col === -1) col = 0;
-        const imgs = lines.slice(1)
-          .map(l => normImgCarrusel(l.split(',')[col]))
-          .filter(Boolean);
-        if (imgs.length) renderCarrusel(imgs);
+    supaGet('carousel?select=imagen&order=orden.asc,id.asc')
+      .then(rows => {
+        const imgs = rows.map(r => normImgCarrusel(r.imagen)).filter(Boolean);
+        renderCarrusel(imgs);
       })
-      .catch(() => { /* hoja carrusel no existe — quedan las imágenes por defecto */ });
-    // ── end carrusel Sheets ─────────────────────────────────────────────────
+      .catch(() => { /* sin conexión — quedan las imágenes por defecto */ });
+    // ── end carrusel ─────────────────────────────────────────────────
 
   </script>
 
