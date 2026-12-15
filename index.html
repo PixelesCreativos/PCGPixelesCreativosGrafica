@@ -2147,6 +2147,8 @@
   </div>
 
   <script>
+    // Escapa texto antes de insertarlo en HTML (evita que comillas o < rompan las tarjetas)
+    function pcgEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     // Navbar scroll
     const navbar = document.getElementById('navbar');
     const scrollTopBtn = document.getElementById('scrollTop');
@@ -2311,7 +2313,7 @@
       }
 
       function showImg(src, thumbEl) {
-        lbImg.innerHTML = `<img src="${src}" style="max-width:100%;max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:12px;display:block">`;
+        lbImg.innerHTML = `<img src="${pcgEsc(src)}" style="max-width:100%;max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:12px;display:block">`;
         document.querySelectorAll('.lightbox-thumb').forEach(t => t.classList.remove('active'));
         if (thumbEl) thumbEl.classList.add('active');
       }
@@ -2323,7 +2325,7 @@
       if (images.length > 1) {
         let lbCurrent = 0;
         lbImg.style.position = 'relative';
-        lbImg.innerHTML = `<img src="${images[0]}" style="max-width:100%;max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:12px;display:block">`;
+        lbImg.innerHTML = `<img src="${pcgEsc(images[0])}" style="max-width:100%;max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:12px;display:block">`;
         const dotsHtml = images.map((_,i) => `<button class="lightbox-dot${i===0?' active':''}" data-i="${i}"></button>`).join('');
         const gallery = document.createElement('div');
         gallery.id = 'lightboxGallery';
@@ -2343,7 +2345,7 @@
         lbImg.querySelectorAll('.lightbox-dot').forEach(d => d.addEventListener('click', e => { e.stopPropagation(); lbGo(+d.dataset.i); }));
       } else {
         lbImg.style.position = '';
-        if (images.length) lbImg.innerHTML = `<img src="${images[0]}" style="max-width:100%;max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:12px;display:block">`;
+        if (images.length) lbImg.innerHTML = `<img src="${pcgEsc(images[0])}" style="max-width:100%;max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:12px;display:block">`;
         else lbImg.textContent = '🎨';
       }
 
@@ -2544,21 +2546,21 @@
       const BADGE_MAP = { 'nuevo':'badge-nuevo', 'popular':'badge-popular', 'mas vendido':'badge-mas-vendido', 'más vendido':'badge-mas-vendido', 'promocion':'badge-promocion', 'promoción':'badge-promocion', 'pdf':'badge-pdf', 'por cantidad':'badge-por-cantidad', 'por temporada':'badge-por-temporada', 'temporada':'badge-temporada' };
       const badgeKey = (p.badge||'').trim().toLowerCase();
       const badgeCls = BADGE_MAP[badgeKey] || 'badge-popular';
-      const badge = p.badge ? `<div class="product-badge ${badgeCls}">${p.badge}</div>` : '';
+      const badge = p.badge ? `<div class="product-badge ${badgeCls}">${pcgEsc(p.badge)}</div>` : '';
       const stockVal = (p.stock||'').trim().toLowerCase();
       const sinStock = stockVal.includes('sin');
       const porTemporada = stockVal.includes('temporada');
       const priceHtml = (p.precio||'').toLowerCase()==='consultar'
         ? '<span class="product-price consultar">💬 A consultar</span>'
-        : `<span class="product-price" style="font-weight:700">${p.precio}</span>`;
+        : `<span class="product-price" style="font-weight:700">${pcgEsc(p.precio)}</span>`;
       const waText = encodeURIComponent('Hola! Me interesa ' + p.nombre + ' 🌸');
       const imgHtml = imgSrc
-        ? `<img src="${imgSrc}" alt="${p.nombre}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">`
+        ? `<img src="${pcgEsc(imgSrc)}" alt="${pcgEsc(p.nombre)}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">`
         : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:var(--cream)">🎨</div>';
       const desc = (p.descripcion||'');
       const descPlain = desc.replace(/\\n/g,' ').replace(/\n/g,' ').replace(/\|/g,' ');
-      const imagesAttr = allImgs.length > 1 ? `data-images="${allImgs.join('|')}"` : '';
-      return { catKey, html: `<div class="product-card visible" data-category="${catKey}" data-name="${p.nombre}" data-desc="${desc}" data-price="${p.precio||''}" data-cat="${catLabel}" ${imagesAttr}>
+      const imagesAttr = allImgs.length > 1 ? `data-images="${pcgEsc(allImgs.join('|'))}"` : '';
+      return { catKey, html: `<div class="product-card visible" data-category="${pcgEsc(catKey)}" data-name="${pcgEsc(p.nombre)}" data-desc="${pcgEsc(desc)}" data-price="${pcgEsc(p.precio||'')}" data-cat="${pcgEsc(catLabel)}" ${imagesAttr}>
         <div class="product-img">${imgHtml}${badge}
           <div class="product-overlay">
             <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
@@ -2566,9 +2568,9 @@
           </div>
         </div>
         <div class="product-info">
-          <div class="product-cat">${catLabel}</div>
-          <h3 class="product-name">${p.nombre}</h3>
-          <p class="product-desc">${descPlain.length>70?descPlain.substring(0,70)+'…':descPlain}</p>
+          <div class="product-cat">${pcgEsc(catLabel)}</div>
+          <h3 class="product-name">${pcgEsc(p.nombre)}</h3>
+          <p class="product-desc">${pcgEsc(descPlain.length>70?descPlain.substring(0,70)+'…':descPlain)}</p>
           <div class="product-footer">
             ${priceHtml}
             <span class="product-stock ${sinStock?'stock-out':porTemporada?'stock-temporada':'stock-ok'}"><span class="stock-dot"></span>${sinStock?'Sin stock':porTemporada?'Por Temporada':'Disponible'}</span>
@@ -2639,7 +2641,7 @@
         return;
       }
       track.innerHTML = imgs.map((src, i) =>
-        `<div class="hero-carousel-slide${i===0?' active':''}"><img src="${src}" alt="PCG" onerror="this.closest('.hero-carousel-slide').style.display='none'"></div>`
+        `<div class="hero-carousel-slide${i===0?' active':''}"><img src="${pcgEsc(src)}" alt="PCG" onerror="this.closest('.hero-carousel-slide').style.display='none'"></div>`
       ).join('');
       if (carousel) carousel.style.display = '';
       // Reiniciar el carrusel para que tome la nueva cantidad de slides y regenere los puntitos
