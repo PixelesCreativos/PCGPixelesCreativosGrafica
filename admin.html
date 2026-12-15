@@ -81,7 +81,8 @@
   .mhead .hi{flex:1;min-width:220px}
   .mhead h2{font-size:1.5rem}
   .mhead p{margin:4px 0 0;color:var(--muted)}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
+  .stat.click{cursor:pointer;transition:border-color .12s}.stat.click:hover{border-color:var(--acc)}.stat.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-l)}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;box-shadow:var(--shadow)}
   .stat .k{color:var(--muted);font-size:.8rem;font-weight:500}
   .stat .n{font-size:1.65rem;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:4px}
@@ -98,6 +99,18 @@
   .seg button.on{background:linear-gradient(135deg,var(--acc-l),var(--rosa-l));color:var(--acc)}
   .chips{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
+  .chips.est{padding-top:6px;align-items:center}.chips .lbl{flex:none;font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+  .chip.w{color:var(--warn)}.chip.w.on{color:#fff}
+  .probs{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}.pill.warn{background:#FEF3C7;color:#92400E}
+  .catrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .catrow:last-child{border-bottom:0}.catrow.off .cn{opacity:.5}
+  .catrow .em{width:40px;height:40px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:1.2rem}
+  .catrow .cn b{display:block;font-weight:600}.catrow .cn small{color:var(--muted);font-size:.78rem}
+  .catrow input{max-width:260px}.catrow .em input{width:40px;text-align:center;padding:6px 2px}
+  .catadd{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line);align-items:center}
+  .catadd input{flex:1;min-width:180px;max-width:320px}.catadd input.e{flex:none;width:64px;min-width:0;text-align:center}
+  .catmove{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted)}
+  .catmove select{max-width:240px}
   .chip{flex:none;border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:6px;font-weight:500;font-size:.82rem;cursor:pointer;color:var(--muted);white-space:nowrap}
   .chip:hover{border-color:var(--acc);color:var(--acc)}
   .chip.on{background:var(--grad);border-color:transparent;color:#fff}
@@ -128,12 +141,19 @@
   .ra{display:flex;gap:2px;align-items:center;justify-content:flex-end}
 
   /* tarjetas */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;padding:6px 10px 12px}
+  .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:6px 10px 12px}
+  @media(max-width:1250px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+  .pcard .probs{padding:0 12px 4px}
+  .pcard .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px}
+  .pcard .meta .st{font-size:.75rem}
   .pcard{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
   .pcard.off .pimg img{filter:grayscale(1);opacity:.45}
   .pimg{position:relative;aspect-ratio:1/1;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--muted)}
   .pimg svg.i{width:34px;height:34px;stroke-width:1.4}
-  .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .pimg{overflow:hidden}
+  .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .tag{position:absolute;top:8px;left:8px;background:var(--grad);color:#fff;font-size:.68rem;font-weight:600;padding:3px 8px;border-radius:4px}
   .tag.off{left:auto;right:8px;background:var(--bad);color:#fff}
   .tag.n{left:auto;right:8px;top:auto;bottom:8px;background:rgba(0,0,0,.6);color:#fff}
@@ -141,7 +161,7 @@
   .pbody b{font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .pbody small{color:var(--muted);display:block;font-size:.78rem;margin-top:2px}
   .pbody .pr{margin-top:4px}
-  .pact{display:flex;gap:2px;padding:6px 8px 10px;align-items:center}
+  .pact{display:flex;gap:2px;padding:6px 8px 10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:6px}
   .pact .btn{margin-right:auto}
 
   /* carrusel */
@@ -212,6 +232,7 @@
     .side .user{border:0;margin:0;padding:0 0 0 4px}.side .user .t{display:none}
     .main{padding:18px 14px 90px}
     .stats{grid-template-columns:repeat(2,1fr)}
+    .catrow{grid-template-columns:40px minmax(0,1fr) auto}.catrow .st{display:none}
     .fab{display:inline-flex}#newProd{display:none}
     .lhead{display:none}
     .lrow{grid-template-columns:minmax(0,1fr) auto;gap:8px}
@@ -245,6 +266,7 @@
     <div class="brand"><div class="mark">PCG</div><div><b>Pixeles Creativos</b><small>Panel de administración</small></div></div>
     <div class="navt">Catálogo</div>
     <button class="nav on" data-tab="prods"><svg class="i" data-ic="box"></svg>Productos</button>
+    <button class="nav" data-tab="cats"><svg class="i" data-ic="tag"></svg>Categorías</button>
     <button class="nav" data-tab="car"><svg class="i" data-ic="image"></svg>Carrusel</button>
     <div class="navt">Herramientas</div>
     <a class="nav" href="./" target="_blank" rel="noopener"><svg class="i" data-ic="globe"></svg>Ver sitio</a>
@@ -264,8 +286,9 @@
       <div class="stats">
         <div class="stat"><div class="k">Total de productos</div><div class="n" id="stT">0</div></div>
         <div class="stat"><div class="k">Visibles en el sitio</div><div class="n" id="stV">0</div></div>
-        <div class="stat"><div class="k">Ocultos</div><div class="n" id="stO">0</div></div>
-        <div class="stat"><div class="k">Sin precio</div><div class="n" id="stP">0</div></div>
+        <div class="stat click" data-f="ocultos" title="Ver ocultos"><div class="k">Ocultos</div><div class="n" id="stO">0</div></div>
+        <div class="stat click" data-f="sinprecio" title="Ver sin precio"><div class="k">Sin precio</div><div class="n" id="stP">0</div></div>
+        <div class="stat click" data-f="problemas" title="Ver productos con errores"><div class="k">Con errores</div><div class="n" id="stE">0</div></div>
       </div>
       <div class="panel">
         <div class="phead">
@@ -274,8 +297,23 @@
           <div class="seg"><button id="vList" title="Lista"><svg class="i" data-ic="list"></svg></button><button id="vGrid" title="Tarjetas"><svg class="i" data-ic="grid"></svg></button></div>
         </div>
         <div class="chips" id="chips"></div>
+        <div class="chips est" id="est"></div>
         <div class="count" id="count"></div>
         <div class="pbodywrap" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section id="tab-cats" class="hidden">
+      <div class="panel">
+        <div class="phead"><h3>Categorías del catálogo</h3></div>
+        <div class="hint" style="margin:0;padding:12px 16px;border-bottom:1px solid var(--line)">Son los botones para filtrar en la tienda. El emoji aparece al lado del nombre. Una categoría oculta no se muestra en la tienda, y sus productos tampoco.</div>
+        <form class="catadd" id="catAdd">
+          <input type="text" class="e" id="cEmoji" maxlength="4" placeholder="🙂" aria-label="Emoji">
+          <input type="text" id="cNombre" maxlength="40" placeholder="Nombre de la nueva categoría" aria-label="Nombre" required>
+          <button class="btn" type="submit"><svg class="i" data-ic="plus"></svg>Agregar</button>
+        </form>
+        <div id="catList"></div>
       </div>
     </section>
 
@@ -351,12 +389,13 @@
   const SUPA_KEY='sb_publishable_n4M8L1Cw6rw0ROQzGALfeg_-zUN0283';
   const BUCKET='productos';
   const SITE='https://pixelescreativos.com.ar/';
-  const CATN=['Indumentaria','Eventos & Fiestas','Bodas y Aniversarios','Tags y Stickers','Accesorios','Souvenirs','Fotos y Cuadros','Escolar','Tazas','Plantillas'];
+  let CATN=['Indumentaria','Eventos & Fiestas','Bodas y Aniversarios','Tags y Stickers','Accesorios','Souvenirs','Fotos y Cuadros','Escolar','Tazas','Plantillas'];
+  let cats=[], catsOk=false, fest='', catEdit=null, catDel=null;
   const sb=supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
   const $=id=>document.getElementById(id);
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let products=[], carousel=[], editing=null, formImgs=[], formCat=CATN[0], fcat='', view='list';
-  try{view=localStorage.getItem('pcgview')||'list'}catch(e){}
+  let products=[], carousel=[], editing=null, formImgs=[], formCat=CATN[0], fcat='', view='grid';
+  try{view=localStorage.getItem('pcgview2')||'grid'}catch(e){view='grid'}
 
   /* íconos lineales */
   const P={plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/>',
@@ -374,7 +413,8 @@
     download:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
     upload:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
     logout:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>',
-    close:'<path d="M18 6L6 18M6 6l12 12"/>'};
+    close:'<path d="M18 6L6 18M6 6l12 12"/>',
+    tag:'<path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><path d="M7 7h.01"/>'};
   const ic=n=>'<svg class="i" viewBox="0 0 24 24">'+(P[n]||'')+'</svg>';
   function paintIcons(root){(root||document).querySelectorAll('svg[data-ic]').forEach(s=>{s.setAttribute('viewBox','0 0 24 24');s.innerHTML=P[s.dataset.ic]||'';s.removeAttribute('data-ic')})}
   paintIcons();
@@ -390,6 +430,7 @@
   async function showApp(user){
     $('login').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=user.email;$('av').textContent=(user.email||'P')[0].toUpperCase();
     $('grid').innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+    await loadCats();
     await Promise.all([loadProducts(),loadCarousel()]);
   }
   $('loginForm').addEventListener('submit',async e=>{
@@ -404,9 +445,10 @@
 
   document.querySelectorAll('.nav[data-tab]').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.nav[data-tab]').forEach(x=>x.classList.toggle('on',x===b));
-    const p=b.dataset.tab==='prods';
-    $('tab-prods').classList.toggle('hidden',!p);$('tab-car').classList.toggle('hidden',p);
-    $('ttl').textContent=p?'Productos':'Carrusel';$('newProd').classList.toggle('hidden',!p);
+    const t=b.dataset.tab, p=t==='prods';
+    ['prods','cats','car'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t));
+    $('ttl').textContent={prods:'Productos',cats:'Categorías',car:'Carrusel'}[t];$('newProd').classList.toggle('hidden',!p);
+    if(t==='cats')renderCatList();
     $('sub').style.display=p?'':'none';$('fab').style.display=p?'':'none';
   }));
 
@@ -414,10 +456,45 @@
   async function loadProducts(){
     const {data,error}=await sb.from('products').select('*').order('orden',{ascending:true}).order('id',{ascending:true});
     if(error){toast('No se pudieron cargar los productos',true);return}
-    products=data;renderStats();renderChips();renderGrid();
+    products=data;renderStats();renderChips();renderEst();renderGrid();checkImages();
+  }
+  /* problemas de cada producto (para encontrar errores) */
+  function probs(p){
+    const r=[];
+    if(!(p.precio||'').trim())r.push('Sin precio');
+    if(!(p.imagenes||[]).length)r.push('Sin foto');
+    if(p._broken)r.push('Foto rota');
+    if(!(p.descripcion||'').trim())r.push('Sin descripción');
+    if(!CATN.includes(canonCat(p.categoria)))r.push('Categoría inexistente');
+    return r;
+  }
+  const FEST=[['','Todos'],['visibles','Visibles'],['ocultos','Ocultos'],['problemas','Con errores',1],['sinprecio','Sin precio',1],['sinfoto','Sin foto',1],['fotorota','Foto rota',1],['sindesc','Sin descripción',1],['sincat','Categoría inexistente',1],['sinstock','Sin stock']];
+  function estOk(p,f){
+    switch(f){
+      case 'visibles':return p.visible; case 'ocultos':return !p.visible;
+      case 'problemas':return probs(p).length>0; case 'sinprecio':return !(p.precio||'').trim();
+      case 'sinfoto':return !(p.imagenes||[]).length; case 'fotorota':return !!p._broken;
+      case 'sindesc':return !(p.descripcion||'').trim(); case 'sincat':return !CATN.includes(canonCat(p.categoria));
+      case 'sinstock':return /sin/i.test(p.stock||''); default:return true;
+    }
+  }
+  function renderEst(){
+    $('est').innerHTML='<span class="lbl">Estado</span>'+FEST.map(([k,t,w])=>{const n=products.filter(p=>estOk(p,k)).length;
+      if(w&&!n&&fest!==k)return '';
+      return `<button type="button" class="chip ${w?'w':''} ${fest===k?'on':''}" data-f="${k}">${t} · ${n}</button>`}).join('');
+    document.querySelectorAll('.stat.click').forEach(x=>x.classList.toggle('on',x.dataset.f===fest&&fest!==''));
+  }
+  function setEst(f){fest=(fest===f&&f!=='')?'':f;renderEst();renderGrid()}
+  $('est').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setEst(b.dataset.f)});
+  document.querySelectorAll('.stat.click').forEach(x=>x.addEventListener('click',()=>{setEst(x.dataset.f);$('est').scrollIntoView({behavior:'smooth',block:'center'})}));
+  /* revisa en segundo plano que las fotos carguen */
+  function checkImages(){
+    let pend=0;const done=()=>{if(--pend===0){renderStats();renderEst();renderGrid()}};
+    products.forEach(p=>{p._broken=false;(p.imagenes||[]).forEach(n=>{pend++;const im=new Image();im.onload=done;im.onerror=()=>{p._broken=true;done()};im.src=imgUrl(n)})});
   }
   function renderStats(){
     const vis=products.filter(p=>p.visible).length, off=products.length-vis, np=products.filter(p=>!(p.precio||'').trim()).length;
+    const ne=products.filter(p=>probs(p).length).length;$('stE').textContent=ne;$('stE').className='n'+(ne?' bad':'');
     $('stT').textContent=products.length;$('stV').textContent=vis;
     $('stO').textContent=off;$('stO').className='n'+(off?' warn':'');
     $('stP').textContent=np;$('stP').className='n'+(np?' warn':'');
@@ -430,7 +507,7 @@
   }
   $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fcat=b.dataset.c;renderChips();renderGrid()});
   $('q').addEventListener('input',renderGrid);
-  function setView(v){view=v;try{localStorage.setItem('pcgview',v)}catch(e){}renderGrid()}
+  function setView(v){view=v;try{localStorage.setItem('pcgview2',v)}catch(e){}renderGrid()}
   $('vList').addEventListener('click',()=>setView('list'));$('vGrid').addEventListener('click',()=>setView('grid'));
 
   function cardHtml(p){
@@ -438,29 +515,30 @@
     const price=p.precio?`<div class="pr">${esc(p.precio)}</div>`:'<div class="pr none">Sin precio</div>';
     return `<div class="pimg">${t?`<img loading="lazy" src="${esc(t)}" alt="" onerror="this.remove()">`:ic('image')}
         ${p.badge?`<span class="tag">${esc(p.badge)}</span>`:''}${p.visible?'':'<span class="tag off">Oculto</span>'}${nimg>1?`<span class="tag n">${nimg} fotos</span>`:''}</div>
-      <div class="pbody"><b>${esc(p.nombre||'Nombre del producto')}</b><small>${esc(canonCat(p.categoria))}</small>${price}</div>`;
+      <div class="pbody"><b>${esc(p.nombre||'Nombre del producto')}</b><small>${esc(canonCat(p.categoria))}</small><div class="meta">${price}${p.id?(p.visible?'<span class="st ok">Visible</span>':'<span class="st off">Oculto</span>'):''}</div></div>`;
   }
   function renderGrid(){
     $('vList').classList.toggle('on',view==='list');$('vGrid').classList.toggle('on',view==='grid');
     const q=$('q').value.trim().toLowerCase();
-    const list=products.filter(p=>(!fcat||canonCat(p.categoria)===fcat)&&(!q||(p.nombre||'').toLowerCase().includes(q)));
-    const canMove=!fcat&&!q;
+    const list=products.filter(p=>(!fcat||canonCat(p.categoria)===fcat)&&estOk(p,fest)&&(!q||(p.nombre||'').toLowerCase().includes(q)));
+    const canMove=!fcat&&!q&&!fest;
     $('count').textContent=list.length===products.length?products.length+' productos':list.length+' de '+products.length+' productos';
     const box=$('grid');
-    if(!list.length){box.innerHTML=`<div class="empty">${ic('box')}<b>${products.length?'Sin resultados':'Todavía no hay productos'}</b>${products.length?'Probá con otro término o categoría.':'Usá “Nuevo producto” para empezar.'}</div>`;return}
+    if(!list.length){box.innerHTML=`<div class="empty">${ic('box')}<b>${products.length?'Sin resultados':'Todavía no hay productos'}</b>${products.length?'Probá con otro término, categoría o estado.':'Usá “Nuevo producto” para empezar.'}</div>`;return}
     const mv=canMove?`<button class="icon" data-a="up" title="Mover antes">${ic('up')}</button><button class="icon" data-a="down" title="Mover después">${ic('down')}</button>`:'';
     if(view==='grid'){
-      box.innerHTML='<div class="grid">'+list.map(p=>`<div class="pcard ${p.visible?'':'off'}" data-id="${p.id}">${cardHtml(p)}
-        <div class="pact"><button class="btn ghost sm" data-a="edit">${ic('edit')}Editar</button>
+      box.innerHTML='<div class="grid">'+list.map(p=>{const r=probs(p);return `<div class="pcard ${p.visible?'':'off'}" data-id="${p.id}">${cardHtml(p)}
+        ${(rr=>rr.length?'<div class="probs">'+rr.map(x=>'<span class="pill warn">'+x+'</span>').join('')+'</div>':'')(r.filter(x=>x!=='Sin precio'))}
+        <div class="pact"><button class="btn ghost sm" data-a="edit">${ic('edit')}Editar</button>${mv}
         <button class="icon" data-a="dup" title="Duplicar">${ic('copy')}</button>
         <button class="icon" data-a="vis" title="${p.visible?'Ocultar':'Mostrar'}">${ic(p.visible?'eye':'eyeoff')}</button>
-        <button class="icon del" data-a="del" title="Borrar">${ic('trash')}</button></div></div>`).join('')+'</div>';
+        <button class="icon del" data-a="del" title="Borrar">${ic('trash')}</button></div></div>`}).join('')+'</div>';
     }else{
       box.innerHTML='<div class="lhead"><div>Producto</div><div>Categoría</div><div>Precio</div><div>Estado</div><div style="width:200px;text-align:right">Acciones</div></div>'+
         list.map(p=>{const t=imgUrl((p.imagenes||[])[0]);
           return `<div class="lrow ${p.visible?'':'off'}" data-id="${p.id}">
             <div class="nm">${t?`<img class="thumb" loading="lazy" src="${esc(t)}" alt="" onerror="this.outerHTML='<div class=&quot;thumb&quot;>${ic('image').replace(/"/g,'&quot;')}</div>'">`:`<div class="thumb">${ic('image')}</div>`}
-              <div style="min-width:0"><b>${esc(p.nombre)}</b><small>${esc(canonCat(p.categoria))}${p.precio?' · '+esc(p.precio):' · sin precio'}</small></div></div>
+              <div style="min-width:0"><b>${esc(p.nombre)}</b><small>${esc(canonCat(p.categoria))}${p.precio?' · '+esc(p.precio):' · sin precio'}</small>${(()=>{const r=probs(p);return r.length?'<div class="probs">'+r.map(x=>'<span class="pill warn">'+x+'</span>').join('')+'</div>':''})()}</div></div>
             <div class="c-cat">${esc(canonCat(p.categoria))}${p.badge?` <span class="pill bdg">${esc(p.badge)}</span>`:''}</div>
             <div class="c-pr pr ${p.precio?'':'none'}">${p.precio?esc(p.precio):'Sin precio'}</div>
             <div class="c-st">${p.visible?'<span class="st ok">Visible</span>':'<span class="st off">Oculto</span>'}</div>
@@ -476,11 +554,11 @@
     const id=+row.dataset.id;const p=products.find(x=>x.id===id);if(!p)return;const a=b.dataset.a;
     if(a==='edit')openModal(p);
     else if(a==='dup')openModal({...p,id:null,nombre:p.nombre+' (copia)',_dup:true});
-    else if(a==='vis'){const {error}=await sb.from('products').update({visible:!p.visible}).eq('id',id);if(error)return toast('No se pudo guardar',true);p.visible=!p.visible;renderStats();renderGrid();toast(p.visible?'El producto ahora es visible en el sitio':'El producto quedó oculto')}
+    else if(a==='vis'){const {error}=await sb.from('products').update({visible:!p.visible}).eq('id',id);if(error)return toast('No se pudo guardar',true);p.visible=!p.visible;renderStats();renderEst();renderGrid();toast(p.visible?'El producto ahora es visible en el sitio':'El producto quedó oculto')}
     else if(a==='del'){
       if(!confirm('¿Eliminar "'+p.nombre+'" definitivamente?\n\nSi solo querés sacarlo del sitio, usá la opción Ocultar.'))return;
       const {error}=await sb.from('products').delete().eq('id',id);if(error)return toast('No se pudo eliminar',true);
-      removeStored(p.imagenes||[]);products=products.filter(x=>x.id!==id);renderStats();renderChips();renderGrid();toast('Producto eliminado');
+      removeStored(p.imagenes||[]);products=products.filter(x=>x.id!==id);renderStats();renderChips();renderEst();renderGrid();toast('Producto eliminado');
     } else if(a==='up'||a==='down') await move(products,p,a==='up'?-1:1,'products',()=>renderGrid());
   });
   async function move(arr,item,dir,table,after){
@@ -616,6 +694,75 @@
       toast('Carrusel actualizado');
     }catch(err){toast('Error: '+err.message,true)}
     $('addCar').disabled=false;
+  });
+
+
+  /* ---------- categorías ---------- */
+  async function loadCats(){
+    const {data,error}=await sb.from('categories').select('*').order('orden',{ascending:true}).order('id',{ascending:true});
+    if(error){catsOk=false;return}
+    catsOk=true;cats=data;if(cats.length)CATN=cats.map(c=>c.nombre);
+  }
+  const nCat=c=>products.filter(p=>canonCat(p.categoria)===c).length;
+  function renderCatList(){
+    if(!catsOk){$('catList').innerHTML=`<div class="empty">${ic('tag')}<b>Falta crear la tabla de categorías</b>Hay que crear la tabla "categories" en Supabase.</div>`;$('catAdd').style.display='none';return}
+    $('catAdd').style.display='';
+    $('catList').innerHTML=cats.map(c=>{const n=nCat(c.nombre);
+      if(catEdit===c.id)return `<div class="catrow" data-id="${c.id}"><div class="em"><input type="text" id="ceE" maxlength="4" value="${esc(c.icono)}"></div>
+        <div class="cn"><input type="text" id="ceN" maxlength="40" value="${esc(c.nombre)}"></div><span></span>
+        <button class="btn sm" data-a="save">Guardar</button><button class="btn ghost sm" data-a="cancel">Cancelar</button></div>`;
+      const mv=catDel===c.id?`<div class="catmove">Tiene ${n} producto${n===1?'':'s'}. Pasalos a
+        <select id="cmTo">${cats.filter(x=>x.id!==c.id).map(x=>`<option>${esc(x.nombre)}</option>`).join('')}</select>
+        <button class="btn sm" data-a="movedel">Mover y borrar</button><button class="btn ghost sm" data-a="cancel">Cancelar</button></div>`:'';
+      return `<div class="catrow ${c.visible?'':'off'}" data-id="${c.id}"><div class="em">${esc(c.icono)||ic('tag')}</div>
+        <div class="cn"><b>${esc(c.nombre)}</b><small>${n} producto${n===1?'':'s'}</small></div>
+        ${c.visible?'<span class="st ok">Visible</span>':'<span class="st off">Oculta</span>'}
+        <div class="ra"><button class="icon" data-a="up" title="Subir">${ic('up')}</button><button class="icon" data-a="down" title="Bajar">${ic('down')}</button></div>
+        <div class="ra"><button class="icon" data-a="edit" title="Cambiar nombre o emoji">${ic('edit')}</button>
+          <button class="icon" data-a="vis" title="${c.visible?'Ocultar en la tienda':'Mostrar en la tienda'}">${ic(c.visible?'eye':'eyeoff')}</button>
+          <button class="icon del" data-a="del" title="Eliminar">${ic('trash')}</button></div>${mv}</div>`}).join('')
+      ||`<div class="empty">${ic('tag')}<b>No hay categorías</b>Agregá la primera con el formulario de arriba.</div>`;
+  }
+  function catsChanged(){CATN=cats.map(c=>c.nombre);renderCatList();renderChips();renderEst();renderStats();renderGrid()}
+  async function moveProds(from,to){
+    const ids=products.filter(p=>canonCat(p.categoria)===from).map(p=>p.id);if(!ids.length)return true;
+    const {error}=await sb.from('products').update({categoria:to}).in('id',ids);if(error){toast('No se pudieron actualizar los productos',true);return false}
+    products.forEach(p=>{if(ids.includes(p.id))p.categoria=to});return true;
+  }
+  $('catAdd').addEventListener('submit',async e=>{
+    e.preventDefault();const nombre=$('cNombre').value.trim().replace(/\s+/g,' '),icono=$('cEmoji').value.trim();if(!nombre)return;
+    if(cats.some(c=>c.nombre.toLowerCase()===nombre.toLowerCase()))return toast('Esa categoría ya existe',true);
+    const orden=cats.length?Math.max(...cats.map(c=>c.orden||0))+1:1;
+    const {data,error}=await sb.from('categories').insert({nombre,icono,orden,visible:true}).select().single();
+    if(error)return toast('No se pudo agregar: '+error.message,true);
+    cats.push(data);$('cNombre').value='';$('cEmoji').value='';catsChanged();toast('Categoría agregada');
+  });
+  $('catList').addEventListener('click',async e=>{
+    const b=e.target.closest('button');if(!b)return;const row=b.closest('.catrow');if(!row)return;
+    const c=cats.find(x=>x.id===+row.dataset.id);const a=b.dataset.a;if(!c)return;
+    if(a==='edit'){catEdit=c.id;catDel=null;renderCatList();$('ceN').focus()}
+    else if(a==='cancel'){catEdit=null;catDel=null;renderCatList()}
+    else if(a==='save'){
+      const nombre=$('ceN').value.trim().replace(/\s+/g,' '),icono=$('ceE').value.trim();if(!nombre)return toast('Escribí un nombre',true);
+      if(cats.some(x=>x.id!==c.id&&x.nombre.toLowerCase()===nombre.toLowerCase()))return toast('Ya hay una categoría con ese nombre',true);
+      const old=c.nombre;
+      const {error}=await sb.from('categories').update({nombre,icono}).eq('id',c.id);if(error)return toast('No se pudo guardar',true);
+      if(old!==nombre&&!(await moveProds(old,nombre)))return;
+      c.nombre=nombre;c.icono=icono;catEdit=null;catsChanged();toast('Categoría actualizada');
+    }
+    else if(a==='vis'){const {error}=await sb.from('categories').update({visible:!c.visible}).eq('id',c.id);if(error)return toast('No se pudo guardar',true);c.visible=!c.visible;renderCatList();toast(c.visible?'La categoría se muestra en la tienda':'La categoría y sus productos quedaron ocultos en la tienda')}
+    else if(a==='up'||a==='down')await move(cats,c,a==='up'?-1:1,'categories',catsChanged);
+    else if(a==='del'){
+      if(nCat(c.nombre)>0){catDel=c.id;catEdit=null;renderCatList();return}
+      if(!confirm('¿Eliminar la categoría "'+c.nombre+'"?'))return;
+      const {error}=await sb.from('categories').delete().eq('id',c.id);if(error)return toast('No se pudo eliminar',true);
+      cats=cats.filter(x=>x.id!==c.id);catsChanged();toast('Categoría eliminada');
+    }
+    else if(a==='movedel'){
+      const to=$('cmTo').value;if(!(await moveProds(c.nombre,to)))return;
+      const {error}=await sb.from('categories').delete().eq('id',c.id);if(error)return toast('No se pudo eliminar',true);
+      cats=cats.filter(x=>x.id!==c.id);catDel=null;catsChanged();toast('Productos movidos a "'+to+'" y categoría eliminada');
+    }
   });
 
   /* ---------- respaldo ---------- */

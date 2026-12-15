@@ -2343,6 +2343,7 @@
 
     // Exponer para que la carga del Sheet pueda re-renderizar
     window.catRender = catRender;
+    window.catSetFilter = f => { catFilter = f; catPage = 0; catRender(); };
     // Re-render al rotar el celular o cambiar el tamaño de ventana (para adaptarse a móvil/escritorio)
     let _catResizeTimer;
     window.addEventListener('resize', () => {
@@ -2669,9 +2670,38 @@
       return fetch(SUPA_URL + '/rest/v1/' + path, { headers: { apikey: SUPA_KEY } })
         .then(r => { if (!r.ok) throw new Error('supabase ' + r.status); return r.json(); });
     }
+    // Clave de categoría (misma que usan las tarjetas y los filtros)
+    const CAT_KEYS = { 'ropa':'indumentaria','indumentaria':'indumentaria','eventos':'eventos','eventos & fiestas':'eventos','eventos y fiestas':'eventos','fiestas':'eventos',
+      'bodas':'bodas','bodas y aniversarios':'bodas','bodas & aniversarios':'bodas','aniversarios':'bodas','stickers':'stickers','tags y stickers':'stickers','tags & stickers':'stickers','tags':'stickers',
+      'accesorios':'accesorios','souvenirs':'souvenirs','cuadros':'cuadros','fotos y cuadros':'cuadros','fotos & cuadros':'cuadros','fotos':'cuadros',
+      'escolar':'escolar','tazas':'tazas','taza':'tazas','plantillas':'plantillas','plantilla':'plantillas' };
+    function pcgCatKey(n) { const k = (n || '').trim().toLowerCase(); return CAT_KEYS[k] || k; }
+
+    // Botones de filtro desde la tabla "categories" (se editan en el panel)
+    function renderFiltros(cats) {
+      const bar = document.querySelector('.filter-bar');
+      if (!bar) return;
+      const lista = cats.filter(c => c.visible && pcgCatKey(c.nombre) !== 'plantillas');
+      bar.innerHTML = '<button class="filter-btn active" data-filter="all">Todos</button>' +
+        lista.map(c => `<button class="filter-btn" data-filter="${pcgEsc(pcgCatKey(c.nombre))}">${c.icono ? pcgEsc(c.icono) + ' ' : ''}${pcgEsc(c.nombre)}</button>`).join('');
+      bar.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (window.catSetFilter) window.catSetFilter(btn.dataset.filter);
+      }));
+    }
+
     // Si Supabase responde, reemplaza las tarjetas estáticas; si falla, quedan las estáticas.
-    supaGet('products?select=*&order=orden.asc,id.asc')
-      .then(rows => {
+    Promise.all([
+      supaGet('products?select=*&order=orden.asc,id.asc'),
+      supaGet('categories?select=nombre,icono,visible&order=orden.asc,id.asc').catch(() => null)
+    ])
+      .then(([rows, cats]) => {
+        let ocultas = new Set();
+        if (cats && cats.length) {
+          renderFiltros(cats);
+          ocultas = new Set(cats.filter(c => !c.visible).map(c => pcgCatKey(c.nombre)));
+        }
         const prods = rows.map(r => ({
           nombre: (r.nombre || '').trim(),
           categoria: r.categoria || '',
@@ -2680,7 +2710,7 @@
           stock: r.stock || '',
           imagen_url: (r.imagenes || []).join('|'),
           badge: r.badge || ''
-        })).filter(p => p.nombre);
+        })).filter(p => p.nombre && !ocultas.has(pcgCatKey(p.categoria)));
         if (prods.length) renderSheetProducts(prods);
       })
       .catch(() => { /* sin conexión a la base — quedan las tarjetas estáticas */ });
