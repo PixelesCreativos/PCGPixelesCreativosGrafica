@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232E2438'/%3E%3Ctext x='10' y='44' font-size='22' font-weight='900' fill='%23FFFFFF' font-family='Arial,sans-serif'%3EP%3C/text%3E%3Cg transform='translate(23,20) scale(0.55)'%3E%3Cpath d='M34,31 A15,15 0 0 1 27,38' stroke='%23FF5722' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27,38 A15,15 0 0 1 17,38' stroke='%23FFC107' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M17,38 A15,15 0 0 1 9,32' stroke='%238BC34A' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M9,32 A15,15 0 0 1 6,23' stroke='%234CAF50' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6,23 A15,15 0 0 1 9,14' stroke='%2300BCD4' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M9,14 A15,15 0 0 1 17,8' stroke='%232196F3' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M17,8 A15,15 0 0 1 27,8' stroke='%239C27B0' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27,8 A15,15 0 0 1 34,15' stroke='%23E91E63' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3Ctext x='44' y='44' font-size='22' font-weight='900' fill='%23FFFFFF' font-family='Arial,sans-serif'%3EG%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
 
   
   <style>
@@ -556,51 +556,60 @@
     }
 
     /* ── Inicio estilo collage ───────────────────────── */
-    #hero { min-height: auto; padding-bottom: 48px; }
-    #hero .hero-inner { gap: 48px; }
-    .hero-eyebrow-text { display: inline-block; margin-bottom: 18px; }
-    .btn-dark { background: var(--text-dark); color: var(--cream); }
+    #hero { min-height: auto; padding-bottom: 56px; padding-top: 110px;
+      background: radial-gradient(ellipse at 80% 20%, var(--rose-pale) 0%, transparent 55%),
+                  linear-gradient(160deg, var(--cream) 0%, var(--blush) 55%, var(--rose-pale) 100%); }
+    #hero .hero-inner { grid-template-columns: 1fr 1.08fr; gap: 40px; }
+    .hero-script { display: block; font-family: 'Caveat', cursive; font-size: 1.7rem; color: var(--rose); margin-bottom: 6px; transform: rotate(-2deg); transform-origin: left; }
+    #hero .hero-title { font-size: clamp(2.5rem, 5.2vw, 4.1rem); font-weight: 700; line-height: 1.08; margin-bottom: 22px; }
+    #hero .hero-title span { display: block; color: var(--rose); }
+    #hero .hero-desc { font-size: 1.05rem; margin-bottom: 30px; }
+    .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-dark { background: var(--text-dark); color: var(--cream); box-shadow: 0 8px 22px rgba(46,36,56,.22); }
     .btn-dark:hover { background: var(--rose); color: #fff; transform: translateY(-2px); }
-    .hero-collage {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
-      padding: 10px; position: relative; z-index: 1;
-    }
-    .hc-item {
-      margin: 0; background: #fff; padding: 8px; border-radius: 6px;
-      box-shadow: 0 10px 30px var(--shadow);
-      aspect-ratio: 1 / 1; transition: transform .35s ease;
-    }
-    [data-theme="dark"] .hc-item { background: var(--cream-dark); }
-    .hc-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; display: block; }
-    .hc-1 { transform: rotate(-3deg); }
-    .hc-2 { transform: rotate(2.5deg) translateY(14px); }
-    .hc-3 { transform: rotate(2deg) translateY(-6px); }
-    .hc-4 { transform: rotate(-2.5deg) translateY(8px); }
-    .hc-item:hover { transform: rotate(0) scale(1.03); z-index: 2; }
-    .hero-cats {
-      margin-top: 48px; display: grid; grid-template-columns: repeat(10, 1fr);
-      background: var(--cream); border: 1px solid var(--rose-pale); border-radius: 10px;
-      box-shadow: 0 6px 24px var(--shadow); position: relative; z-index: 1;
-    }
-    .hero-cat {
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      padding: 18px 6px; background: none; border: 0; cursor: pointer;
-      font-family: 'Poppins', sans-serif; font-size: 0.78rem; color: var(--text-mid);
-      transition: color .2s, background .2s;
-    }
-    .hero-cat + .hero-cat { border-left: 1px solid var(--rose-pale); }
-    .hero-cat svg { width: 26px; height: 26px; fill: none; stroke: var(--rose); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .hero-cat:hover { color: var(--rose); background: var(--rose-pale); }
+    .btn-soft { background: var(--cream); color: var(--rose); border: 1.5px solid var(--rose-light); }
+    .btn-soft:hover { background: var(--rose-pale); transform: translateY(-2px); }
+    .hero-proof { display: flex; align-items: center; gap: 14px; margin-top: 34px; }
+    .hp-thumbs { display: flex; }
+    .hp-thumbs img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 3px solid var(--cream); margin-left: -12px; box-shadow: 0 2px 8px var(--shadow); }
+    .hp-thumbs img:first-child { margin-left: 0; }
+    .hero-proof strong { display: block; font-size: .92rem; color: var(--text-dark); }
+    .hero-proof span { font-size: .8rem; color: var(--text-light); }
+
+    .hero-collage { position: relative; aspect-ratio: 1 / .92; z-index: 1; }
+    .pol { position: absolute; margin: 0; background: #fff; padding: 9px 9px 9px; border-radius: 4px;
+      box-shadow: 0 14px 34px rgba(60,40,90,.18); transition: transform .35s ease, z-index 0s; cursor: pointer; }
+    [data-theme="dark"] .pol { background: #2a2236; }
+    .pol img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 2px; }
+    .pol-1 { left: 2%;  top: 0;    width: 45%; height: 50%; transform: rotate(-4deg); }
+    .pol-2 { right: 1%; top: 3%;   width: 46%; height: 47%; transform: rotate(3.5deg); }
+    .pol-3 { left: 7%;  bottom: 0; width: 42%; height: 46%; transform: rotate(2.5deg); }
+    .pol-4 { right: 4%; bottom: 2%; width: 44%; height: 45%; transform: rotate(-3deg); }
+    .pol:hover { transform: rotate(0) scale(1.04); z-index: 3; }
+    .pol figcaption { position: absolute; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.95); color: var(--text-dark); font-size: .78rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+    .pol figcaption svg { width: 14px; height: 14px; fill: none; stroke: var(--rose); stroke-width: 2; }
+    .pol-2 figcaption { left: auto; right: 18px; }
+    .tape { position: absolute; top: -12px; left: 50%; width: 80px; height: 24px; transform: translateX(-50%) rotate(-4deg);
+      background: rgba(195,174,222,.75); z-index: 2; }
+    .hero-note { position: absolute; left: 41%; top: 43%; z-index: 2; transform: rotate(-7deg);
+      background: var(--rose-pale); color: var(--text-dark); font-family: 'Caveat', cursive; font-size: 1.35rem;
+      line-height: 1.15; padding: 16px 18px; box-shadow: 0 8px 20px rgba(60,40,90,.18); pointer-events: none; }
+    .hero-note::before { content: ''; position: absolute; top: -9px; left: 50%; width: 46px; height: 16px;
+      transform: translateX(-50%) rotate(3deg); background: rgba(255,255,255,.6); }
+
     @media (max-width: 900px) {
-      .hero-collage { max-width: 420px; margin: 0 auto; }
-      .hero-cats { grid-template-columns: repeat(5, 1fr); }
-      .hero-cat:nth-child(6) { border-left: 0; }
-      .hero-cat:nth-child(n+6) { border-top: 1px solid var(--rose-pale); }
+      #hero .hero-inner { grid-template-columns: 1fr; }
+      .hero-script { transform-origin: center; }
+      .hero-proof { justify-content: center; text-align: left; }
+      .hero-collage { max-width: 460px; width: 100%; margin: 10px auto 0; }
     }
     @media (max-width: 480px) {
-      .hero-collage { gap: 12px; }
-      .hero-cat { font-size: 0.68rem; padding: 14px 2px; }
-      .hero-cat svg { width: 22px; height: 22px; }
+      .pol { padding: 6px; }
+      .pol figcaption { left: 10px; bottom: 10px; font-size: .68rem; padding: 4px 9px; }
+      .pol-2 figcaption { left: auto; right: 10px; }
+      .hero-note { font-size: 1.05rem; padding: 10px 12px; left: 37%; }
     }
 
     /* ═══════════════════════════════════════════
@@ -1452,41 +1461,43 @@
       <div class="container">
         <div class="hero-inner">
           <div class="hero-content">
-            <span class="hero-eyebrow-text fade-up">Diseño y personalización</span>
-            <h1 class="hero-title fade-up delay-1">Productos personalizados<br><em>con tu idea</em></h1>
+            <span class="hero-script fade-up">hecho a pedido</span>
+            <h1 class="hero-title fade-up delay-1">Productos personalizados <span>con tu idea</span></h1>
             <p class="hero-desc fade-up delay-2">
               Indumentaria, tazas, stickers, souvenirs y cuadros diseñados a medida,
               para regalar o para tu evento.
             </p>
             <div class="hero-cta fade-up delay-3">
-              <a href="#productos" class="btn btn-dark">Ver productos</a>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Vi%20tu%20web%20y%20quiero%20consultar%20sobre%20tus%20productos" target="_blank" rel="noopener" class="btn btn-outline">Pedir por WhatsApp</a>
+              <a href="#productos" class="btn btn-dark">Ver productos
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Vi%20tu%20web%20y%20quiero%20consultar%20sobre%20tus%20productos" target="_blank" rel="noopener" class="btn btn-soft">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg>Pedir por WhatsApp</a>
             </div>
-            <div class="hero-stats fade-up delay-4">
-              <div><div class="stat-num">+70</div><div class="stat-label">Productos</div></div>
-              <div><div class="stat-num">10</div><div class="stat-label">Categorías</div></div>
-              <div><div class="stat-num">100%</div><div class="stat-label">Personalizable</div></div>
+            <div class="hero-proof fade-up delay-4">
+              <div class="hp-thumbs" id="heroThumbs"><img src="Imagenes/6a2dca45-6ecc-416b-8d98-a9730307235c.jpg" alt=""><img src="Imagenes/TazaPelear.jpeg" alt=""><img src="Imagenes/Centrosdemesaglobo0.png" alt=""><img src="Imagenes/PizarraTOYSTORY.jpeg" alt=""></div>
+              <div><strong>Más de 70 diseños</strong><span>Envíos a todo el país</span></div>
             </div>
           </div>
           <div class="hero-collage fade-up delay-2" id="heroCollage">
-            <figure class="hc-item hc-1"><img src="Imagenes/1c6b4cc7-5c0e-4710-af53-50fa9f690135.jpg" alt="Producto PCG" loading="eager" onerror="this.closest('figure').style.visibility='hidden'"></figure>
-            <figure class="hc-item hc-2"><img src="Imagenes/tazadegeminis1.jpg" alt="Producto PCG" loading="eager" onerror="this.closest('figure').style.visibility='hidden'"></figure>
-            <figure class="hc-item hc-3"><img src="Imagenes/ac76bc3e-2a0f-45ad-bec4-c52ba1b977df.jpg" alt="Producto PCG" loading="eager" onerror="this.closest('figure').style.visibility='hidden'"></figure>
-            <figure class="hc-item hc-4"><img src="Imagenes/accff16f-8bea-46a1-8573-e3d8aa6941d8.jpg" alt="Producto PCG" loading="eager" onerror="this.closest('figure').style.visibility='hidden'"></figure>
+            <figure class="pol pol-1" data-cat="indumentaria">
+              <img src="Imagenes/6a2dca45-6ecc-416b-8d98-a9730307235c.jpg" alt="Indumentaria personalizados PCG" onerror="this.closest('figure').style.visibility='hidden'">
+              <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Indumentaria</span></figcaption>
+            </figure>
+            <figure class="pol pol-2" data-cat="tazas"><span class="tape"></span>
+              <img src="Imagenes/TazaPelear.jpeg" alt="Tazas personalizados PCG" onerror="this.closest('figure').style.visibility='hidden'">
+              <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Tazas</span></figcaption>
+            </figure>
+            <figure class="pol pol-3" data-cat="eventos">
+              <img src="Imagenes/Centrosdemesaglobo0.png" alt="Eventos personalizados PCG" onerror="this.closest('figure').style.visibility='hidden'">
+              <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Eventos</span></figcaption>
+            </figure>
+            <figure class="pol pol-4" data-cat="souvenirs">
+              <img src="Imagenes/PizarraTOYSTORY.jpeg" alt="Souvenirs personalizados PCG" onerror="this.closest('figure').style.visibility='hidden'">
+              <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Souvenirs</span></figcaption>
+            </figure>
+            <div class="hero-note">tu idea,<br>nuestro diseño</div>
           </div>
         </div>
-        <nav class="hero-cats fade-up delay-3" aria-label="Categorías">
-          <button type="button" class="hero-cat" data-cat="indumentaria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3a4 4 0 0 1-8 0Z"/></svg><span>Indumentaria</span></button>
-          <button type="button" class="hero-cat" data-cat="tazas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2"/></svg><span>Tazas</span></button>
-          <button type="button" class="hero-cat" data-cat="eventos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 9 9l6 6Z"/><path d="M14 4v2M19 9h2M17 6l1.5-1.5"/></svg><span>Eventos</span></button>
-          <button type="button" class="hero-cat" data-cat="bodas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="m10 4 2 3 2-3"/></svg><span>Bodas</span></button>
-          <button type="button" class="hero-cat" data-cat="stickers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v9l-7 7H4Z"/><path d="M13 20v-7h7"/></svg><span>Stickers</span></button>
-          <button type="button" class="hero-cat" data-cat="souvenirs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8C10 4 6 5 7.5 8M12 8c2-4 6-3 4.5 0"/></svg><span>Souvenirs</span></button>
-          <button type="button" class="hero-cat" data-cat="accesorios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1 12H6Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg><span>Accesorios</span></button>
-          <button type="button" class="hero-cat" data-cat="cuadros"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><span>Cuadros</span></button>
-          <button type="button" class="hero-cat" data-cat="escolar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4Z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6Z"/></svg><span>Escolar</span></button>
-          <button type="button" class="hero-cat" data-cat="plantillas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Plantillas</span></button>
-        </nav>
       </div>
     </div>
   </section>
@@ -2682,12 +2693,26 @@
       return s;
     }
 
-    // Collage del inicio: usa las primeras 4 imágenes de la tabla "carousel" (se editan desde el panel)
-    function renderCarrusel(imgs) {
-      const box = document.getElementById('heroCollage');
-      if (!box || imgs.length < 4) return;
-      box.querySelectorAll('.hc-item img').forEach((img, i) => { img.src = imgs[i]; });
-    }
+    function renderCarrusel(imgs) { /* el inicio ya no usa carrusel */ }
+
+    // Collage del inicio: primer producto con foto de cada categoría (respeta el orden del panel)
+    supaGet('products?select=nombre,categoria,imagenes&order=orden.asc,id.asc')
+      .then(rows => {
+        const keys = { indumentaria: 'indument', tazas: 'taza', eventos: 'evento', souvenirs: 'souvenir' };
+        const thumbs = [];
+        document.querySelectorAll('#heroCollage .pol').forEach(fig => {
+          const k = keys[fig.dataset.cat];
+          const r = rows.find(p => (p.categoria || '').toLowerCase().includes(k) && (p.imagenes || []).length);
+          if (!r) return;
+          const src = normImgCarrusel(r.imagenes[0]);
+          fig.querySelector('img').src = src;
+          fig.querySelector('img').alt = r.nombre || '';
+          thumbs.push(src);
+        });
+        const t = document.querySelectorAll('#heroThumbs img');
+        thumbs.forEach((src, i) => { if (t[i]) t[i].src = src; });
+      })
+      .catch(() => {});
 
     supaGet('carousel?select=imagen&order=orden.asc,id.asc')
       .then(rows => {
@@ -2697,14 +2722,14 @@
       .catch(() => { /* sin conexión — quedan las imágenes por defecto */ });
     // ── end carrusel ─────────────────────────────────────────────────
 
-    // Categorías del inicio: filtran el catálogo y bajan a Productos
-    document.querySelectorAll('.hero-cat').forEach(b => b.addEventListener('click', () => {
-      const k = b.dataset.cat;
+    // Fotos del inicio: filtran el catálogo y bajan a Productos
+    function heroIrCategoria(k) {
       if (k === 'plantillas') { document.getElementById('plantillas').scrollIntoView({behavior:'smooth'}); return; }
       const f = document.querySelector('.filter-btn[data-filter="' + k + '"]');
       if (f) f.click();
       document.getElementById('productos').scrollIntoView({behavior:'smooth'});
-    }));
+    }
+    document.querySelectorAll('#heroCollage .pol').forEach(b => b.addEventListener('click', () => heroIrCategoria(b.dataset.cat)));
 
   </script>
 
