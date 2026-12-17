@@ -1420,6 +1420,20 @@
     .scroll-top.visible { opacity: 1; pointer-events: auto; }
     .scroll-top:hover { background: var(--rose); color: #fff; transform: translateY(-3px); }
 
+
+    /* Ubicación del local (dentro de Contacto) */
+    .local-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: stretch; margin-top: 72px; padding: 28px; background: var(--white); border-radius: var(--radius-lg); box-shadow: 0 4px 20px var(--shadow); }
+    .local-info { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .local-title { font-size: clamp(1.4rem, 3vw, 1.9rem); color: var(--text-dark); margin: 4px 0 14px; }
+    .local-dir { color: var(--text-dark); font-weight: 600; line-height: 1.6; }
+    .local-hora { color: var(--text-mid); font-size: .9rem; margin-top: 6px; }
+    .local-acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .local-btn-sec { background: var(--rose-pale); color: var(--text-dark); text-decoration: none; }
+    .local-btn-sec:hover { background: var(--rose-light); }
+    .local-mapa { min-height: 320px; border-radius: var(--radius); overflow: hidden; background: var(--cream-dark); }
+    .local-mapa iframe { width: 100%; height: 100%; min-height: 320px; border: 0; display: block; }
+    [data-theme="dark"] .local-mapa iframe { filter: invert(.9) hue-rotate(180deg) saturate(.7); }
+    @media (max-width: 900px) { .local-grid { grid-template-columns: 1fr; gap: 24px; padding: 20px; margin-top: 48px; } .local-mapa, .local-mapa iframe { min-height: 280px; } }
     /* ═══════════════════════════════════════════
        FECHAS ESPECIALES (se eligen en el panel, pestaña "Fechas especiales")
     ═══════════════════════════════════════════ */
@@ -2185,6 +2199,24 @@
           </div>
         </div>
       </div>
+
+      <!-- Ubicación del local -->
+      <div class="local-grid fade-up">
+        <div class="local-info">
+          <span class="section-tag">Ubicación</span>
+          <h3 class="local-title">Visitá la papelería</h3>
+          <p class="local-dir">Aristóbulo del Valle 228<br>San Pedro, Provincia de Buenos Aires</p>
+          <p class="local-hora">Lunes a viernes · 9 a 20hs</p>
+          <div class="local-acciones">
+            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Arist%C3%B3bulo%20del%20Valle%20228%2C%20San%20Pedro%2C%20Buenos%20Aires" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn local-btn-sec" href="https://wa.me/5493329336646?text=Hola!%20Quiero%20pasar%20por%20la%20papeler%C3%ADa" target="_blank" rel="noopener">Avisame que paso</a>
+          </div>
+        </div>
+        <div class="local-mapa">
+          <iframe title="Mapa: Aristóbulo del Valle 228, San Pedro" src="https://www.google.com/maps?q=Arist%C3%B3bulo%20del%20Valle%20228%2C%20B2930%20San%20Pedro%2C%20Provincia%20de%20Buenos%20Aires&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Pixeles Creativos Gráfica","url":"https://pixelescreativos.com.ar/","telephone":"+5493329336646","address":{"@type":"PostalAddress","streetAddress":"Aristóbulo del Valle 228","addressLocality":"San Pedro","postalCode":"B2930","addressRegion":"Provincia de Buenos Aires","addressCountry":"AR"}}</script>
     </div>
   </section>
 
