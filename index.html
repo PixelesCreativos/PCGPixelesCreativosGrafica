@@ -2695,6 +2695,53 @@
     #productos .productos-header .section-sub { font-size: .95rem; line-height: 1.5; max-width: 88ch; margin: 0; }
     @media (max-width: 700px) { :root section#productos { padding-top: 56px; } #productos .productos-header .section-sub { font-size: .9rem; } }
 
+    /* ── Visitá la papelería + reseñas en Google ── */
+    .local-dir, .local-hora { display: flex; gap: 10px; align-items: flex-start; }
+    .local-dir svg, .local-hora svg { flex: none; width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: #E0177A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .resenas {
+      position: relative; margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 40%); align-items: end;
+      background: #141214; color: #fff; border: 2.5px solid #141414; border-radius: 18px; overflow: hidden;
+      box-shadow: 8px 8px 0 #E0177A, 0 22px 40px rgba(20,20,20,.25);
+    }
+    .resenas::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background: radial-gradient(circle at 12% 0%, rgba(255,46,147,.35), transparent 42%), radial-gradient(circle at 70% 110%, rgba(30,155,240,.3), transparent 45%); }
+    .resenas-txt { position: relative; padding: 36px 0 34px 40px; }
+    .resenas-eyebrow { margin: 0 0 6px; font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #FFD21F; }
+    .resenas-h { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.05; color: #fff; text-wrap: balance; }
+    .resenas-h span { font-style: italic; color: #FF4FA8; }
+    .resenas-estrellas { display: inline-flex; gap: 6px; margin: 18px 0 12px; text-decoration: none; }
+    .resenas-estrellas span { display: block; width: clamp(40px, 5vw, 56px); height: clamp(40px, 5vw, 56px); transition: transform .25s var(--salida); }
+    .resenas-estrellas svg { width: 100%; height: 100%; fill: #FFD21F; stroke: #141414; stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 3px 0 #B8860B); transition: fill .15s; }
+    .resenas-estrellas:hover span { transform: translateY(-3px) rotate(-6deg) scale(1.08); }
+    .resenas-estrellas span:hover ~ span svg { fill: #3a3640; filter: none; }
+    .resenas-estrellas span:hover ~ span { transform: none; }
+    .resenas-estrellas:focus-visible { outline: 3px solid #FFD21F; outline-offset: 6px; border-radius: 8px; }
+    .resenas.in .resenas-estrellas span { animation: estrellaPop .6s var(--salida) calc(var(--i) * .1s) backwards; }
+    @keyframes estrellaPop { from { transform: scale(0) rotate(-40deg); opacity: 0; } }
+    .resenas-p { margin: 0 0 16px; max-width: 46ch; color: #E9E6EF; font-size: 1rem; line-height: 1.55; }
+    .resenas-pasos { list-style: none; counter-reset: paso; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .resenas-pasos li { counter-increment: paso; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); font-size: .85rem; color: #fff; }
+    .resenas-pasos li::before { content: counter(paso); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #FFD21F; color: #141414; font-weight: 800; font-size: .78rem; }
+    .resenas-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    .resenas-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; background: #E0177A; color: #fff; font-weight: 800; font-size: 1.05rem; text-decoration: none;
+      border: 2.5px solid #fff; box-shadow: 4px 4px 0 #FFD21F; transition: transform .2s var(--salida), box-shadow .2s var(--salida); }
+    .resenas-btn svg { width: 20px; height: 20px; fill: #FFD21F; }
+    .resenas-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #FFD21F; }
+    .resenas-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #FFD21F; }
+    .resenas-ver { color: #fff; font-weight: 600; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.4); }
+    .resenas-ver:hover { text-decoration-color: #FF4FA8; }
+    .resenas-mica { position: relative; margin: 0; align-self: end; }
+    .resenas-mica img { display: block; width: 100%; max-width: 440px; margin-left: auto; height: auto; -webkit-mask-image: radial-gradient(ellipse 62% 80% at 58% 80%, #000 48%, transparent 100%); mask-image: radial-gradient(ellipse 62% 80% at 58% 80%, #000 48%, transparent 100%); }
+    .resenas-globo { position: absolute; left: 4%; top: 8%; padding: 8px 14px; border-radius: 16px 16px 16px 4px; background: #fff; color: #141414; font-family: var(--f-display); font-weight: 800; font-size: .95rem; rotate: -6deg; box-shadow: 3px 3px 0 #E0177A; }
+    @media (max-width: 860px) {
+      .resenas { grid-template-columns: 1fr; box-shadow: 5px 5px 0 #E0177A, 0 16px 30px rgba(20,20,20,.22); }
+      .resenas-txt { padding: 28px 22px 8px; }
+      .resenas-mica { width: min(300px, 80%); justify-self: end; margin-top: -6px; }
+      .resenas-acciones { flex-direction: column; align-items: stretch; text-align: center; }
+      .resenas-btn { justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { .resenas.in .resenas-estrellas span { animation: none; } }
+
     /* fondos de sección (los que estaban elegidos en el panel, ahora fijos) */
     :root:not([data-theme="dark"]) section#productos { background: #F1E8FF; }
     :root:not([data-theme="dark"]) section#envios, :root:not([data-theme="dark"]) section#contacto { background: #C7A6F2; }
@@ -2883,23 +2930,41 @@
         <article class="duo-card local-card fade-up delay-1">
           <div class="duo-body">
             <h3 class="duo-title">Visitá la papelería</h3>
-            <p class="local-dir">Aristóbulo del Valle 228<br>San Pedro, Provincia de Buenos Aires</p>
-            <p class="local-hora">Lunes a sábado · 9 a 21 hs</p>
+            <p class="local-dir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Aristóbulo del Valle 228<br>San Pedro, Provincia de Buenos Aires</span></p>
+            <p class="local-hora"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Lunes a sábado · 9 a 21 hs</span></p>
             <div class="local-acciones">
             <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Arist%C3%B3bulo%20del%20Valle%20228%2C%20San%20Pedro&amp;destination_place_id=ChIJhc0nFwAjupURBzUPqXWQFMk" target="_blank" rel="noopener">Cómo llegar</a>
             <a class="btn local-btn-sec" href="https://wa.me/5493329336646?text=Hola!%20Quiero%20pasar%20por%20la%20papeler%C3%ADa" target="_blank" rel="noopener">Avisame que paso</a>
             </div>
-            <a class="resena-cta" href="https://search.google.com/local/writereview?placeid=ChIJhc0nFwAjupURBzUPqXWQFMk" target="_blank" rel="noopener">
-              <span class="resena-stars" aria-hidden="true">★★★★★</span>
-              <span><b>¿Ya compraste? Dejanos tu reseña en Google</b><small>Nos ayuda muchísimo a que más gente nos encuentre 💜</small></span>
-            </a>
-            <a class="resena-ver" href="https://www.google.com/maps/place/?q=place_id:ChIJhc0nFwAjupURBzUPqXWQFMk" target="_blank" rel="noopener">Ver Pixeles Creativos en Google Maps →</a>
           </div>
           <div class="local-mapa">
             <iframe title="Mapa: Aristóbulo del Valle 228, San Pedro" src="https://www.google.com/maps?q=Pixelescreativos%2C%20Arist%C3%B3bulo%20del%20Valle%20228%2C%20San%20Pedro%2C%20Buenos%20Aires&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
         </article>
       </div>
+
+      <!-- Reseñas en Google -->
+      <section class="resenas" aria-labelledby="resenas-titulo">
+        <div class="resenas-txt">
+          <p class="resenas-eyebrow">Tu opinión suma muchísimo</p>
+          <h3 class="resenas-h" id="resenas-titulo">¿Ya compraste en PCG? <span>Contalo en Google</span></h3>
+          <a class="resenas-estrellas" href="https://search.google.com/local/writereview?placeid=ChIJhc0nFwAjupURBzUPqXWQFMk" target="_blank" rel="noopener" aria-label="Dejar una reseña en Google"><span style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></a>
+          <p class="resenas-p">Soy un emprendimiento chico de San Pedro y cada reseña hace que más gente me encuentre. Te lleva menos de un minuto.</p>
+          <ol class="resenas-pasos">
+            <li>Tocá las estrellas</li>
+            <li>Elegí tu puntaje</li>
+            <li>Contá qué te llevaste</li>
+          </ol>
+          <div class="resenas-acciones">
+            <a class="resenas-btn" href="https://search.google.com/local/writereview?placeid=ChIJhc0nFwAjupURBzUPqXWQFMk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>Dejar mi reseña en Google</a>
+            <a class="resenas-ver" href="https://www.google.com/maps/place/?q=place_id:ChIJhc0nFwAjupURBzUPqXWQFMk" target="_blank" rel="noopener">Ver las reseñas →</a>
+          </div>
+        </div>
+        <figure class="resenas-mica" aria-hidden="true">
+          <img src="Imagenes/mica-ideas.jpg" width="312" height="266" alt="" loading="lazy">
+          <figcaption class="resenas-globo">¡Gracias por sumar! 💜</figcaption>
+        </figure>
+      </section>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Pixeles Creativos Gráfica", "alternateName": "Pixelescreativos", "url": "https://pixelescreativos.com.ar/", "telephone": "+5493329336646", "priceRange": "$$", "image": "https://pixelescreativos.com.ar/Imagenes/mica-pcg.jpg", "address": {"@type": "PostalAddress", "streetAddress": "Aristóbulo del Valle 228", "addressLocality": "San Pedro", "postalCode": "B2930", "addressRegion": "Provincia de Buenos Aires", "addressCountry": "AR"}, "geo": {"@type": "GeoCoordinates", "latitude": -33.69168, "longitude": -59.68386}, "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJhc0nFwAjupURBzUPqXWQFMk", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "21:00"}], "sameAs": ["https://www.instagram.com/pixelescreativos.g", "https://www.facebook.com/pixeles.creativos.grafica", "https://www.google.com/maps/place/?q=place_id:ChIJhc0nFwAjupURBzUPqXWQFMk"], "description": "Remeras estampadas y personalizadas con tu diseño, con envío a todo el país. En San Pedro (Bs. As.) también tazas, stickers y souvenirs: Aristóbulo del Valle 228.", "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Remeras estampadas personalizadas"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Buzos personalizados"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Tazas personalizadas"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Stickers y etiquetas"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Souvenirs para eventos"}}]}</script>
     </div>
   </section>
@@ -3558,6 +3623,13 @@
       if (b) servFiltrar(b.dataset.cat, true);
     });
 
+    // Reseñas: las estrellas aparecen una por una cuando la banda entra en pantalla
+    (function () {
+      const r = document.querySelector('.resenas');
+      if (!r || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { r.classList.add('in'); io.disconnect(); } }), { threshold: .4 });
+      io.observe(r);
+    })();
     // Si Supabase responde, reemplaza las tarjetas estáticas; si falla, quedan las estáticas.
     Promise.all([
       supaGet('products?select=*&order=orden.asc,id.asc'),
