@@ -1572,8 +1572,8 @@
   <!-- PRODUCTOS -->
   <section id="productos">
     <div class="container">
-      <div class="servicios" id="servicios">
-        <h2 class="serv-titulo">Nuestros<br>servicios</h2>
+      <div class="servicios" id="servicios" hidden>
+        <h2 class="serv-titulo">Nuestros<br>servicios<small>Tocá uno para ver solo eso</small></h2>
         <nav class="serv-lista" id="catTira" aria-label="Categorías de productos"></nav>
       </div>
       <div class="productos-header">
@@ -1843,6 +1843,7 @@
         <span class="cat-pageinfo" id="catPageInfo">1 / 1</span>
         <button class="cat-arrow" id="catNext" aria-label="Siguiente">›</button>
       </div>
+      <div class="serv-vacio" id="servVacio" hidden></div>
       <div class="catalog-empty" id="catalogEmpty" style="display:none">No hay productos en esta categoría todavía</div>
       <ul class="garantias" aria-label="Cómo trabajamos">
         <li><span class="g-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><div><b>Remeras a todo el país</b><small>Correo Argentino o Andreani</small></div></li>
@@ -2491,6 +2492,15 @@
     #navbar .logo-img-dark { display: block; }
     :root #navbar .logo-name, :root #navbar .logo-name span { color: #fff; }
     :root #navbar .nav-links a { color: #fff; }
+    @media (min-width: 901px) {
+      :root #navbar .nav-links { gap: 10px; }
+      :root #navbar .nav-links a { display: inline-block; padding: 6px 15px; background: #000; border: 2px solid #fff; border-radius: 999px; box-shadow: 2px 3px 0 #E0177A; transition: background .2s, transform .2s var(--salida); }
+      :root #navbar .nav-links a::after { display: none; }
+      :root #navbar .nav-links a:hover { background: #E0177A; transform: translateY(-2px); }
+      :root #navbar .logo { background: #000; padding: 6px 16px 6px 10px; border: 2px solid #fff; border-radius: 16px; box-shadow: 3px 3px 0 #E0177A; }
+      :root #navbar .btn-primary { border: 2px solid #fff; box-shadow: 2px 3px 0 #000; }
+      :root #navbar .theme-btn { box-shadow: 2px 3px 0 #E0177A; }
+    }
     :root #navbar .nav-links a::after { background: #FF2E93; }
     :root #navbar .theme-btn { background: #1c1c1c; border-color: #fff; }
     :root #navbar .btn-primary { background: #E0177A; color: #fff; border-color: #E0177A; }
@@ -2532,10 +2542,10 @@
       margin-top: 1.2cqw; display: inline-flex; align-items: center; gap: .6cqw;
       padding: .6cqw 1.5cqw; border-radius: 999px; background: #111; color: #fff; text-decoration: none;
       font-family: var(--f-body); font-weight: 600; font-size: 1.02cqw; border: .12cqw solid #111;
-      box-shadow: 0 .6cqw 1.2cqw rgba(0,0,0,.22); transition: transform .25s var(--salida), background .2s;
+      box-shadow: .3cqw .35cqw 0 #FF2E93, 0 .8cqw 1.4cqw rgba(0,0,0,.25); transition: transform .25s var(--salida), background .2s;
     }
     .portada-btn svg { width: 1.4cqw; height: 1.4cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .portada-btn:hover { background: #E0177A; border-color: #E0177A; transform: translateY(-.2cqw); }
+    .portada-btn:hover { background: #E0177A; border-color: #E0177A; box-shadow: .3cqw .35cqw 0 #141414; transform: translateY(-.2cqw); }
     .portada-btn:active { transform: scale(.97); }
     @media (max-width: 900px) {
       :root #hero { padding-top: 64px; }
@@ -2559,6 +2569,9 @@
       font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: 1.55rem; line-height: 1.02; color: #111;
       background: #F3EEFB; border-radius: 14px; box-shadow: 0 6px 14px rgba(20,20,20,.08); position: relative;
     }
+    .serv-titulo small { display: block; margin-top: 8px; font-family: var(--f-body); font-style: normal; font-weight: 500; font-size: .72rem; line-height: 1.3; color: #5A5560; }
+    [data-theme="dark"] .serv-titulo small { color: #C9C3D4; }
+    .serv-titulo { flex-direction: column; align-items: flex-start; justify-content: center; padding-bottom: 26px; }
     .serv-titulo::after { content: ""; position: absolute; left: 20px; right: 34px; bottom: 14px; height: 4px; border-radius: 4px; background: #FF2E93; transform: rotate(-3deg); }
     [data-theme="dark"] .serv-titulo { background: #241B30; color: #fff; }
     .serv-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 12px; }
@@ -2568,15 +2581,36 @@
       border: 2px solid var(--b); border-radius: 14px; box-shadow: 0 6px 14px rgba(20,20,20,.07);
       transition: transform .25s var(--salida), box-shadow .25s var(--salida);
     }
-    .serv-item:nth-child(5n+2) { --b: #22B8E6; } .serv-item:nth-child(5n+3) { --b: #E36AB0; }
-    .serv-item:nth-child(5n+4) { --b: #9B6BE0; } .serv-item:nth-child(5n+5) { --b: #6CC08A; }
+    .serv-item:nth-child(5n+2) { --b: #FF2E93; } .serv-item:nth-child(5n+3) { --b: #1E9BF0; }
+    .serv-item:nth-child(5n+4) { --b: #D9479B; } .serv-item:nth-child(5n+5) { --b: #8B3FE0; } .serv-item:nth-child(5n+1) { --b: #2BA56A; }
+    button.serv-item { font: inherit; cursor: pointer; }
     .serv-item:hover { transform: translateY(-4px) rotate(-1.5deg); box-shadow: 0 12px 22px rgba(20,20,20,.14); }
+    .serv-item:focus-visible { outline: 3px solid #141414; outline-offset: 3px; }
+    .serv-item[aria-pressed="true"] { background: var(--b); color: #fff; box-shadow: 0 0 0 3px #141414, 0 10px 20px rgba(20,20,20,.18); transform: translateY(-3px); }
+    .serv-item[aria-pressed="true"] svg { stroke: #fff; }
+    .serv-todo { --b: #141414; }
+    .servicios[hidden], .serv-vacio[hidden], .estante[hidden] { display: none !important; }
+    /* una sola categoría elegida: se ven todos sus productos en grilla */
+    .estantes.filtrado .estante-fila { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; scroll-snap-type: none; row-gap: 34px; }
+    .estantes.filtrado .estante-flechas { display: none; }
+    @media (max-width: 1000px) { .estantes.filtrado .estante-fila { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .estantes.filtrado .estante-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; row-gap: 22px; } }
+    .serv-vacio { margin: 0 auto 40px; max-width: 560px; padding: 28px; text-align: center; background: #fff; border: var(--borde); border-radius: 16px; box-shadow: var(--papel); }
+    .serv-vacio p { margin: 0 0 16px; font-size: 1.05rem; color: #222; }
+    .serv-vacio .promo-btn { align-self: center; }
     .serv-item:active { transform: scale(.96); }
     .serv-item svg { width: 38px; height: 38px; fill: none; stroke: #111; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .serv-item span { font-size: .8rem; font-weight: 600; line-height: 1.2; }
-    .serv-mas { --b: #BDBDBD; }
+    .serv-item.serv-todo { --b: #141414; } .serv-item.serv-mas { --b: #BDBDBD; }
     .serv-mas svg { fill: #FFD21F; stroke: #111; }
-    @media (max-width: 700px) { .servicios { grid-template-columns: 1fr; margin: -10px 0 40px; } .serv-titulo { justify-self: start; font-size: 1.25rem; padding-bottom: 20px; } .serv-lista { grid-template-columns: repeat(3, 1fr); gap: 10px; } }
+    @media (max-width: 700px) {
+      .servicios { grid-template-columns: 1fr; margin: -10px 0 34px; }
+      .serv-titulo { justify-self: start; font-size: 1.25rem; padding-bottom: 22px; }
+      /* en el celu: una fila que se desliza */
+      .serv-lista { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; scroll-padding-inline: 20px; gap: 10px; margin: 0 -20px; padding: 6px 20px 12px; }
+      .serv-lista::-webkit-scrollbar { display: none; }
+      .serv-item { flex: 0 0 92px; scroll-snap-align: start; }
+    }
 
     /* ── Promos ── */
     :root section#promos { background: #fefefe url("Imagenes/promos-arte.jpg") center / 100% 100% no-repeat; padding: 40px 0; border-top: var(--borde); border-bottom: var(--borde); }
@@ -2618,6 +2652,32 @@
     .destaca-redes a:hover { background: #E0177A; }
     .destaca-redes svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     @media (max-width: 700px) { .destaca { background-image: none; } .destaca-sep { display: none; } .destaca-in { gap: 14px; } .destaca-logo { width: 120px; } }
+
+    /* ── Pinceladas, puntitos y corazones a los costados (como la portada) ── */
+    :root section#productos, :root section#envios, :root section#contacto { position: relative; isolation: isolate; overflow: clip; }
+    :root section#productos::before, :root section#envios::before, :root section#contacto::before,
+    :root section#productos::after, :root section#envios::after, :root section#contacto::after {
+      content: ""; position: absolute; top: 0; bottom: 0; z-index: -1; pointer-events: none;
+      width: clamp(0px, calc((100% - 1200px) / 2 + 60px), 300px);
+      background: url("Imagenes/deco-izq.svg") left top / 300px auto repeat-y;
+    }
+    :root section#productos::before, :root section#envios::before, :root section#contacto::before { left: 0; }
+    :root section#productos::after, :root section#envios::after, :root section#contacto::after { right: 0; background-image: url("Imagenes/deco-der.svg"); background-position: right top; }
+    :root section#envios::before, :root section#envios::after { background-position-y: -380px; }
+    :root section#contacto::before, :root section#contacto::after { background-position-y: -620px; }
+    [data-theme="dark"] section#productos::before, [data-theme="dark"] section#productos::after,
+    [data-theme="dark"] section#envios::before, [data-theme="dark"] section#envios::after,
+    [data-theme="dark"] section#contacto::before, [data-theme="dark"] section#contacto::after { opacity: .45; }
+    @media (max-width: 1259px) {
+      /* sin lugar a los costados: solo un detalle en la esquina */
+      :root section#productos::before, :root section#envios::before, :root section#contacto::before { display: none; }
+      :root section#productos::after, :root section#envios::after, :root section#contacto::after {
+        width: 150px; height: 240px; bottom: auto; opacity: .85; background-size: 150px auto; background-repeat: no-repeat; background-position: right -60px;
+      }
+    }
+    @media (max-width: 700px) {
+      :root section#productos::after, :root section#envios::after, :root section#contacto::after { width: 96px; height: 150px; background-size: 96px auto; background-position: right -38px; opacity: .7; }
+    }
 
     /* ── Rendimiento del catálogo ── */
     :root .product-card::after, :root .hero-content::before, :root .hero-content::after, :root .pol::before,
@@ -2861,6 +2921,7 @@
       </div>
     </div>
   </footer>
+  <script src="iconos.js"></script>
 
   <!-- WHATSAPP FLOAT -->
   <a href="https://wa.me/5493329336646?text=Hola!%20Vi%20tu%20web%20y%20quiero%20consultar%20sobre%20tus%20productos%20🌸" target="_blank" class="whatsapp-float">
@@ -3360,6 +3421,7 @@
           <div class="estante-fila">${g.cards.map(c => c.html).join('')}</div>
         </section>`).join('');
       renderTira(grupos);
+      servFiltrar(servSel);
       grid.querySelectorAll('.estante').forEach(est => {
         const fila = est.querySelector('.estante-fila');
         const flechas = () => {
@@ -3403,16 +3465,52 @@
     function renderFiltros(cats) {
       window._pcgCats = cats;
     }
-    // Nuestros servicios: un botón con dibujo por categoría; cada uno baja a su estante
-    const SERV_IC = {indumentaria:'<path d="M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c-.6 1.5-2 2.5-4 2.5S8.6 4.5 8 3z"/>',eventos:'<path d="M12 3a5 5 0 0 1 5 5c0 3.6-3 6.5-5 7-2-.5-5-3.4-5-7a5 5 0 0 1 5-5zM11 15h2l-1 2zM12 17c-1 1.5 1 2.5 0 4"/>',bodas:'<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2-2 2z"/>',stickers:'<path d="M5 3h14v10l-8 8H5zM11 21v-5a3 3 0 0 1 3-3h5"/><path d="M9 9h.01M15 9h.01M9.5 12.5c1.4 1 3.6 1 5 0"/>',accesorios:'<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>',souvenirs:'<path d="M4 9h16v4H4zM5 13h14v8H5zM12 9v12M12 9C10 9 8 8 8 6.5a2 2 0 0 1 4 0 2 2 0 0 1 4 0C16 8 14 9 12 9z"/>',cuadros:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',escolar:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',tazas:'<path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3"/>'};
-    const SERV_DEF = '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>';
+    // Nuestros servicios: un cuadro con dibujo por categoría del panel; al tocarlo se ve solo esa categoría
+    let servSel = 'all';
     function renderTira(grupos) {
       const tira = document.getElementById('catTira');
       if (!tira) return;
-      const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-      tira.innerHTML = grupos.map(g => `<a class="serv-item" href="#estante-${pcgEsc(g.key)}">${ic(SERV_IC[g.key] || SERV_DEF)}<span>${pcgEsc(g.nombre)}</span></a>`).join('')
-        + `<a class="serv-item serv-mas" href="https://wa.me/5493329336646?text=Hola!%20Quiero%20consultar%20por%20otro%20producto" target="_blank" rel="noopener">${ic(SERV_DEF)}<span>y mucho más…</span></a>`;
+      const lista = grupos.map(g => ({ key: g.key, nombre: g.nombre, icono: g.icono, n: g.cards.length }));
+      (window._pcgCats || []).forEach(c => {
+        const k = pcgCatKey(c.nombre);
+        if (c.visible === false || k === 'plantillas' || lista.some(x => x.key === k)) return;
+        lista.push({ key: k, nombre: c.nombre, icono: c.icono, n: 0 });
+      });
+      const ic = (i, n) => window.pcgIcono ? pcgIcono(i, n) : '';
+      const todo = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>';
+      tira.innerHTML = `<button type="button" class="serv-item serv-todo" data-cat="all" aria-pressed="true">${todo}<span>Ver todo</span></button>`
+        + lista.map(x => `<button type="button" class="serv-item" data-cat="${pcgEsc(x.key)}" data-nombre="${pcgEsc(x.nombre)}" aria-pressed="false">${ic(x.icono, x.nombre)}<span>${pcgEsc(x.nombre)}</span></button>`).join('')
+        + `<a class="serv-item serv-mas" href="https://wa.me/5493329336646?text=Hola!%20Quiero%20consultar%20por%20otro%20producto" target="_blank" rel="noopener">${ic('estrella')}<span>y mucho más…</span></a>`;
+      tira.closest('.servicios').hidden = false;
     }
+    function servFiltrar(k, mover) {
+      const grid = document.getElementById('productsGrid');
+      if (!grid.querySelector('.estante')) return;
+      servSel = k;
+      let nombre = '';
+      document.querySelectorAll('#catTira .serv-item[data-cat]').forEach(b => {
+        const on = b.dataset.cat === k; b.setAttribute('aria-pressed', on); if (on) nombre = b.dataset.nombre || '';
+      });
+      let hay = false;
+      grid.querySelectorAll('.estante').forEach(e => { const ok = k === 'all' || e.id === 'estante-' + k; e.hidden = !ok; if (ok) hay = true; });
+      grid.classList.toggle('filtrado', k !== 'all');
+      const vacio = document.getElementById('servVacio');
+      vacio.hidden = hay;
+      if (!hay) vacio.innerHTML = `<p>Todavía no cargué productos de <b>${pcgEsc(nombre)}</b>, pero los hago a pedido.</p><a class="promo-btn" href="https://wa.me/5493329336646?text=${encodeURIComponent('Hola! Quiero consultar por ' + nombre)}" target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">→</span></a>`;
+      if (mover) {
+        // los cuadros quedan a la vista para poder elegir otro; solo se mueve si el resultado no se ve
+        const t = (hay ? grid : vacio).getBoundingClientRect().top;
+        const serv = document.getElementById('servicios').getBoundingClientRect().top;
+        if (t > innerHeight * .8 || serv < 0) scrollTo({ top: scrollY + serv - 84, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+      dispatchEvent(new Event('resize'));
+      const sel = document.querySelector('#catTira [aria-pressed="true"]');
+      if (mover && sel && sel.scrollIntoView && matchMedia('(max-width: 700px)').matches) sel.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+    document.getElementById('catTira').addEventListener('click', e => {
+      const b = e.target.closest('.serv-item[data-cat]');
+      if (b) servFiltrar(b.dataset.cat, true);
+    });
 
     // Si Supabase responde, reemplaza las tarjetas estáticas; si falla, quedan las estáticas.
     Promise.all([
@@ -3436,7 +3534,7 @@
         })).filter(p => p.nombre && !ocultas.has(pcgCatKey(p.categoria)));
         if (prods.length) renderSheetProducts(prods);
       })
-      .catch(() => { /* sin conexión a la base — quedan las tarjetas estáticas */ });
+      .catch(() => { /* sin conexión a la base — quedan las tarjetas estáticas */ document.querySelector('.servicios').hidden = true; });
     // ── end catálogo ──────────────────────────────────────
 
     // ── Carrusel del inicio desde Supabase (tabla "carousel") ──────────────

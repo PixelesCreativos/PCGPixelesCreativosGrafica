@@ -105,6 +105,17 @@
   .catrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
   .catrow:last-child{border-bottom:0}.catrow.off .cn{opacity:.5}
   .catrow .em{width:40px;height:40px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:1.2rem}
+  .svc{width:46px;height:46px;flex:none;border:2px solid var(--rosa);border-radius:10px;background:#fff;display:grid;place-items:center}
+  .svc svg{width:26px;height:26px;fill:none;stroke:#141414;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .catrow .em.svc{width:44px;height:44px}
+  .catrow:nth-child(5n+2) .svc{border-color:#1E9BF0}.catrow:nth-child(5n+3) .svc{border-color:#D9479B}.catrow:nth-child(5n+4) .svc{border-color:#8B3FE0}.catrow:nth-child(5n+5) .svc{border-color:#2BA56A}
+  .icpick{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+  .icpick::before{content:"Dibujo:";flex-basis:100%;font-size:.78rem;color:var(--muted);font-weight:600}
+  .icpick button{width:40px;height:40px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);display:grid;place-items:center;cursor:pointer;padding:0}
+  .icpick button svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .icpick button:hover{border-color:var(--acc)}
+  .icpick button[aria-checked="true"]{background:var(--acc);border-color:var(--acc)}.icpick button[aria-checked="true"] svg{stroke:#fff}
+  .catrow .icpick{grid-column:1/-1}
   .catrow .cn b{display:block;font-weight:600}.catrow .cn small{color:var(--muted);font-size:.78rem}
   .catrow input{max-width:260px}.catrow .em input{width:40px;text-align:center;padding:6px 2px}
   .colwrap{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:16px;align-items:start}
@@ -136,7 +147,7 @@
   .tmsgs label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin:0 0 4px}
   #temaMsg.ok{color:var(--ok)}
   .catadd{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line);align-items:center}
-  .catadd input{flex:1;min-width:180px;max-width:320px}.catadd input.e{flex:none;width:64px;min-width:0;text-align:center}
+  .catadd input{flex:1;min-width:180px;max-width:320px}
   .catmove{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted)}
   .catmove select{max-width:240px}
   .chip{flex:none;border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:6px;font-weight:500;font-size:.82rem;cursor:pointer;color:var(--muted);white-space:nowrap}
@@ -337,11 +348,12 @@
     <section id="tab-cats" class="hidden">
       <div class="panel">
         <div class="phead"><h3>Categorías del catálogo</h3></div>
-        <div class="hint" style="margin:0;padding:12px 16px;border-bottom:1px solid var(--line)">Son los botones para filtrar en la tienda. El emoji aparece al lado del nombre. Una categoría oculta no se muestra en la tienda, y sus productos tampoco.</div>
+        <div class="hint" style="margin:0;padding:12px 16px;border-bottom:1px solid var(--line)">Cada categoría es un cuadro de <b>“Nuestros servicios”</b> en la tienda: al tocarlo se ven solo esos productos. Elegí el dibujo de cada una. Una categoría oculta no aparece en la tienda.</div>
         <form class="catadd" id="catAdd">
-          <input type="text" class="e" id="cEmoji" maxlength="4" placeholder="🙂" aria-label="Emoji">
+          <span class="svc" id="cPrev" aria-hidden="true"></span>
           <input type="text" id="cNombre" maxlength="40" placeholder="Nombre de la nueva categoría" aria-label="Nombre" required>
           <button class="btn" type="submit"><svg class="i" data-ic="plus"></svg>Agregar</button>
+          <div class="icpick" id="cPick" role="radiogroup" aria-label="Dibujo de la categoría"></div>
         </form>
         <div id="catList"></div>
       </div>
@@ -457,6 +469,7 @@
 
 <div id="toast"></div>
 
+<script src="iconos.js"></script>
 <script>
 (function(){
   const SUPA_URL='https://fkhvyrhgpjvocvbifszw.supabase.co';
@@ -867,21 +880,33 @@
     catsOk=true;cats=data;if(cats.length)CATN=cats.map(c=>c.nombre);
   }
   const nCat=c=>products.filter(p=>canonCat(p.categoria)===c).length;
+  /* dibujos de "Nuestros servicios" (iconos.js) */
+  const ICS=window.PCG_ICONOS||{};
+  const icKey=(icono,nombre)=>ICS[icono]?icono:(window.pcgIconoAuto?pcgIconoAuto(nombre):'estrella');
+  const icSvg=(icono,nombre)=>window.pcgIcono?pcgIcono(icono,nombre):'';
+  const pickHtml=sel=>Object.keys(ICS).map(k=>`<button type="button" role="radio" data-icn="${k}" aria-checked="${k===sel}" title="${esc(ICS[k].n)}" aria-label="${esc(ICS[k].n)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICS[k].d}</svg></button>`).join('');
+  let addIc='';
+  function addPrev(){const k=addIc||icKey('',$('cNombre').value);$('cPrev').innerHTML=icSvg(k);$('cPick').innerHTML=pickHtml(k)}
+  $('cNombre').addEventListener('input',()=>{if(!addIc)addPrev()});
+  $('cPick').addEventListener('click',e=>{const b=e.target.closest('[data-icn]');if(!b)return;addIc=b.dataset.icn;addPrev()});
+  addPrev();
+  let editIc='';
   function renderCatList(){
     if(!catsOk){$('catList').innerHTML=`<div class="empty">${ic('tag')}<b>Falta crear la tabla de categorías</b>Hay que crear la tabla "categories" en Supabase.</div>`;$('catAdd').style.display='none';return}
     $('catAdd').style.display='';
     $('catList').innerHTML=cats.map(c=>{const n=nCat(c.nombre);
-      if(catEdit===c.id)return `<div class="catrow" data-id="${c.id}"><div class="em"><input type="text" id="ceE" maxlength="4" value="${esc(c.icono)}"></div>
+      if(catEdit===c.id)return `<div class="catrow" data-id="${c.id}"><div class="em svc">${icSvg(editIc)}</div>
         <div class="cn"><input type="text" id="ceN" maxlength="40" value="${esc(c.nombre)}"></div><span></span>
-        <button class="btn sm" data-a="save">Guardar</button><button class="btn ghost sm" data-a="cancel">Cancelar</button></div>`;
+        <button class="btn sm" data-a="save">Guardar</button><button class="btn ghost sm" data-a="cancel">Cancelar</button>
+        <div class="icpick" role="radiogroup" aria-label="Dibujo de la categoría">${pickHtml(editIc)}</div></div>`;
       const mv=catDel===c.id?`<div class="catmove">Tiene ${n} producto${n===1?'':'s'}. Pasalos a
         <select id="cmTo">${cats.filter(x=>x.id!==c.id).map(x=>`<option>${esc(x.nombre)}</option>`).join('')}</select>
         <button class="btn sm" data-a="movedel">Mover y borrar</button><button class="btn ghost sm" data-a="cancel">Cancelar</button></div>`:'';
-      return `<div class="catrow ${c.visible?'':'off'}" data-id="${c.id}"><div class="em">${esc(c.icono)||ic('tag')}</div>
+      return `<div class="catrow ${c.visible?'':'off'}" data-id="${c.id}"><div class="em svc">${icSvg(c.icono,c.nombre)}</div>
         <div class="cn"><b>${esc(c.nombre)}</b><small>${n} producto${n===1?'':'s'}</small></div>
         ${c.visible?'<span class="st ok">Visible</span>':'<span class="st off">Oculta</span>'}
         <div class="ra"><button class="icon" data-a="up" title="Subir">${ic('up')}</button><button class="icon" data-a="down" title="Bajar">${ic('down')}</button></div>
-        <div class="ra"><button class="icon" data-a="edit" title="Cambiar nombre o emoji">${ic('edit')}</button>
+        <div class="ra"><button class="icon" data-a="edit" title="Cambiar nombre o dibujo">${ic('edit')}</button>
           <button class="icon" data-a="vis" title="${c.visible?'Ocultar en la tienda':'Mostrar en la tienda'}">${ic(c.visible?'eye':'eyeoff')}</button>
           <button class="icon del" data-a="del" title="Eliminar">${ic('trash')}</button></div>${mv}</div>`}).join('')
       ||`<div class="empty">${ic('tag')}<b>No hay categorías</b>Agregá la primera con el formulario de arriba.</div>`;
@@ -893,20 +918,21 @@
     products.forEach(p=>{if(ids.includes(p.id))p.categoria=to});return true;
   }
   $('catAdd').addEventListener('submit',async e=>{
-    e.preventDefault();const nombre=$('cNombre').value.trim().replace(/\s+/g,' '),icono=$('cEmoji').value.trim();if(!nombre)return;
+    e.preventDefault();const nombre=$('cNombre').value.trim().replace(/\s+/g,' '),icono=addIc||icKey('',nombre);if(!nombre)return;
     if(cats.some(c=>c.nombre.toLowerCase()===nombre.toLowerCase()))return toast('Esa categoría ya existe',true);
     const orden=cats.length?Math.max(...cats.map(c=>c.orden||0))+1:1;
     const {data,error}=await sb.from('categories').insert({nombre,icono,orden,visible:true}).select().single();
     if(error)return toast('No se pudo agregar: '+error.message,true);
-    cats.push(data);$('cNombre').value='';$('cEmoji').value='';catsChanged();toast('Categoría agregada');
+    cats.push(data);$('cNombre').value='';addIc='';addPrev();catsChanged();toast('Categoría agregada');
   });
   $('catList').addEventListener('click',async e=>{
     const b=e.target.closest('button');if(!b)return;const row=b.closest('.catrow');if(!row)return;
     const c=cats.find(x=>x.id===+row.dataset.id);const a=b.dataset.a;if(!c)return;
-    if(a==='edit'){catEdit=c.id;catDel=null;renderCatList();$('ceN').focus()}
+    if(b.dataset.icn){editIc=b.dataset.icn;row.querySelector('.em').innerHTML=icSvg(editIc);row.querySelectorAll('[data-icn]').forEach(x=>x.setAttribute('aria-checked',x===b));return}
+    if(a==='edit'){catEdit=c.id;catDel=null;editIc=icKey(c.icono,c.nombre);renderCatList();$('ceN').focus()}
     else if(a==='cancel'){catEdit=null;catDel=null;renderCatList()}
     else if(a==='save'){
-      const nombre=$('ceN').value.trim().replace(/\s+/g,' '),icono=$('ceE').value.trim();if(!nombre)return toast('Escribí un nombre',true);
+      const nombre=$('ceN').value.trim().replace(/\s+/g,' '),icono=editIc;if(!nombre)return toast('Escribí un nombre',true);
       if(cats.some(x=>x.id!==c.id&&x.nombre.toLowerCase()===nombre.toLowerCase()))return toast('Ya hay una categoría con ese nombre',true);
       const old=c.nombre;
       const {error}=await sb.from('categories').update({nombre,icono}).eq('id',c.id);if(error)return toast('No se pudo guardar',true);
