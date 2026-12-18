@@ -532,7 +532,7 @@
 
   /* ---------- colores de la página (tabla ajustes, claves color_*) ---------- */
   const COLORES=[
-    ['color_principal','Color principal','Botones, etiquetas y detalles',['#9B7BC4','#C2417A','#E0679B','#2F7FD6','#2F9E6E','#E08A2E','#2E2438']],
+    ['color_principal','Color principal','Botones, etiquetas y detalles (elegí un color medio u oscuro)',['#9B7BC4','#C2417A','#E0679B','#2F7FD6','#2F9E6E','#E08A2E','#2E2438']],
     ['color_inicio','Inicio','Portada con las fotos',['#F1E9FB','#FDE8F0','#E8F1FB','#E9F7EF','#FFF4E0','#FAF8FF','#FFFFFF']],
     ['color_productos','Productos','Catálogo',['#FAF8FF','#FFFFFF','#FDF2F7','#F2F7FD','#F2FAF5','#FFF8EC','#F1E9FB']],
     ['color_plantillas','Plantillas','Plantillas digitales',['#F0ECF7','#FFFFFF','#FDE8F0','#E8F1FB','#E9F7EF','#FFF4E0','#F1E9FB']],
@@ -564,6 +564,8 @@
   $('colReset').addEventListener('click',()=>{COLORES.forEach(([k])=>colVal[k]='');pintarColores();vista({colores:colVal});colMsg('Tocá Guardar para aplicar los colores originales.',true)});
   $('formColores').addEventListener('submit',async e=>{
     e.preventDefault();$('colGuardar').disabled=true;colMsg('Guardando…',true);
+    const pr=colVal.color_principal||'';
+    if(/^#[0-9a-f]{6}$/i.test(pr)){const n=parseInt(pr.slice(1),16);if(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255)>185){$('colGuardar').disabled=false;colMsg('El color principal es muy claro: los botones quedarían blancos sobre blanco. Elegí uno más oscuro.');return}}
     const filas=COLORES.map(([k])=>({clave:k,valor:/^#[0-9a-f]{6}$/i.test(colVal[k]||'')?colVal[k]:''}));
     const {error}=await sb.from('ajustes').upsert(filas,{onConflict:'clave'});
     $('colGuardar').disabled=false;
