@@ -2696,6 +2696,45 @@
     .destaca-redes svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     @media (max-width: 700px) { .destaca { background-image: none; } .destaca-sep { display: none; } .destaca-in { gap: 14px; } .destaca-logo { width: 120px; } }
 
+    /* ── Celular: página más corta y fotos sin recortar ── */
+    @media (max-width: 600px) {
+      /* estantes: dos tarjetas a la vista (y un poquito de la tercera) */
+      .estante-fila, .estantes.filtrado .estante-fila { gap: 12px; }
+      .estante-fila { grid-auto-columns: 44%; padding: 18px 4px 20px; }
+      :root .estante { margin-bottom: 12px; contain-intrinsic-size: auto 450px; }
+      .about-card-foto, .local-card .local-mapa { height: 300px; }
+      :root .estante .product-img img { object-fit: contain !important; }
+      :root .estante .product-info { padding: 10px 10px 12px; }
+      :root .estante .product-name { font-size: .92rem; line-height: 1.15; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      :root .estante .product-desc { font-size: .74rem; line-height: 1.4; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      :root .estante .product-footer { flex-direction: column; align-items: flex-start; gap: 5px; }
+      :root .estante .product-price { font-size: .92rem; padding: 1px 8px; }
+      :root .estante .product-price.consultar { font-size: .78rem; }
+      :root .estante .product-stock { font-size: .66rem; }
+      :root .estante .product-badge { font-size: .6rem; padding: 3px 8px; top: 8px; left: 8px; }
+      :root .estante .product-card::after { width: 56px; margin-left: -28px; }
+      /* promos: Mica entera, sin cortar */
+      .promo { min-height: 0; }
+      .promo-mica { height: auto; width: 42%; max-width: 42%; object-fit: contain; }
+      .promo-txt { padding: 22px 42% 22px 20px; }
+      /* contacto: canales en 2 columnas */
+      .contact-info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .contact-info > :not(.contact-item) { grid-column: 1 / -1; }
+      .contact-info > div:first-child { margin-bottom: 0 !important; }
+      .contact-info > p { margin-bottom: 6px; }
+      .contact-item { margin-top: 0; padding: 12px; gap: 8px; min-width: 0; }
+      .contact-item:hover { transform: none; }
+      .contact-item .contact-icon { display: none; }
+      .contact-item { position: relative; }
+      .contact-item-title { padding-right: 30px; }
+      .contact-item-val { font-size: .72rem; line-height: 1.3; }
+      .contact-item-action { position: absolute; top: 9px; right: 9px; width: 28px; height: 28px; }
+      .contact-item-action svg { width: 15px; height: 15px; }
+      /* envíos: lista más apretada */
+      .env2-list { gap: 8px; }
+      .env2-list li { padding: 10px 12px; }
+    }
+
     /* Mis productos: encabezado compacto arriba de "Nuestros servicios" */
     :root section#productos { padding-top: 72px; }
     #productos .productos-header { margin-bottom: 22px; gap: 0; }
