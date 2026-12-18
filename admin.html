@@ -242,6 +242,7 @@
   .img .ctl button.x:hover{color:var(--bad);background:var(--bad-l)}
   .img .ctl svg.i{width:13px;height:13px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fecha-temp{margin-top:10px}.fecha-temp input{width:100%}.fecha-temp small{display:block;margin-top:6px;font-size:.74rem;color:var(--muted);line-height:1.4}
   .cats{display:flex;flex-wrap:wrap;gap:6px}
   .cat{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:7px 13px;font-weight:500;cursor:pointer;font-size:.88rem}
   .cat:hover{border-color:var(--acc)}
@@ -427,7 +428,9 @@
           <h3><i>5</i>Opciones</h3>
           <div class="two">
             <div><label class="l" for="fStock">Disponibilidad</label>
-              <select id="fStock"><option value="disponible">Disponible</option><option value="Por temporada">Por temporada</option><option value="Sin stock">Sin stock</option></select></div>
+              <select id="fStock"><option value="disponible">Disponible</option><option value="Por temporada">Por temporada</option><option value="Sin stock">Sin stock</option></select>
+              <div id="fFechaWrap" class="fecha-temp" hidden><label class="l" for="fFecha">Fecha de la temporada <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
+                <input type="date" id="fFecha"><small>Hasta ese día se ve en gris con “Disponible desde…”. Desde esa fecha aparece como disponible. Sin fecha, queda en gris como “Por temporada”.</small></div></div>
             <div><label class="l" for="fBadge">Etiqueta en la foto</label>
               <select id="fBadge"><option value="">Ninguna</option><option>Nuevo</option><option>Popular</option><option>Mas vendido</option><option>Promocion</option><option>PDF</option><option>Por cantidad</option><option>Temporada</option></select></div>
           </div>
@@ -684,14 +687,18 @@
     $('pv').innerHTML=cardHtml({nombre:$('fNombre').value.trim(),categoria:formCat,precio:$('fPrecio').value.trim(),badge:$('fBadge').value,visible:$('fVisible').checked,imagenes:formImgs});
   }
   ['fNombre','fPrecio','fBadge','fVisible','fStock'].forEach(id=>$(id).addEventListener('input',preview));
+  function fechaVis(){$('fFechaWrap').hidden=$('fStock').value!=='Por temporada'}
+  $('fStock').addEventListener('change',fechaVis);
   function openModal(p){
     editing=(p&&p.id)?p:null;
     $('mTitle').textContent=editing?'Editar producto':(p&&p._dup?'Duplicar producto':'Nuevo producto');
     $('fNombre').value=p?p.nombre:'';
     formCat=p?(canonCat(p.categoria)||CATN[0]):(fcat||CATN[0]);
     $('fPrecio').value=p?p.precio||'':'';
-    const st=p?(p.stock||'disponible'):'disponible';
+    // "Por temporada|AAAA-MM-DD": la fecha (opcional) va guardada junto a la disponibilidad
+    const [st,fe]=(p?(p.stock||'disponible'):'disponible').split('|');
     $('fStock').value=[...$('fStock').options].some(o=>o.value===st)?st:'disponible';
+    $('fFecha').value=/^\d{4}-\d{2}-\d{2}$/.test(fe||'')?fe:'';fechaVis();
     const bd=p?p.badge||'':'';
     if(bd&&![...$('fBadge').options].some(o=>o.value===bd)){const o=document.createElement('option');o.textContent=bd;$('fBadge').appendChild(o)}
     $('fBadge').value=bd;
@@ -736,7 +743,7 @@
     if(!nombre){$('pMsg').style.color='';$('pMsg').textContent='El nombre es obligatorio.';$('fNombre').focus();return}
     $('pSave').disabled=true;$('pMsg').style.color='';$('pMsg').textContent='';
     const row={nombre,categoria:formCat,descripcion:$('fDesc').value.trim()||null,precio:$('fPrecio').value.trim()||null,
-      stock:$('fStock').value,badge:$('fBadge').value||null,imagenes:formImgs,visible:$('fVisible').checked};
+      stock:($('fStock').value==='Por temporada'&&$('fFecha').value)?'Por temporada|'+$('fFecha').value:$('fStock').value,badge:$('fBadge').value||null,imagenes:formImgs,visible:$('fVisible').checked};
     let error;
     if(editing){({error}=await sb.from('products').update(row).eq('id',editing.id))}
     else{row.orden=(products.length?Math.min(...products.map(x=>x.orden))-1:1);({error}=await sb.from('products').insert(row))}
