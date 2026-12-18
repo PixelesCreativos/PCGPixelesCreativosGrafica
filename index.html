@@ -1605,21 +1605,9 @@
         </div>
       </div>
 
-      <div class="filter-bar fade-up">
-        <button class="filter-btn active" data-filter="all">Todos</button>
-        <button class="filter-btn" data-filter="indumentaria">👕 Indumentaria</button>
-        <button class="filter-btn" data-filter="eventos">🎉 Eventos &amp; Fiestas</button>
-        <button class="filter-btn" data-filter="bodas">💍 Bodas &amp; Aniversarios</button>
-        <button class="filter-btn" data-filter="stickers">🏷️ Tags &amp; Stickers</button>
-        <button class="filter-btn" data-filter="accesorios">👜 Accesorios</button>
-        <button class="filter-btn" data-filter="souvenirs">🎁 Souvenirs</button>
-        <button class="filter-btn" data-filter="cuadros">🖼️ Fotos &amp; Cuadros</button>
-        <button class="filter-btn" data-filter="escolar">📚 Escolar</button>
-        <button class="filter-btn" data-filter="tazas">☕ Tazas</button>
-      </div>
+      <nav class="cat-tira" id="catTira" aria-label="Categorías de productos" hidden></nav>
 
-      <div class="swipe-hint">← Deslizá para ver más productos →</div>
-      <div class="products-grid" id="productsGrid">
+      <div class="estantes" id="productsGrid">
 
         <!-- PRODUCTO 1 -->
         <div class="product-card fade-up" data-category="ropa" data-name="Remera Aesthetic" data-desc="Remera negra oversize con diseño de estatua griega estilo aesthetic. 100% algodón. Disponible en talles S, M, L, XL." data-price="Consultar" data-cat="Remeras & Buzos">
@@ -1878,7 +1866,13 @@
         <span class="cat-pageinfo" id="catPageInfo">1 / 1</span>
         <button class="cat-arrow" id="catNext" aria-label="Siguiente">›</button>
       </div>
-      <div class="catalog-empty" id="catalogEmpty" style="display:none">No hay productos en esta categoría todavía 🌸</div>
+      <div class="catalog-empty" id="catalogEmpty" style="display:none">No hay productos en esta categoría todavía</div>
+      <ul class="garantias" aria-label="Cómo trabajamos">
+        <li><span class="g-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><div><b>Remeras a todo el país</b><small>Correo Argentino o Andreani</small></div></li>
+        <li><span class="g-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 7l3 3"/></svg></span><div><b>Diseñado con tu idea</b><small>Cada pedido se hace a medida</small></div></li>
+        <li><span class="g-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span><div><b>Retiro en San Pedro</b><small>Aristóbulo del Valle 228</small></div></li>
+        <li><span class="g-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></span><div><b>Pedido por WhatsApp</b><small>Te respondo en el día</small></div></li>
+      </ul>
 
       <div style="text-align:center;margin-top:48px">
         <a href="https://wa.me/5493329336646?text=Hola!%20Quiero%20ver%20más%20productos%20🌸" target="_blank" class="btn btn-outline">Ver más en WhatsApp →</a>
@@ -2400,6 +2394,92 @@
     :root .lightbox-close { background: var(--afiche); color: var(--tinta); border: 2px solid var(--tinta); }
     :root .lightbox-close:hover { background: var(--amarillo); }
 
+    /* ── Catálogo en estantes: un estante por tipo de producto ── */
+    .cat-tira {
+      display: flex; overflow-x: auto; scrollbar-width: thin; margin: 10px 0 48px;
+      background: var(--afiche); border: var(--borde); border-radius: var(--pico); box-shadow: var(--papel);
+    }
+    .tira-item {
+      flex: 1 0 auto; min-width: 118px; position: relative; display: grid; justify-items: center; gap: 8px;
+      padding: 18px 16px 14px; color: var(--tinta); text-decoration: none;
+      border-right: 2px dashed rgba(20,20,20,.22); transition: background .2s;
+    }
+    .tira-item:last-child { border-right: 0; }
+    .tira-item:hover { background: var(--amarillo); }
+    .tira-ic { font-size: 1.9rem; line-height: 1; transition: transform .3s var(--salida); }
+    .tira-item:hover .tira-ic { transform: rotate(-8deg) scale(1.12); }
+    .tira-nom { font-family: var(--f-body); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+    .tira-n { position: absolute; top: 8px; right: 10px; font-size: .7rem; font-weight: 700; background: var(--tinta); color: #fff; border-radius: 20px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+    [data-theme="dark"] .cat-tira { background: #1C1C1C; border-color: #F4F1E8; }
+    [data-theme="dark"] .tira-item { color: var(--text-dark); border-right-color: rgba(244,241,232,.25); }
+    [data-theme="dark"] .tira-item:hover { background: var(--amarillo); color: var(--tinta); }
+    [data-theme="dark"] .tira-n { background: var(--amarillo); color: var(--tinta); }
+
+    .estante { margin-bottom: 52px; scroll-margin-top: 96px; }
+    .est-amarillo { --c: var(--amarillo); } .est-rosa { --c: var(--rosa); } .est-verde { --c: var(--verde); }
+    .est-celeste { --c: var(--celeste); } .est-lila { --c: var(--lila); } .est-naranja { --c: #FFA94D; }
+    .estante-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+    .estante-titulo {
+      font-family: var(--f-display); font-weight: 800; font-size: clamp(1.45rem, 2.6vw, 1.95rem); line-height: 1.1;
+      color: var(--tinta); background: var(--c); border: var(--borde); border-radius: 3px;
+      padding: 5px 16px 6px; rotate: -1.5deg; box-shadow: var(--papel-pegado);
+    }
+    .estante-alcance { font-weight: 700; font-size: .75rem; color: var(--tinta); border: 1.5px solid var(--tinta); border-radius: 3px; padding: 2px 8px; }
+    .estante-alcance.nac { background: var(--verde); } .estante-alcance.loc { background: var(--lila); }
+    .estante-n { color: var(--tinta-suave); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    [data-theme="dark"] .estante-n { color: var(--text-mid); }
+    .estante-flechas { margin-left: auto; display: flex; gap: 8px; }
+    .sin-scroll .estante-flechas { display: none; }
+    .est-flecha {
+      width: 42px; height: 42px; display: grid; place-items: center; cursor: pointer;
+      font-size: 1.5rem; line-height: 1; color: var(--tinta); background: var(--afiche);
+      border: 2px solid var(--tinta); border-radius: var(--pico); box-shadow: var(--papel-pegado);
+      transition: background .15s, transform .2s var(--salida);
+    }
+    .est-flecha:hover:not(:disabled) { background: var(--c); transform: rotate(-4deg); }
+    .est-flecha:active:not(:disabled) { transform: scale(.94); }
+    .est-flecha:disabled { opacity: .3; cursor: default; }
+    [data-theme="dark"] .est-flecha { background: #1C1C1C; color: var(--text-dark); border-color: #F4F1E8; }
+    [data-theme="dark"] .est-flecha:hover:not(:disabled) { color: var(--tinta); }
+    .estante-fila {
+      display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 24px) / 4); gap: 24px;
+      overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+      padding: 26px 6px 28px; margin: 0 -6px;
+      border-bottom: 7px solid var(--tinta); border-radius: 0 0 4px 4px;
+      box-shadow: 0 10px 0 -4px var(--c);
+    }
+    .estante-fila::-webkit-scrollbar { display: none; }
+    [data-theme="dark"] .estante-fila { border-bottom-color: #F4F1E8; }
+    .estante-fila > .product-card { scroll-snap-align: start; }
+    /* el estante ya dice la categoría y el alcance: la tarjeta no lo repite */
+    .estante .product-cat, .estante .product-alcance { display: none; }
+    .estantes:has(> .product-card) { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 30px 26px; }
+    @media (max-width: 1000px) { .estante-fila { grid-auto-columns: calc((100% - 2 * 22px) / 3); gap: 22px; } }
+    @media (max-width: 700px) {
+      .estante-fila { grid-auto-columns: 64%; gap: 18px; }
+      .estante-flechas { display: none; }
+      .cat-tira { margin-bottom: 36px; }
+      .tira-item { min-width: 104px; padding: 14px 12px 12px; }
+    }
+    @media (max-width: 420px) { .estante-fila { grid-auto-columns: 76%; } }
+
+    .garantias {
+      list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 24px;
+      margin-top: 8px; padding: 22px 26px; background: var(--tinta); color: #fff;
+      border: var(--borde); border-radius: var(--pico); box-shadow: var(--papel);
+    }
+    .garantias li { display: flex; align-items: center; gap: 12px; }
+    .g-ic { flex: 0 0 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--amarillo); color: var(--tinta); }
+    .garantias li:nth-child(2) .g-ic { background: var(--rosa); }
+    .garantias li:nth-child(3) .g-ic { background: var(--verde); }
+    .garantias li:nth-child(4) .g-ic { background: var(--celeste); }
+    .g-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .garantias b { display: block; font-family: var(--f-display); font-weight: 800; font-size: 1rem; color: #fff; }
+    .garantias small { color: #D9D5CA; font-size: .82rem; }
+    [data-theme="dark"] .garantias { border-color: #F4F1E8; }
+    @media (max-width: 900px) { .garantias { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .garantias { grid-template-columns: 1fr; } }
+
     @media (prefers-reduced-motion: reduce) {
       :root .hero-content, :root .pol, :root .hero-note, .hero-estrella { animation: none; }
       :root .btn, :root .product-card, :root .filter-btn { transition: none; }
@@ -2690,7 +2770,7 @@
     setTimeout(() => document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible')), 1500);
 
     // ── Catálogo con filtros + paginación 4x4 ───────────────────────────────
-    const PER_PAGE = 16; // 4 columnas x 4 filas
+    const PER_PAGE = 1e9; // los estantes muestran todo (antes 4x4 por página)
     let catFilter = 'all';
     let catPage = 0;
 
@@ -3093,7 +3173,43 @@
       // Productos normales (todo menos plantillas)
       // Indumentaria (se envía a todo el país) primero; el resto mantiene el orden del panel
       const normales = cards.filter(c => c.catKey !== 'plantillas');
-      grid.innerHTML = normales.filter(c => c.catKey === 'indumentaria').concat(normales.filter(c => c.catKey !== 'indumentaria')).map(c => c.html).join('');
+      // Un estante por categoría: indumentaria primero, después el orden del panel
+      const cats = window._pcgCats || [];
+      const orden = ['indumentaria'].concat(cats.map(c => pcgCatKey(c.nombre)));
+      normales.forEach(c => { if (!orden.includes(c.catKey)) orden.push(c.catKey); });
+      const COLS = ['amarillo', 'rosa', 'verde', 'celeste', 'lila', 'naranja'];
+      const grupos = [];
+      orden.forEach(k => {
+        if (k === 'plantillas' || grupos.some(g => g.key === k)) return;
+        const lista = normales.filter(c => c.catKey === k);
+        if (!lista.length) return;
+        const cat = cats.find(c => pcgCatKey(c.nombre) === k);
+        grupos.push({ key: k, nombre: cat ? cat.nombre : (CAT_LABELS[k] || k), icono: cat ? cat.icono : '', cards: lista });
+      });
+      grid.innerHTML = grupos.map((g, i) => `<section class="estante est-${COLS[i % COLS.length]}" id="estante-${pcgEsc(g.key)}" aria-labelledby="est-t-${i}">
+          <header class="estante-head">
+            <h3 class="estante-titulo" id="est-t-${i}">${pcgEsc(g.nombre)}</h3>
+            <span class="estante-alcance ${g.key === 'indumentaria' ? 'nac' : 'loc'}">${g.key === 'indumentaria' ? 'Envío a todo el país' : 'Retiro en San Pedro'}</span>
+            <span class="estante-n">${g.cards.length} ${g.cards.length === 1 ? 'producto' : 'productos'}</span>
+            <span class="estante-flechas"><button type="button" class="est-flecha" data-dir="-1" aria-label="Ver anteriores de ${pcgEsc(g.nombre)}">‹</button><button type="button" class="est-flecha" data-dir="1" aria-label="Ver más de ${pcgEsc(g.nombre)}">›</button></span>
+          </header>
+          <div class="estante-fila">${g.cards.map(c => c.html).join('')}</div>
+        </section>`).join('');
+      renderTira(grupos);
+      grid.querySelectorAll('.estante').forEach(est => {
+        const fila = est.querySelector('.estante-fila');
+        const flechas = () => {
+          const [a, b] = est.querySelectorAll('.est-flecha');
+          const max = fila.scrollWidth - fila.clientWidth - 4;
+          est.classList.toggle('sin-scroll', max <= 0);
+          a.disabled = fila.scrollLeft <= 4; b.disabled = fila.scrollLeft >= max;
+        };
+        est.querySelectorAll('.est-flecha').forEach(btn => btn.addEventListener('click', () =>
+          fila.scrollBy({ left: +btn.dataset.dir * fila.clientWidth * 0.85, behavior: 'smooth' })));
+        fila.addEventListener('scroll', flechas, { passive: true });
+        addEventListener('resize', flechas);
+        flechas();
+      });
       // Catálogo de plantillas (solo plantillas)
       const plantillas = cards.filter(c => c.catKey === 'plantillas');
       if (plantillasGrid) {
@@ -3121,18 +3237,14 @@
 
     // Botones de filtro desde la tabla "categories" (se editan en el panel)
     function renderFiltros(cats) {
-      const bar = document.querySelector('.filter-bar');
-      if (!bar) return;
-      const lista = cats.filter(c => c.visible && pcgCatKey(c.nombre) !== 'plantillas');
-      const boton = c => `<button class="filter-btn" data-filter="${pcgEsc(pcgCatKey(c.nombre))}">${c.icono ? pcgEsc(c.icono) + ' ' : ''}${pcgEsc(c.nombre)}</button>`;
-      const nac = lista.filter(c => pcgCatKey(c.nombre) === 'indumentaria'), loc = lista.filter(c => pcgCatKey(c.nombre) !== 'indumentaria');
-      bar.innerHTML = '<button class="filter-btn active" data-filter="all">Todos</button>' +
-        nac.map(boton).join('') + loc.map(boton).join('');
-      bar.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
-        bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        if (window.catSetFilter) window.catSetFilter(btn.dataset.filter);
-      }));
+      window._pcgCats = cats;
+    }
+    // Tira de categorías (arriba de los estantes): cada una baja a su estante
+    function renderTira(grupos) {
+      const tira = document.getElementById('catTira');
+      if (!tira) return;
+      tira.innerHTML = grupos.map(g => `<a class="tira-item" href="#estante-${pcgEsc(g.key)}"><span class="tira-ic" aria-hidden="true">${g.icono ? pcgEsc(g.icono) : '•'}</span><span class="tira-nom">${pcgEsc(g.nombre)}</span><span class="tira-n">${g.cards.length}</span></a>`).join('');
+      tira.hidden = !grupos.length;
     }
 
     // Si Supabase responde, reemplaza las tarjetas estáticas; si falla, quedan las estáticas.
@@ -3223,9 +3335,8 @@
     // Fotos del inicio: filtran el catálogo y bajan a Productos
     function heroIrCategoria(k) {
       if (k === 'plantillas') { document.getElementById('plantillas').scrollIntoView({behavior:'smooth'}); return; }
-      const f = document.querySelector('.filter-btn[data-filter="' + k + '"]');
-      if (f) f.click();
-      document.getElementById('productos').scrollIntoView({behavior:'smooth'});
+      const est = document.getElementById('estante-' + k);
+      (est || document.getElementById('productos')).scrollIntoView({behavior:'smooth'});
     }
     document.querySelectorAll('#heroCollage .pol').forEach(b => b.addEventListener('click', () => heroIrCategoria(b.dataset.cat)));
 
