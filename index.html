@@ -3133,9 +3133,21 @@
         localStorage.setItem('pcg_colores', JSON.stringify(g));
       } catch (e) {}
     }
-    try { aplicarColores(JSON.parse(localStorage.getItem('pcg_colores') || '{}')); } catch (e) {}
+    // Vista previa dentro del panel (?vista=panel): modo claro, sin guardar nada, colores llegan por mensaje
+    const VISTA_PANEL = new URLSearchParams(location.search).get('vista') === 'panel';
+    if (VISTA_PANEL) {
+      document.documentElement.setAttribute('data-theme', 'light');
+      addEventListener('message', e => {
+        if (e.origin !== location.origin || !e.data || e.data.pcg !== 'vista') return;
+        if (e.data.colores) aplicarColores(e.data.colores);
+        if (e.data.ir) { const el = document.querySelector(e.data.ir); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
+      });
+      if (parent !== window) parent.postMessage({ pcg: 'vista-lista' }, location.origin);
+    } else {
+      try { aplicarColores(JSON.parse(localStorage.getItem('pcg_colores') || '{}')); } catch (e) {}
+    }
     supaGet('ajustes?select=clave,valor')
-      .then(rows => { const aj = Object.fromEntries(rows.map(r => [r.clave, r.valor])); aplicarTema(aj, true); aplicarColores(aj, true); })
+      .then(rows => { const aj = Object.fromEntries(rows.map(r => [r.clave, r.valor])); aplicarTema(aj, !VISTA_PANEL); if (!VISTA_PANEL) aplicarColores(aj, true); })
       .catch(() => { /* sin tabla o sin conexión: queda la decoración según la fecha */ });
     // ── end fechas especiales ────────────────────────────────────────────────
 
