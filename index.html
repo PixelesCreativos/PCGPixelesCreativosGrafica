@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232E2438'/%3E%3Ctext x='10' y='44' font-size='22' font-weight='900' fill='%23FFFFFF' font-family='Arial,sans-serif'%3EP%3C/text%3E%3Cg transform='translate(23,20) scale(0.55)'%3E%3Cpath d='M34,31 A15,15 0 0 1 27,38' stroke='%23FF5722' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27,38 A15,15 0 0 1 17,38' stroke='%23FFC107' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M17,38 A15,15 0 0 1 9,32' stroke='%238BC34A' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M9,32 A15,15 0 0 1 6,23' stroke='%234CAF50' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6,23 A15,15 0 0 1 9,14' stroke='%2300BCD4' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M9,14 A15,15 0 0 1 17,8' stroke='%232196F3' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M17,8 A15,15 0 0 1 27,8' stroke='%239C27B0' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27,8 A15,15 0 0 1 34,15' stroke='%23E91E63' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3Ctext x='44' y='44' font-size='22' font-weight='900' fill='%23FFFFFF' font-family='Arial,sans-serif'%3EG%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Shantell+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
 
   
   <style>
@@ -68,7 +68,7 @@
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--f-body);
       background: var(--cream);
       color: var(--text-dark);
       transition: background var(--transition), color var(--transition);
@@ -77,7 +77,7 @@
       max-width: 100vw;
     }
 
-    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+    h1, h2, h3, h4 { font-family: var(--f-display); }
 
     a { text-decoration: none; color: inherit; }
 
@@ -121,7 +121,7 @@
       gap: 8px;
       padding: 13px 28px;
       border-radius: 50px;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--f-body);
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
@@ -205,7 +205,7 @@
     [data-theme="dark"] .logo-img-light { display: none; }
     [data-theme="dark"] .logo-img-dark { display: block; }
     .logo-name {
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--f-body);
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-mid);
@@ -239,7 +239,7 @@
       font-size: 1.1rem;
       color: #fff;
       font-weight: 700;
-      font-family: 'Playfair Display', serif;
+      font-family: var(--f-display);
       box-shadow: 0 4px 14px var(--shadow);
       flex-shrink: 0;
     }
@@ -251,7 +251,7 @@
     }
 
     .logo-name {
-      font-family: 'Playfair Display', serif;
+      font-family: var(--f-display);
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--text-dark);
@@ -345,7 +345,7 @@
     /* Bloquear scroll del fondo cuando el menú está abierto */
     body:has(.mobile-menu.open) { overflow: hidden; }
     .mobile-menu a {
-      font-family: 'Playfair Display', serif;
+      font-family: var(--f-display);
       font-size: 1.8rem;
       color: var(--text-dark);
       transition: color var(--transition);
@@ -456,7 +456,7 @@
       border-top: 1px solid var(--rose-pale);
     }
     .stat-num {
-      font-family: 'Playfair Display', serif;
+      font-family: var(--f-display);
       font-size: 1.8rem;
       font-weight: 700;
       color: var(--rose-ink);
@@ -559,7 +559,7 @@
       background: radial-gradient(ellipse at 80% 20%, var(--rose-pale) 0%, transparent 55%),
                   linear-gradient(160deg, var(--cream) 0%, var(--blush) 55%, var(--rose-pale) 100%); }
     #hero .hero-inner { grid-template-columns: .85fr 1.3fr; gap: 32px; }
-    .hero-script { display: block; font-family: 'Caveat', cursive; font-size: 1.7rem; color: var(--rose-ink); margin-bottom: 6px; transform: rotate(-2deg); transform-origin: left; }
+    .hero-script { display: block; font-family: var(--f-mano); font-size: 1.7rem; color: var(--rose-ink); margin-bottom: 6px; transform: rotate(-2deg); transform-origin: left; }
     #hero .hero-title { font-size: clamp(2.5rem, 5.2vw, 4.1rem); font-weight: 700; line-height: 1.08; margin-bottom: 22px; }
     #hero .hero-title span { display: block; color: var(--rose-ink); }
     #hero .hero-desc { font-size: 1.05rem; margin-bottom: 30px; }
@@ -597,7 +597,7 @@
     .tape { position: absolute; top: -12px; left: 50%; width: 80px; height: 24px; transform: translateX(-50%) rotate(-4deg);
       background: rgba(195,174,222,.75); z-index: 2; }
     .hero-note { position: absolute; left: 41%; top: 43%; z-index: 2; transform: rotate(-7deg);
-      background: var(--rose-pale); color: var(--text-dark); font-family: 'Caveat', cursive; font-size: 1.35rem;
+      background: var(--rose-pale); color: var(--text-dark); font-family: var(--f-mano); font-size: 1.35rem;
       line-height: 1.15; padding: 16px 18px; box-shadow: 0 8px 20px rgba(60,40,90,.18); pointer-events: none; }
     .hero-note::before { content: ''; position: absolute; top: -9px; left: 50%; width: 46px; height: 16px;
       transform: translateX(-50%) rotate(3deg); background: rgba(255,255,255,.6); }
@@ -667,7 +667,7 @@
       text-align: center;
     }
     .about-chip-num {
-      font-family: 'Playfair Display', serif;
+      font-family: var(--f-display);
       font-size: 1.6rem;
       font-weight: 700;
       line-height: 1;
@@ -729,7 +729,7 @@
       border-radius: 50px;
       border: 2px solid var(--rose-pale);
       background: transparent;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--f-body);
       font-size: 0.82rem;
       font-weight: 500;
       color: var(--text-mid);
@@ -889,7 +889,7 @@
     }
 
     .product-name {
-      font-family: 'Playfair Display', serif;
+      font-family: var(--f-display);
       font-size: 1.1rem;
       color: #1a1a1a;
       margin-bottom: 6px;
@@ -910,13 +910,13 @@
     }
 
     .product-price {
-      font-family: 'Playfair Display', serif;
+      font-family: var(--f-display);
       font-size: 1.2rem;
       font-weight: 700;
       color: #1a1a1a;
     }
     [data-theme="dark"] .product-price { color: #ffffff; }
-    .product-price.consultar { font-size: 0.85rem; color: var(--text-light); font-family: 'Poppins', sans-serif; }
+    .product-price.consultar { font-size: 0.85rem; color: var(--text-light); font-family: var(--f-body); }
 
     .product-stock {
       display: flex;
@@ -1197,7 +1197,7 @@
       padding: 12px 16px;
       border: 2px solid var(--cream-dark);
       border-radius: 10px;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--f-body);
       font-size: 0.88rem;
       color: var(--text-dark);
       background: var(--cream);
@@ -1255,7 +1255,7 @@
     .footer-brand .logo-tagline { color: var(--rose-light); }
     .footer-desc { font-size: 0.83rem; line-height: 1.7; margin-top: 16px; max-width: 260px; }
 
-    .footer-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: #fff; margin-bottom: 18px; }
+    .footer-title { font-family: var(--f-display); font-size: 1rem; color: #fff; margin-bottom: 18px; }
 
     .footer-links { display: flex; flex-direction: column; gap: 10px; }
     .footer-links a { font-size: 0.83rem; transition: color var(--transition); }
@@ -1456,7 +1456,7 @@
     /* ═══════════════════════════════════════════
        FECHAS ESPECIALES (se eligen en el panel, pestaña "Fechas especiales")
     ═══════════════════════════════════════════ */
-    .tema-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 998; text-align: center; padding: 8px 44px; font: 600 .82rem/1.35 'Poppins', sans-serif; color: #fff; background: linear-gradient(90deg,#8e0b1b,#d6322f,#8e0b1b); }
+    .tema-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 998; text-align: center; padding: 8px 44px; font: 600 .82rem/1.35 var(--f-body); color: #fff; background: linear-gradient(90deg,#8e0b1b,#d6322f,#8e0b1b); }
     .tema-bar[hidden] { display: none; }
     html.con-tema #navbar { top: var(--barra, 0px); }
     html.con-tema #inicio { padding-top: var(--barra, 0px); }
@@ -1554,24 +1554,23 @@
       <div class="container">
         <div class="hero-inner">
           <div class="hero-content">
-            <span class="hero-script fade-up">hecho a pedido</span>
-            <h1 class="hero-title fade-up delay-1">Productos personalizados <span>con tu idea</span></h1>
-            <p class="hero-desc fade-up delay-2">
+            <h1 class="hero-title">Productos personalizados <span>con tu idea</span></h1>
+            <p class="hero-desc">
               Remeras estampadas, buzos, tazas, stickers y souvenirs diseñados a medida,
               para regalar o para tu evento.
             </p>
-            <div class="hero-cta fade-up delay-3">
+            <div class="hero-cta">
               <a href="#productos" class="btn btn-dark">Ver productos
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <a href="https://wa.me/5493329336646?text=Hola!%20Vi%20tu%20web%20y%20quiero%20consultar%20sobre%20tus%20productos" target="_blank" rel="noopener" class="btn btn-soft">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg>Pedir por WhatsApp</a>
             </div>
-            <div class="hero-proof fade-up delay-4">
+            <div class="hero-proof">
               <div class="hp-thumbs" id="heroThumbs"><img src="Imagenes/6a2dca45-6ecc-416b-8d98-a9730307235c.jpg" alt=""><img src="Imagenes/TazaPelear.jpeg" alt=""><img src="Imagenes/Centrosdemesaglobo0.png" alt=""><img src="Imagenes/PizarraTOYSTORY.jpeg" alt=""></div>
               <div><strong>Más de 70 diseños</strong><span>Envíos a todo el país</span></div>
             </div>
           </div>
-          <div class="hero-collage fade-up delay-2" id="heroCollage">
+          <div class="hero-collage" id="heroCollage">
             <figure class="pol pol-1" data-cat="indumentaria">
               <img src="Imagenes/6a2dca45-6ecc-416b-8d98-a9730307235c.jpg" alt="Indumentaria personalizados PCG" onerror="this.closest('figure').style.visibility='hidden'">
               <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Indumentaria</span></figcaption>
@@ -1589,6 +1588,7 @@
               <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Souvenirs</span></figcaption>
             </figure>
             <div class="hero-note">tu idea,<br>nuestro diseño</div>
+            <div class="hero-estrella" aria-hidden="true">Remeras a todo el país</div>
           </div>
         </div>
       </div>
@@ -1627,8 +1627,8 @@
             <img src="Imagenes/0a8e4f10-08a0-4533-ad2b-ae4f7dda7956.jpg" alt="Remera Aesthetic" style="width:100%;height:100%;object-fit:cover">
             <div class="product-badge badge-nuevo">Nuevo</div>
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%20Aesthetic%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%20Aesthetic%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1636,7 +1636,7 @@
             <h3 class="product-name">Remera Aesthetic</h3>
             <p class="product-desc">Negra, diseño estatua griega. 100% algodón.</p>
             <div class="product-footer">
-              <span class="product-price consultar">💬 A consultar</span>
+              <span class="product-price consultar">A consultar</span>
               <span class="product-stock stock-ok"><span class="stock-dot"></span>Disponible</span>
             </div>
           </div>
@@ -1648,8 +1648,8 @@
             <img src="Imagenes/1c6b4cc7-5c0e-4710-af53-50fa9f690135.jpg" alt="Remera AC/DC" style="width:100%;height:100%;object-fit:cover">
             <div class="product-badge badge-popular">Popular</div>
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%20AC%2FDC%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%20AC%2FDC%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1657,7 +1657,7 @@
             <h3 class="product-name">Remera AC/DC</h3>
             <p class="product-desc">Negra, estampado Back in Black · Hells Bells.</p>
             <div class="product-footer">
-              <span class="product-price consultar">💬 A consultar</span>
+              <span class="product-price consultar">A consultar</span>
               <span class="product-stock stock-ok"><span class="stock-dot"></span>Disponible</span>
             </div>
           </div>
@@ -1669,8 +1669,8 @@
             <img src="Imagenes/2c88a950-99bb-4a4a-a5b0-178f5b5196c0.jpg" alt="Buzo Nirvana" style="width:100%;height:100%;object-fit:cover">
             <div class="product-badge badge-nuevo">Nuevo</div>
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20el%20Buzo%20Nirvana%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20el%20Buzo%20Nirvana%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1678,7 +1678,7 @@
             <h3 class="product-name">Buzo Nirvana</h3>
             <p class="product-desc">Negro oversize, estampado en espalda.</p>
             <div class="product-footer">
-              <span class="product-price consultar">💬 A consultar</span>
+              <span class="product-price consultar">A consultar</span>
               <span class="product-stock stock-ok"><span class="stock-dot"></span>Disponible</span>
             </div>
           </div>
@@ -1689,8 +1689,8 @@
           <div class="product-img">
             <img src="Imagenes/6a2dca45-6ecc-416b-8d98-a9730307235c.jpg" alt="Remera 11:11" style="width:100%;height:100%;object-fit:cover">
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%2011%3A11%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%2011%3A11%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1698,7 +1698,7 @@
             <h3 class="product-name">Remera 11:11</h3>
             <p class="product-desc">Blanca, «Soy real, no perfecta». Minimalista.</p>
             <div class="product-footer">
-              <span class="product-price consultar">💬 A consultar</span>
+              <span class="product-price consultar">A consultar</span>
               <span class="product-stock stock-ok"><span class="stock-dot"></span>Disponible</span>
             </div>
           </div>
@@ -1709,8 +1709,8 @@
           <div class="product-img">
             <img src="Imagenes/eeabb7fd-9bd1-4f50-ad43-31d5ca7ff415.jpg" alt="Remera Somos Instantes" style="width:100%;height:100%;object-fit:cover">
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%20Somos%20Instantes%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%20Somos%20Instantes%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1718,7 +1718,7 @@
             <h3 class="product-name">Remera Somos Instantes</h3>
             <p class="product-desc">Blanca, frase poética con estrella. Elegante.</p>
             <div class="product-footer">
-              <span class="product-price consultar">💬 A consultar</span>
+              <span class="product-price consultar">A consultar</span>
               <span class="product-stock stock-ok"><span class="stock-dot"></span>Disponible</span>
             </div>
           </div>
@@ -1730,8 +1730,8 @@
             <img src="Imagenes/ac76bc3e-2a0f-45ad-bec4-c52ba1b977df.jpg" alt="Remera Guns N' Roses" style="width:100%;height:100%;object-fit:cover">
             <div class="product-badge badge-popular">Popular</div>
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%20Guns%20N%27%20Roses%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%20Guns%20N%27%20Roses%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1739,7 +1739,7 @@
             <h3 class="product-name">Remera Guns N' Roses</h3>
             <p class="product-desc">Blanca, diseño gótico con rosas rojas.</p>
             <div class="product-footer">
-              <span class="product-price consultar">💬 A consultar</span>
+              <span class="product-price consultar">A consultar</span>
               <span class="product-stock stock-ok"><span class="stock-dot"></span>Disponible</span>
             </div>
           </div>
@@ -1751,8 +1751,8 @@
             <img src="Imagenes/378739c1-7907-4879-b678-11c36401a507.jpg" alt="Remera Hermano Mayor Spiderman" style="width:100%;height:100%;object-fit:cover">
             <div class="product-badge badge-nuevo">Nuevo</div>
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%20Hermano%20Mayor%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Remera%20Hermano%20Mayor%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1760,7 +1760,7 @@
             <h3 class="product-name">Remera Hermano Mayor</h3>
             <p class="product-desc">Infantil, Spiderman «Fui promovido». Talles 2–12.</p>
             <div class="product-footer">
-              <span class="product-price consultar">💬 A consultar</span>
+              <span class="product-price consultar">A consultar</span>
               <span class="product-stock stock-ok"><span class="stock-dot"></span>Disponible</span>
             </div>
           </div>
@@ -1773,8 +1773,8 @@
           <div class="product-img">
             <img src="Imagenes/accff16f-8bea-46a1-8573-e3d8aa6941d8.jpg" alt="Centro de Mesa Paw Patrol" style="width:100%;height:100%;object-fit:cover">
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20el%20Centro%20de%20Mesa%20Paw%20Patrol%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20el%20Centro%20de%20Mesa%20Paw%20Patrol%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1782,7 +1782,7 @@
             <h3 class="product-name">Kit & Centro de Mesa Paw Patrol</h3>
             <p class="product-desc">Topper + cajita decorada personalizada.</p>
             <div class="product-footer">
-              <span class="product-price consultar">💬 A consultar</span>
+              <span class="product-price consultar">A consultar</span>
               <span class="product-stock stock-ok"><span class="stock-dot"></span>Disponible</span>
             </div>
           </div>
@@ -1794,8 +1794,8 @@
             <img src="Imagenes/f5dc4218-f4de-486a-8639-a0a7f34e4f91.jpg" alt="Bolsa Roblox" style="width:100%;height:100%;object-fit:cover">
             <div class="product-badge badge-nuevo">Nuevo</div>
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Bolsa%20Roblox%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20la%20Bolsa%20Roblox%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1803,7 +1803,7 @@
             <h3 class="product-name">Bolsa Roblox Personalizada</h3>
             <p class="product-desc">Con nombre y edad. Asas de satén.</p>
             <div class="product-footer">
-              <span class="product-price consultar">💬 A consultar</span>
+              <span class="product-price consultar">A consultar</span>
               <span class="product-stock stock-ok"><span class="stock-dot"></span>Disponible</span>
             </div>
           </div>
@@ -1814,8 +1814,8 @@
           <div class="product-img">
             <img src="Imagenes/70ce91f9-d0d4-438b-8ebf-7a028e74e6df.jpg" alt="Kit Bailarina" style="width:100%;height:100%;object-fit:cover">
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20el%20Kit%20Bailarina%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20el%20Kit%20Bailarina%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1823,7 +1823,7 @@
             <h3 class="product-name">Kit Bailarina</h3>
             <p class="product-desc">Topper, cajita y bolsa. Diseño acuarela rosa.</p>
             <div class="product-footer">
-              <span class="product-price consultar">💬 A consultar</span>
+              <span class="product-price consultar">A consultar</span>
               <span class="product-stock stock-ok"><span class="stock-dot"></span>Disponible</span>
             </div>
           </div>
@@ -1835,8 +1835,8 @@
             <img src="Imagenes/d7a298a8-d472-49e8-ae33-1920f0f52e8b.jpg" alt="Kit Abejitas" style="width:100%;height:100%;object-fit:cover">
             <div class="product-badge badge-popular">Popular</div>
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20el%20Kit%20Abejitas%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesa%20el%20Kit%20Abejitas%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1844,7 +1844,7 @@
             <h3 class="product-name">Kit Abejitas 1 Añito</h3>
             <p class="product-desc">Topper flor, cajita y bolsa. Primer cumple.</p>
             <div class="product-footer">
-              <span class="product-price consultar">💬 A consultar</span>
+              <span class="product-price consultar">A consultar</span>
               <span class="product-stock stock-ok"><span class="stock-dot"></span>Disponible</span>
             </div>
           </div>
@@ -1856,8 +1856,8 @@
             <img src="Imagenes/sticker-amiga.jpg" alt="Stickers Feliz Día Amiga" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
             <div class="product-badge badge-nuevo">Nuevo</div>
             <div class="product-overlay">
-              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesan%20los%20Stickers%20Feliz%20Día%20Amiga%20🌸" target="_blank" class="overlay-btn">💬</a>
+              <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+              <a href="https://wa.me/5493329336646?text=Hola!%20Me%20interesan%20los%20Stickers%20Feliz%20Día%20Amiga%20🌸" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
             </div>
           </div>
           <div class="product-info">
@@ -1887,10 +1887,10 @@
   </section>
 
   <!-- CATÁLOGO DE PLANTILLAS -->
-  <section id="plantillas" style="background:var(--cream-dark)">
+  <section id="plantillas">
     <div class="container">
       <div style="text-align:center;margin-bottom:40px" class="fade-up">
-        <h2 class="section-title">Catálogo de Plantillas 📄</h2>
+        <h2 class="section-title">Catálogo de Plantillas</h2>
         <p class="section-sub" style="margin:0 auto">Plantillas digitales listas para personalizar. Ideales para invitaciones, tarjetas y más.</p>
       </div>
       <div class="swipe-hint">← Deslizá para ver más plantillas →</div>
@@ -2006,7 +2006,7 @@
       padding: 12px 16px;
       border: 2px solid var(--cream-dark);
       border-radius: 10px;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--f-body);
       font-size: 0.9rem;
       color: var(--text-dark);
       background: var(--cream);
@@ -2046,17 +2046,376 @@
       padding: 7px 16px; border-radius: 50px; margin-bottom: 16px;
     }
   </style>
+  <style id="vidriera">
+    /* ═══════════════════════════════════════════
+       DISEÑO "CARTEL DE VIDRIERA"
+       Cartulinas flúor, letra de fibrón y cinta.
+       Respaldo del diseño anterior: index.antes-redisenio.html
+    ═══════════════════════════════════════════ */
+    :root {
+      --tinta: #141414;
+      --tinta-suave: #3A3833;
+      --afiche: #FFFFFF;
+      --amarillo: #F7EE3A;
+      --rosa: #FF6EB4;
+      --verde: #6EEB8E;
+      --lila: #C7A6F2;
+      --celeste: #7FD3FF;
+      --rose: #E0177A;
+      --rose-light: #FFB3D6;
+      --rose-pale: #FFE1EF;
+      --cream: #FFFFFF;
+      --cream-dark: #F4F2EC;
+      --blush: #FFF6FA;
+      --text-dark: #141414;
+      --text-mid: #3A3833;
+      --text-light: #55524A;
+      --white: #FFFFFF;
+      --shadow: rgba(20,20,20,.14);
+      --shadow-md: rgba(20,20,20,.18);
+      --f-display: 'Shantell Sans', 'Comic Sans MS', system-ui, sans-serif;
+      --f-body: 'Archivo', system-ui, sans-serif;
+      --f-mano: 'Shantell Sans', system-ui, sans-serif;
+      --borde: 2.5px solid var(--tinta);
+      --pico: 10px 16px 8px 14px / 14px 8px 16px 10px;
+      --papel: 0 10px 22px rgba(20,20,20,.16), 0 2px 4px rgba(20,20,20,.10);
+      --papel-alto: 0 18px 34px rgba(20,20,20,.20), 0 3px 6px rgba(20,20,20,.12);
+      --papel-pegado: 0 3px 6px rgba(20,20,20,.16);
+      --salida: cubic-bezier(.16,1,.3,1);
+    }
+    [data-theme="dark"] {
+      --rose: #FF6EB4;
+      --rose-ink: #FF8CC4;
+      --rose-strong: #FF6EB4;
+      --rose-light: #7A2A52;
+      --rose-pale: #3A1E2C;
+      --cream: #121212;
+      --cream-dark: #1A1A1A;
+      --blush: #1A1A1A;
+      --text-dark: #F4F1E8;
+      --text-mid: #D9D5CA;
+      --text-light: #BDB8AB;
+      --white: #1C1C1C;
+      --shadow: rgba(0,0,0,.4);
+      --shadow-md: rgba(0,0,0,.5);
+    }
+    :root body { font-family: var(--f-body); }
+    ::selection { background: var(--amarillo); color: var(--tinta); }
+    :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 4px; }
+    [data-theme="dark"] :focus-visible { outline-color: var(--amarillo); }
+
+    /* Cinta scotch reutilizable */
+    .cinta, :root .hero-content::before, :root .hero-content::after, :root .pol::before,
+    :root .product-card::after, :root .env2-cta::before, :root .contact-form::before, :root .duo-card::before {
+      content: ""; position: absolute; width: 86px; height: 26px; z-index: 4; pointer-events: none;
+      background: rgba(255,255,255,.55);
+      border-left: 1px dashed rgba(20,20,20,.10); border-right: 1px dashed rgba(20,20,20,.10);
+      box-shadow: 0 1px 2px rgba(20,20,20,.12);
+      -webkit-backdrop-filter: saturate(1.1); backdrop-filter: saturate(1.1);
+    }
+
+    /* ── Títulos de sección: letra de fibrón con subrayado a mano ── */
+    :root .section-title {
+      font-family: var(--f-display); font-weight: 800; color: var(--tinta);
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.02; letter-spacing: -0.01em;
+      position: relative; display: inline-block; padding-bottom: 14px; margin-bottom: 14px; text-wrap: balance;
+    }
+    :root .section-title::after {
+      content: ""; position: absolute; left: 0; right: 8%; bottom: 0; height: 12px;
+      background: var(--rose);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8c40-5 90-6 140-4s100 3 154-3' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8c40-5 90-6 140-4s100 3 154-3' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+    }
+    :root .section-sub { color: var(--tinta-suave); font-size: 1.05rem; line-height: 1.6; max-width: 62ch; }
+    [data-theme="dark"] .section-title { color: var(--text-dark); }
+    [data-theme="dark"] .section-sub { color: var(--text-mid); }
+
+    /* ── Botones: carteles chicos ── */
+    :root .btn {
+      font-family: var(--f-display); font-weight: 700; font-size: 1.02rem; letter-spacing: 0;
+      padding: 13px 24px; border: var(--borde); border-radius: var(--pico);
+      box-shadow: var(--papel); transition: transform .25s var(--salida), box-shadow .25s var(--salida), background .2s;
+      display: inline-flex; align-items: center; gap: 8px; line-height: 1.1;
+    }
+    :root .btn:hover { transform: translateY(-3px) rotate(-1.5deg); box-shadow: var(--papel-alto); }
+    :root .btn:active { transform: translateY(1px) scale(.98); box-shadow: var(--papel-pegado); transition-duration: .06s; }
+    :root .btn-primary, :root .btn-dark { background: var(--tinta); color: #fff; }
+    :root .btn-primary:hover, :root .btn-dark:hover { background: var(--tinta); color: #fff; }
+    :root .btn-soft { background: #4BE07A; color: var(--tinta); }
+    :root .btn-soft:hover { background: #4BE07A; color: var(--tinta); }
+    :root .btn-outline { background: var(--afiche); color: var(--tinta); }
+    :root .btn-outline:hover { background: var(--amarillo); color: var(--tinta); }
+    [data-theme="dark"] .btn-primary, [data-theme="dark"] .btn-dark { background: var(--amarillo); color: var(--tinta); }
+
+    /* ── Barra de navegación: tira de afiche ── */
+    :root #navbar { background: var(--afiche); border-bottom: var(--borde); box-shadow: none; }
+    :root #navbar.scrolled { box-shadow: 0 6px 16px rgba(20,20,20,.10); }
+    [data-theme="dark"] #navbar { background: #121212; border-bottom-color: #F4F1E8; }
+    :root .logo-name { font-family: var(--f-display); font-weight: 800; color: var(--tinta); font-size: 1.05rem; }
+    :root .logo-name span { color: var(--tinta-suave); font-family: var(--f-body); font-weight: 600; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+    [data-theme="dark"] .logo-name, [data-theme="dark"] .logo-name span { color: var(--text-dark); }
+    :root .nav-links a { font-family: var(--f-body); font-weight: 600; color: var(--tinta); font-size: .95rem; }
+    :root .nav-links a::after { background: var(--rose); height: 3px; border-radius: 3px; bottom: -4px; }
+    [data-theme="dark"] .nav-links a { color: var(--text-dark); }
+    :root .theme-btn { background: var(--afiche); border: 2px solid var(--tinta); border-radius: var(--pico); }
+    [data-theme="dark"] .theme-btn { background: #222; border-color: #F4F1E8; }
+    :root .hamburger span { background: var(--tinta); }
+    [data-theme="dark"] .hamburger span { background: var(--text-dark); }
+    :root .mobile-menu { background: var(--amarillo); }
+    :root .mobile-link { font-family: var(--f-display); font-weight: 800; color: var(--tinta); }
+    [data-theme="dark"] .mobile-menu { background: #121212; }
+    [data-theme="dark"] .mobile-link { color: var(--amarillo); }
+
+    /* ── INICIO: vidriera amarilla ── */
+    :root #hero {
+      background: var(--amarillo);
+      padding-top: 124px; padding-bottom: 80px; border-bottom: var(--borde);
+    }
+    [data-theme="dark"] #hero { background: #17160C; border-bottom-color: #2a2a2a; }
+    :root #hero .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; align-items: center; }
+    :root .hero-content {
+      background: var(--afiche); color: var(--tinta); position: relative;
+      padding: 44px 40px 34px; border-radius: 3px; transform: rotate(-1.5deg); min-width: 0;
+      box-shadow: var(--papel-alto);
+      animation: pegar .9s var(--salida) .05s backwards;
+    }
+    :root .hero-content::before { top: -12px; left: -18px; transform: rotate(-32deg); }
+    :root .hero-content::after { top: -12px; right: -18px; transform: rotate(30deg); }
+    :root #hero .hero-title {
+      font-family: var(--f-display); font-weight: 800; color: var(--tinta);
+      font-size: clamp(2.3rem, 3.9vw, 3.6rem); line-height: 1; hyphens: manual; letter-spacing: -0.015em; margin-bottom: 22px; text-wrap: balance;
+    }
+    :root #hero .hero-title span {
+      display: inline; color: var(--tinta);
+      background: linear-gradient(transparent 56%, var(--rosa) 56%, var(--rosa) 90%, transparent 90%);
+      -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .08em;
+    }
+    :root #hero .hero-desc { color: var(--tinta-suave); font-size: 1.08rem; line-height: 1.6; max-width: 40ch; margin-bottom: 28px; }
+    :root .hero-cta { gap: 14px; }
+    :root .hero-proof { margin-top: 28px; padding-top: 20px; border-top: 2px dashed rgba(20,20,20,.25); }
+    :root .hp-thumbs img { border-radius: 4px; border: 2px solid var(--tinta); width: 40px; height: 40px; margin-left: -8px; box-shadow: none; }
+    :root .hp-thumbs img:nth-child(odd) { transform: rotate(-5deg); }
+    :root .hp-thumbs img:nth-child(even) { transform: rotate(4deg); }
+    :root .hero-proof strong { font-family: var(--f-display); font-weight: 800; color: var(--tinta); font-size: 1rem; }
+    :root .hero-proof span { color: var(--tinta-suave); }
+
+    /* Fotos pegadas con cinta */
+    :root .hero-collage { aspect-ratio: 1 / .92; }
+    :root .pol { --pad: 8px; background: #fff; border-radius: 2px; box-shadow: var(--papel); }
+    :root .pol::before { top: -13px; left: 50%; margin-left: -43px; transform: rotate(-3deg); }
+    :root .pol-2::before { transform: rotate(4deg); }
+    :root .pol-3::before { transform: rotate(2deg); left: 22%; }
+    :root .pol-4::before { transform: rotate(-6deg); left: auto; right: 12%; }
+    :root .tape { display: none; }
+    [data-theme="dark"] .pol { background: #F4F1E8; }
+    :root .pol:hover { transform: rotate(0) scale(1.03); box-shadow: var(--papel-alto); }
+    :root .pol figcaption {
+      background: var(--tinta); color: #fff; font-family: var(--f-display); font-weight: 700;
+      border-radius: 3px; padding: 5px 12px; box-shadow: none; transform: rotate(-2deg);
+    }
+    :root .pol figcaption svg { stroke: var(--amarillo); }
+    :root .pol-1 { animation: pegar .8s var(--salida) .18s backwards; }
+    :root .pol-2 { animation: pegar .8s var(--salida) .28s backwards; }
+    :root .pol-3 { animation: pegar .8s var(--salida) .38s backwards; }
+    :root .pol-4 { animation: pegar .8s var(--salida) .48s backwards; }
+    :root .hero-note {
+      background: var(--verde); color: var(--tinta); font-family: var(--f-display); font-weight: 700;
+      font-size: 1.15rem; border: 2px solid var(--tinta); border-radius: 3px; box-shadow: var(--papel);
+      animation: pegar .7s var(--salida) .62s backwards;
+    }
+    :root .hero-note::before { background: rgba(255,255,255,.6); }
+    .hero-estrella {
+      position: absolute; z-index: 5; right: -18px; top: -38px; width: 150px; height: 150px;
+      display: grid; place-items: center; text-align: center; transform: rotate(12deg);
+      font-family: var(--f-display); font-weight: 800; font-size: 1.02rem; line-height: 1.05; color: var(--tinta);
+      padding: 0 30px; pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3l8 15 16-8 1 18 18 1-8 16 15 8-15 8 8 16-18 1-1 18-16-8-8 15-8-15-16 8-1-18-18-1 8-16L3 50l15-8-8-16 18-1 1-18 16 8z' fill='%23FF6EB4' stroke='%23141414' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+      filter: drop-shadow(0 8px 10px rgba(20,20,20,.22));
+      animation: estrella .7s var(--salida) .75s backwards;
+    }
+    @keyframes pegar {
+      from { opacity: 0; translate: 0 -26px; scale: 1.05; }
+      to { opacity: 1; translate: 0 0; scale: 1; }
+    }
+    @keyframes estrella {
+      from { opacity: 0; scale: .4; }
+      to { opacity: 1; scale: 1; }
+    }
+    @media (max-width: 900px) {
+      :root #hero { padding-top: 104px; padding-bottom: 56px; }
+      :root #hero .hero-inner { grid-template-columns: 1fr; gap: 44px; }
+      :root .hero-content { padding: 32px 24px 26px; transform: rotate(-1deg); text-align: left; }
+      :root .hero-cta { justify-content: flex-start; }
+      :root .hero-proof { justify-content: flex-start; }
+      .hero-estrella { width: 118px; height: 118px; font-size: .84rem; right: -6px; top: -40px; padding: 0 24px; }
+    }
+    @media (max-width: 768px) { :root .nav-actions .btn { display: none; } }
+    @media (max-width: 480px) {
+      :root #hero .hero-title { font-size: 2.15rem; }
+      :root .hero-content { padding: 30px 20px 24px; }
+      :root .hero-cta .btn { width: 100%; justify-content: center; }
+    }
+
+    /* ── Secciones: un color de cartulina cada una ── */
+    :root section#productos { background: var(--afiche); padding: 96px 0; }
+    :root section#plantillas { background: var(--verde); padding: 96px 0; border-top: var(--borde); border-bottom: var(--borde); }
+    :root section#envios { background: var(--rosa); padding: 96px 0; }
+    :root section#contacto { background: var(--lila); padding: 96px 0; border-top: var(--borde); }
+    [data-theme="dark"] section#productos { background: #121212; }
+    [data-theme="dark"] section#plantillas { background: #0F1A12; border-color: #2a2a2a; }
+    [data-theme="dark"] section#envios { background: #1C1017; }
+    [data-theme="dark"] section#contacto { background: #16121E; border-color: #2a2a2a; }
+    @media (max-width: 700px) {
+      :root section#productos, :root section#plantillas, :root section#envios, :root section#contacto { padding: 64px 0; }
+    }
+
+    /* Filtros: cartelitos */
+    :root .filter-btn {
+      font-family: var(--f-body); font-weight: 600; font-size: .92rem; color: var(--tinta);
+      background: var(--afiche); border: 2px solid var(--tinta); border-radius: var(--pico);
+      padding: 8px 16px; box-shadow: var(--papel-pegado); transition: transform .2s var(--salida), background .15s;
+    }
+    :root .filter-btn:hover { background: var(--amarillo); color: var(--tinta); border-color: var(--tinta); transform: rotate(-2deg); }
+    :root .filter-btn.active { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+    :root .filter-btn:active { transform: scale(.96); }
+    [data-theme="dark"] .filter-btn { background: #1C1C1C; color: var(--text-dark); border-color: #F4F1E8; }
+    [data-theme="dark"] .filter-btn.active { background: var(--amarillo); color: var(--tinta); }
+    :root .swipe-hint { color: var(--tinta-suave); font-family: var(--f-display); }
+
+    /* Tarjetas de producto: carteles de afiche iguales, en fila */
+    :root .products-grid { gap: 30px 26px; }
+    :root .product-card {
+      position: relative; background: var(--afiche); color: var(--tinta);
+      border: var(--borde); border-radius: var(--pico); box-shadow: var(--papel); overflow: visible;
+      transition: transform .3s var(--salida), box-shadow .3s var(--salida);
+    }
+    :root .product-card:nth-child(3n+1) { rotate: -.6deg; }
+    :root .product-card:nth-child(3n+2) { rotate: .5deg; }
+    :root .product-card:hover { transform: translateY(-5px); rotate: 0deg; box-shadow: var(--papel-alto); }
+    :root .product-card:active { transform: translateY(1px) scale(.985); box-shadow: var(--papel-pegado); transition-duration: .06s; }
+    :root .product-card::after { top: -13px; left: 50%; margin-left: -43px; transform: rotate(-4deg); }
+    :root .product-card:nth-child(even)::after { transform: rotate(3deg); }
+    :root .product-card:has(.stock-out) { filter: grayscale(.85); opacity: .78; rotate: 2deg; }
+    :root .product-card:has(.stock-out)::after { transform: rotate(-24deg); left: 6%; margin-left: 0; }
+    [data-theme="dark"] .product-card { background: #F4F1E8; border-color: #F4F1E8; }
+    :root .product-img { border-radius: 7px 13px 0 0 / 12px 7px 0 0; border-bottom: var(--borde); background: #EFEDE6; overflow: hidden; }
+    :root .product-card:hover .product-img img { transform: scale(1.04); }
+    :root .product-info { padding: 16px 18px 18px; }
+    :root .product-cat { font-family: var(--f-body); font-weight: 700; font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; color: var(--tinta-suave); }
+    :root .product-name { font-family: var(--f-display); font-weight: 800; font-size: 1.22rem; line-height: 1.15; color: var(--tinta); }
+    :root .product-desc { color: var(--tinta-suave); font-size: .88rem; }
+    :root .product-footer { align-items: center; }
+    :root .product-price {
+      font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; color: var(--tinta);
+      background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 3px;
+      padding: 2px 11px; transform: rotate(-3deg); display: inline-block; box-shadow: var(--papel-pegado);
+    }
+    :root .product-price.consultar { font-size: .95rem; background: var(--afiche); }
+    :root .product-alcance { font-family: var(--f-body); font-weight: 700; font-size: .72rem; border: 1.5px solid var(--tinta); border-radius: 3px; padding: 2px 8px; }
+    :root .product-alcance.nac { background: var(--verde); color: var(--tinta); }
+    :root .product-alcance.loc { background: var(--lila); color: var(--tinta); }
+    :root .product-stock { font-weight: 600; }
+    :root .stock-ok { color: #1E6B2B; }
+    [data-theme="dark"] .stock-ok { color: #1E6B2B; }
+    :root .product-badge {
+      font-family: var(--f-display); font-weight: 800; font-size: .78rem; letter-spacing: .02em; text-transform: uppercase;
+      background: var(--rosa); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 3px;
+      transform: rotate(-6deg); box-shadow: var(--papel-pegado);
+    }
+    :root .badge-popular { background: var(--amarillo); color: var(--tinta); }
+    :root .product-overlay { background: rgba(20,20,20,.28); }
+    :root .overlay-btn {
+      background: var(--afiche); color: var(--tinta); border: 2px solid var(--tinta); border-radius: var(--pico);
+      display: grid; place-items: center; box-shadow: var(--papel);
+    }
+    :root .overlay-btn:hover { background: var(--amarillo); transform: rotate(-4deg) scale(1.06); }
+    .overlay-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    :root .cat-arrow { background: var(--afiche); color: var(--tinta); border: 2px solid var(--tinta); border-radius: var(--pico); box-shadow: var(--papel-pegado); }
+    :root .cat-arrow:hover:not(:disabled) { background: var(--amarillo); color: var(--tinta); }
+    :root .cat-pageinfo { font-family: var(--f-display); font-weight: 700; color: var(--tinta); }
+    [data-theme="dark"] .cat-pageinfo { color: var(--text-dark); }
+    :root .catalog-empty { font-family: var(--f-display); font-weight: 700; color: var(--tinta); }
+
+    /* ── Envíos sobre rosa ── */
+    :root .env2-info .section-sub { color: var(--tinta); }
+    :root .env2-list li { background: var(--afiche); border: 2px solid var(--tinta); border-radius: var(--pico); box-shadow: var(--papel-pegado); color: var(--tinta); }
+    :root .env2-list b { font-family: var(--f-display); font-weight: 800; color: var(--tinta); }
+    :root .env2-list small { color: var(--tinta-suave); }
+    :root .env2-ic { background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 50%; color: var(--tinta); display: grid; place-items: center; }
+    .env2-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    :root .env2-cta {
+      position: relative; background: var(--afiche); color: var(--tinta);
+      border: none; border-radius: 3px; box-shadow: var(--papel-alto); transform: rotate(1deg);
+    }
+    :root .env2-cta::before { top: -13px; left: 50%; margin-left: -43px; transform: rotate(-3deg); }
+    :root .env2-cta h3 { font-family: var(--f-display); font-weight: 800; color: var(--tinta); }
+    :root .env2-cta p { color: var(--tinta-suave); }
+    :root .env2-correos span { background: var(--celeste); color: var(--tinta); border: 1.5px solid var(--tinta); border-radius: 3px; font-weight: 700; }
+    :root .envio-input, :root .contact-form input, :root .contact-form textarea, :root .contact-form select {
+      background: #fff; color: var(--tinta); border: 2px solid var(--tinta); border-radius: 6px; font-family: var(--f-body);
+    }
+    :root .envio-input::placeholder, :root .contact-form input::placeholder, :root .contact-form textarea::placeholder { color: #6B675E; }
+    :root .envio-input:focus, :root .contact-form input:focus, :root .contact-form textarea:focus { outline: none; border-color: var(--tinta); box-shadow: 0 0 0 4px var(--amarillo); }
+    [data-theme="dark"] .env2-list li, [data-theme="dark"] .env2-cta, [data-theme="dark"] .contact-form, [data-theme="dark"] .duo-card, [data-theme="dark"] .contact-item { background: #F4F1E8; }
+    [data-theme="dark"] .env2-info .section-sub { color: var(--text-mid); }
+
+    /* ── Contacto sobre lila ── */
+    :root .contact-info > p { color: var(--tinta) !important; }
+    [data-theme="dark"] .contact-info > p { color: var(--text-mid) !important; }
+    :root .contact-item { background: var(--afiche); border: 2px solid var(--tinta); border-radius: var(--pico); box-shadow: var(--papel-pegado); }
+    :root .contact-icon { background: var(--amarillo); border: 2px solid var(--tinta); border-radius: 50%; color: var(--tinta); display: grid; place-items: center; }
+    .contact-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    :root .contact-item-title { font-family: var(--f-display); font-weight: 800; color: var(--tinta); }
+    :root .contact-item-val { color: var(--tinta-suave); }
+    :root .contact-form { position: relative; background: var(--afiche); border: none; border-radius: 3px; box-shadow: var(--papel-alto); transform: rotate(-.8deg); }
+    :root .contact-form::before { top: -13px; left: 50%; margin-left: -43px; transform: rotate(4deg); }
+    :root .contact-form label { color: var(--tinta); font-weight: 600; }
+    :root .form-title { font-family: var(--f-display); font-weight: 800; color: var(--tinta); }
+    :root .form-sub, :root .form-note { color: var(--tinta-suave); }
+    :root .duo-card { position: relative; background: var(--afiche); color: var(--tinta); border: none; border-radius: 3px; box-shadow: var(--papel-alto); }
+    :root .duo-card::before { top: -13px; left: 18%; transform: rotate(-5deg); }
+    :root .duo-card.local-card { rotate: .6deg; }
+    :root .duo-card.about-card { rotate: -.6deg; }
+    :root .duo-title { font-family: var(--f-display); font-weight: 800; color: var(--tinta); }
+    :root .duo-text { color: var(--tinta-suave); }
+    :root .local-dir, :root .local-hora { color: var(--tinta); }
+    :root .local-mapa { border: 2px solid var(--tinta); border-radius: 6px; overflow: hidden; }
+    :root .resena-cta { background: var(--amarillo); border: 2px solid var(--tinta); color: var(--tinta); border-radius: var(--pico); }
+    :root .resena-stars { color: var(--tinta); }
+
+    /* ── Pie: negro fibrón ── */
+    :root footer { background: var(--tinta); color: #F4F1E8; border-top: var(--borde); }
+    :root .footer-title { font-family: var(--f-display); font-weight: 800; color: var(--amarillo); }
+    :root .footer-desc, :root .footer-links a, :root .footer-bottom { color: #D9D5CA; }
+    :root .footer-links a:hover { color: var(--amarillo); }
+    :root .social-link { background: transparent; border: 2px solid #F4F1E8; color: #F4F1E8; border-radius: var(--pico); }
+    :root .social-link:hover { background: var(--amarillo); color: var(--tinta); border-color: var(--amarillo); }
+
+    /* Flotantes */
+    :root .scroll-top { background: var(--afiche); color: var(--tinta); border: 2px solid var(--tinta); border-radius: var(--pico); box-shadow: var(--papel); }
+    :root .scroll-top:hover { background: var(--amarillo); color: var(--tinta); }
+    [data-theme="dark"] .scroll-top { background: #F4F1E8; color: var(--tinta); }
+    :root .whatsapp-tooltip { font-family: var(--f-display); font-weight: 700; background: var(--tinta); color: #fff; border-radius: 3px; }
+    :root .lightbox-name { font-family: var(--f-display); font-weight: 800; }
+    :root .lightbox-close { background: var(--afiche); color: var(--tinta); border: 2px solid var(--tinta); }
+    :root .lightbox-close:hover { background: var(--amarillo); }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root .hero-content, :root .pol, :root .hero-note, .hero-estrella { animation: none; }
+      :root .btn, :root .product-card, :root .filter-btn { transition: none; }
+    }
+  </style>
   <section id="envios">
     <div class="container">
       <div class="env2">
         <div class="env2-info fade-up">
-          <h2 class="section-title">Remeras y buzos a todo el país 📦</h2>
+          <h2 class="section-title">Remeras y buzos a todo el país</h2>
           <p class="section-sub">Las remeras y buzos estampados te los enviamos por Correo Argentino o Andreani. El resto de los productos se retiran en el local de San Pedro.</p>
           <ul class="env2-list">
-            <li><span class="env2-ic">🚚</span><div><b>A domicilio</b><small>En la puerta de tu casa, a cualquier punto del país.</small></div></li>
-            <li><span class="env2-ic">🏢</span><div><b>Retiro en sucursal</b><small>Elegí la sucursal más cercana y retirá cuando te quede cómodo.</small></div></li>
-            <li><span class="env2-ic">🏠</span><div><b>Resto de productos</b><small>Retiro en Aristóbulo del Valle 228, San Pedro.</small></div></li>
-            <li><span class="env2-ic">📍</span><div><b>Seguimiento</b><small>Te pasamos el número para seguir tu paquete.</small></div></li>
+            <li><span class="env2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><div><b>A domicilio</b><small>En la puerta de tu casa, a cualquier punto del país.</small></div></li>
+            <li><span class="env2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h10v17M14 9h6v12M7 8h4M7 12h4M7 16h4"/></svg></span><div><b>Retiro en sucursal</b><small>Elegí la sucursal más cercana y retirá cuando te quede cómodo.</small></div></li>
+            <li><span class="env2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span><div><b>Resto de productos</b><small>Retiro en Aristóbulo del Valle 228, San Pedro.</small></div></li>
+            <li><span class="env2-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Seguimiento</b><small>Te pasamos el número para seguir tu paquete.</small></div></li>
           </ul>
         </div>
         <div class="env2-cta fade-up delay-1">
@@ -2068,7 +2427,7 @@
             <input type="text" id="envProvincia" placeholder="Provincia *" class="envio-input" aria-label="Provincia">
             <input type="text" id="envCP" placeholder="Código Postal" class="envio-input" aria-label="Código postal">
             <input type="text" id="envDireccion" placeholder="Calle y número" class="envio-input" aria-label="Dirección">
-            <button type="button" class="btn btn-primary" onclick="consultarEnvio()">💬 Consultar costo de envío</button>
+            <button type="button" class="btn btn-primary" onclick="consultarEnvio()">Consultar costo de envío</button>
           </div>
         </div>
       </div>
@@ -2081,12 +2440,12 @@
       <div class="contact-grid">
         <div class="contact-info fade-up">
           <div style="margin-bottom:32px">
-            <h2 class="section-title" style="margin-top:12px">¡Hablemos! 💌</h2>
+            <h2 class="section-title" style="margin-top:12px">¡Hablemos!</h2>
             <p class="section-sub">¿Tenés una idea? ¿Querés personalizar algo? Escribime sin miedo.</p>
           </div>
           <p style="color:var(--text-mid);font-size:0.9rem;line-height:1.7">Podés contactarme por el formulario, por WhatsApp o directamente por Instagram. Respondo en el día (o antes 😊).</p>
           <div class="contact-item">
-            <div class="contact-icon">📱</div>
+            <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></div>
             <div class="contact-item-body">
               <div class="contact-item-title">WhatsApp</div>
               <div class="contact-item-val">+54 9 3329 33-6646</div>
@@ -2096,7 +2455,7 @@
             </a>
           </div>
           <div class="contact-item">
-            <div class="contact-icon">📷</div>
+            <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></div>
             <div class="contact-item-body">
               <div class="contact-item-title">Instagram</div>
               <!-- 📌 REEMPLAZAR con tu usuario de Instagram real -->
@@ -2108,7 +2467,7 @@
             </a>
           </div>
           <div class="contact-item">
-            <div class="contact-icon">👥</div>
+            <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></div>
             <div class="contact-item-body">
               <div class="contact-item-title">Facebook</div>
               <div class="contact-item-val">Pixeles Creativos Gráfica</div>
@@ -2118,7 +2477,7 @@
             </a>
           </div>
           <div class="contact-item">
-            <div class="contact-icon">⏰</div>
+            <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
             <div class="contact-item-body">
               <div class="contact-item-title">Horario de atención</div>
               <!-- 📌 REEMPLAZAR con tu horario real -->
@@ -2446,7 +2805,7 @@
       const lbImg = document.getElementById('lightboxImg');
       const priceEl = document.getElementById('lightboxPrice');
       const price = card.dataset.price || '';
-      if (price === 'Consultar') { priceEl.textContent = '💬 A consultar'; priceEl.style.fontSize = '1rem'; priceEl.style.color = 'var(--text-light)'; }
+      if (price === 'Consultar') { priceEl.textContent = 'A consultar'; priceEl.style.fontSize = '1rem'; priceEl.style.color = 'var(--text-light)'; }
       else { priceEl.textContent = price; priceEl.style.fontSize = '1.6rem'; priceEl.style.color = 'var(--rose)'; }
 
       // Build images array from data-images (pipe-separated) or single img element
@@ -2697,7 +3056,7 @@
       const sinStock = stockVal.includes('sin');
       const porTemporada = stockVal.includes('temporada');
       const priceHtml = (p.precio||'').toLowerCase()==='consultar'
-        ? '<span class="product-price consultar">💬 A consultar</span>'
+        ? '<span class="product-price consultar">A consultar</span>'
         : `<span class="product-price" style="font-weight:700">${pcgEsc(p.precio)}</span>`;
       const waText = encodeURIComponent('Hola! Me interesa ' + p.nombre + ' 🌸');
       const imgHtml = imgSrc
@@ -2709,13 +3068,13 @@
       return { catKey, html: `<div class="product-card visible" data-category="${pcgEsc(catKey)}" data-name="${pcgEsc(p.nombre)}" data-desc="${pcgEsc(desc)}" data-price="${pcgEsc(p.precio||'')}" data-cat="${pcgEsc(catLabel)}" ${imagesAttr}>
         <div class="product-img">${imgHtml}${badge}
           <div class="product-overlay">
-            <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))">🔍</button>
-            <a href="https://wa.me/5493329336646?text=${waText}" target="_blank" class="overlay-btn">💬</a>
+            <button class="overlay-btn" onclick="openLightbox(this.closest('.product-card'))" aria-label="Ver producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+            <a href="https://wa.me/5493329336646?text=${waText}" target="_blank" class="overlay-btn" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/></svg></a>
           </div>
         </div>
         <div class="product-info">
           <div class="product-cat">${pcgEsc(catLabel)}</div>
-          ${catKey === 'indumentaria' ? '<div class="product-alcance nac">🚚 Envío a todo el país</div>' : '<div class="product-alcance loc">📍 Retiro en San Pedro</div>'}
+          ${catKey === 'indumentaria' ? '<div class="product-alcance nac">Envío a todo el país</div>' : '<div class="product-alcance loc">Retiro en San Pedro</div>'}
           <h3 class="product-name">${pcgEsc(p.nombre)}</h3>
           <p class="product-desc">${pcgEsc(descPlain.length>70?descPlain.substring(0,70)+'…':descPlain)}</p>
           <div class="product-footer">
@@ -3105,20 +3464,19 @@
     // Solo en modo claro; en modo oscuro se mantienen los colores originales.
     function aplicarColores(aj, delServidor) {
       const hex = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v : '';
-      const SECC = { color_inicio: '#hero', color_productos: '#productos', color_plantillas: '#plantillas', color_envios: '#envios', color_contacto: '#contacto' };
+      // claves color2_*: las del diseño anterior (color_*) no se aplican a este
+      const SECC = { color2_inicio: '#hero', color2_productos: '#productos', color2_plantillas: '#plantillas', color2_envios: '#envios', color2_contacto: '#contacto' };
       const L = ':root:not([data-theme="dark"]) ';
       const oscuro = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) < 140; };
       let css = '';
       for (const k in SECC) {
         const c = hex(aj[k]); if (!c) continue;
         const sel = L + SECC[k];
-        css += k === 'color_inicio'
-          ? `${sel}{background:linear-gradient(150deg,${c} 0%,color-mix(in srgb,${c} 45%,#fff) 55%,${c} 100%)!important}`
-          : `${sel}{background:${c}!important}`;
+        css += `${sel}{background:${c}!important}`;
         // fondo oscuro: títulos y textos del encabezado en claro (las tarjetas quedan igual)
         if (oscuro(c)) css += `${sel} :is(.section-title,.section-sub,.hero-title,.hero-desc,.hero-script,.env2-info .section-sub){color:#fff!important}`;
       }
-      const acc = hex(aj.color_principal);
+      const acc = hex(aj.color2_principal);
       // un color principal muy claro deja los botones blancos sobre blanco: se ignora
       const claro = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 185; };
       if (acc && !claro(acc)) css += `${L}{--rose:${acc};--rose-light:color-mix(in srgb,${acc} 60%,#fff);--rose-pale:color-mix(in srgb,${acc} 18%,#fff)}`;
@@ -3126,8 +3484,8 @@
       if (!st) { st = document.createElement('style'); st.id = 'pcg-colores'; document.head.appendChild(st); }
       st.textContent = css;
       if (delServidor) try {
-        const g = {}; for (const k in aj) if (k.startsWith('color_')) g[k] = aj[k];
-        localStorage.setItem('pcg_colores', JSON.stringify(g));
+        const g = {}; for (const k in aj) if (k.startsWith('color2_')) g[k] = aj[k];
+        localStorage.setItem('pcg_colores2', JSON.stringify(g));
       } catch (e) {}
     }
     // Vista previa dentro del panel (?vista=panel): modo claro, sin guardar nada, colores llegan por mensaje
@@ -3141,7 +3499,7 @@
       });
       if (parent !== window) parent.postMessage({ pcg: 'vista-lista' }, location.origin);
     } else {
-      try { aplicarColores(JSON.parse(localStorage.getItem('pcg_colores') || '{}')); } catch (e) {}
+      try { aplicarColores(JSON.parse(localStorage.getItem('pcg_colores2') || '{}')); } catch (e) {}
     }
     supaGet('ajustes?select=clave,valor')
       .then(rows => { const aj = Object.fromEntries(rows.map(r => [r.clave, r.valor])); aplicarTema(aj, !VISTA_PANEL); if (!VISTA_PANEL) aplicarColores(aj, true); })

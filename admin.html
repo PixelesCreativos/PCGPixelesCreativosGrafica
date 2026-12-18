@@ -532,15 +532,15 @@
 
   /* ---------- colores de la página (tabla ajustes, claves color_*) ---------- */
   const COLORES=[
-    ['color_principal','Color principal','Botones, etiquetas y detalles (elegí un color medio u oscuro)',['#9B7BC4','#C2417A','#E0679B','#2F7FD6','#2F9E6E','#E08A2E','#2E2438']],
-    ['color_inicio','Inicio','Portada con las fotos',['#F1E9FB','#FDE8F0','#E8F1FB','#E9F7EF','#FFF4E0','#FAF8FF','#FFFFFF']],
-    ['color_productos','Productos','Catálogo',['#FAF8FF','#FFFFFF','#FDF2F7','#F2F7FD','#F2FAF5','#FFF8EC','#F1E9FB']],
-    ['color_plantillas','Plantillas','Plantillas digitales',['#F0ECF7','#FFFFFF','#FDE8F0','#E8F1FB','#E9F7EF','#FFF4E0','#F1E9FB']],
-    ['color_envios','Envíos','Envíos y consulta de costo',['#FAF8FF','#FFFFFF','#FDF2F7','#F2F7FD','#F2FAF5','#FFF8EC','#F0ECF7']],
-    ['color_contacto','Contacto','Contacto, Sobre mí y ubicación',['#FAF8FF','#FFFFFF','#FDF2F7','#F2F7FD','#F2FAF5','#FFF8EC','#F1E9FB']],
+    ['color2_principal','Color de detalles','Subrayados y resaltados (elegí un color medio u oscuro)',['#E0177A','#E8322B','#2F6FE0','#1E8A4C','#7A3FD0','#141414']],
+    ['color2_inicio','Inicio','Portada con las fotos',['#F7EE3A','#FF6EB4','#6EEB8E','#7FD3FF','#FFA94D','#C7A6F2','#FFFFFF']],
+    ['color2_productos','Productos','Catálogo',['#FFFFFF','#FFF9D6','#FFE3F0','#E3FBEA','#E6F4FF','#F1E8FF']],
+    ['color2_plantillas','Plantillas','Plantillas digitales',['#6EEB8E','#F7EE3A','#FF6EB4','#7FD3FF','#FFA94D','#C7A6F2','#FFFFFF']],
+    ['color2_envios','Envíos','Envíos y consulta de costo',['#FF6EB4','#F7EE3A','#6EEB8E','#7FD3FF','#FFA94D','#C7A6F2','#FFFFFF']],
+    ['color2_contacto','Contacto','Contacto, Sobre mí y ubicación',['#C7A6F2','#F7EE3A','#FF6EB4','#6EEB8E','#7FD3FF','#FFA94D','#FFFFFF']],
   ];
   const colVal={};let colSel='';
-  const IR={color_principal:'#inicio',color_inicio:'#inicio',color_productos:'#productos',color_plantillas:'#plantillas',color_envios:'#envios',color_contacto:'#contacto'};
+  const IR={color2_principal:'#inicio',color2_inicio:'#inicio',color2_productos:'#productos',color2_plantillas:'#plantillas',color2_envios:'#envios',color2_contacto:'#contacto'};
   function vista(msg){const f=$('vistaFrame');if(f&&f.contentWindow)f.contentWindow.postMessage(Object.assign({pcg:'vista'},msg),location.origin)}
   addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.pcg==='vista-lista')vista({colores:colVal})});
   function pintarColores(){
@@ -556,7 +556,7 @@
   function colMsg(t,ok){$('colMsg').textContent=t;$('colMsg').className='msg'+(ok?' ok':'')}
   async function cargarColores(){
     colMsg('Cargando…',true);
-    const {data,error}=await sb.from('ajustes').select('clave,valor').like('clave','color_%');
+    const {data,error}=await sb.from('ajustes').select('clave,valor').like('clave','color2_%');
     if(error){colMsg('No se pudieron cargar: '+error.message);return}
     COLORES.forEach(([k])=>colVal[k]='');data.forEach(x=>colVal[x.clave]=x.valor||'');
     pintarColores();colMsg('');vista({colores:colVal});
@@ -564,7 +564,7 @@
   $('colReset').addEventListener('click',()=>{COLORES.forEach(([k])=>colVal[k]='');pintarColores();vista({colores:colVal});colMsg('Tocá Guardar para aplicar los colores originales.',true)});
   $('formColores').addEventListener('submit',async e=>{
     e.preventDefault();$('colGuardar').disabled=true;colMsg('Guardando…',true);
-    const pr=colVal.color_principal||'';
+    const pr=colVal.color2_principal||'';
     if(/^#[0-9a-f]{6}$/i.test(pr)){const n=parseInt(pr.slice(1),16);if(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255)>185){$('colGuardar').disabled=false;colMsg('El color principal es muy claro: los botones quedarían blancos sobre blanco. Elegí uno más oscuro.');return}}
     const filas=COLORES.map(([k])=>({clave:k,valor:/^#[0-9a-f]{6}$/i.test(colVal[k]||'')?colVal[k]:''}));
     const {error}=await sb.from('ajustes').upsert(filas,{onConflict:'clave'});
