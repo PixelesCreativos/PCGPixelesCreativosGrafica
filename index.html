@@ -3106,8 +3106,36 @@
       cuadro();
     }
     try { aplicarTema(JSON.parse(localStorage.getItem('pcg_tema') || '{}')); } catch (e) { aplicarTema({}); }
+    // ── Colores elegidos en el panel (ajustes color_*) ──────────────────────
+    // Solo en modo claro; en modo oscuro se mantienen los colores originales.
+    function aplicarColores(aj, delServidor) {
+      const hex = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v : '';
+      const SECC = { color_inicio: '#hero', color_productos: '#productos', color_plantillas: '#plantillas', color_envios: '#envios', color_contacto: '#contacto' };
+      const L = ':root:not([data-theme="dark"]) ';
+      const oscuro = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) < 140; };
+      let css = '';
+      for (const k in SECC) {
+        const c = hex(aj[k]); if (!c) continue;
+        const sel = L + SECC[k];
+        css += k === 'color_inicio'
+          ? `${sel}{background:linear-gradient(150deg,${c} 0%,color-mix(in srgb,${c} 45%,#fff) 55%,${c} 100%)!important}`
+          : `${sel}{background:${c}!important}`;
+        // fondo oscuro: títulos y textos del encabezado en claro (las tarjetas quedan igual)
+        if (oscuro(c)) css += `${sel} :is(.section-title,.section-sub,.hero-title,.hero-desc,.hero-script,.env2-info .section-sub){color:#fff!important}`;
+      }
+      const acc = hex(aj.color_principal);
+      if (acc) css += `${L}{--rose:${acc};--rose-light:color-mix(in srgb,${acc} 60%,#fff);--rose-pale:color-mix(in srgb,${acc} 18%,#fff)}`;
+      let st = document.getElementById('pcg-colores');
+      if (!st) { st = document.createElement('style'); st.id = 'pcg-colores'; document.head.appendChild(st); }
+      st.textContent = css;
+      if (delServidor) try {
+        const g = {}; for (const k in aj) if (k.startsWith('color_')) g[k] = aj[k];
+        localStorage.setItem('pcg_colores', JSON.stringify(g));
+      } catch (e) {}
+    }
+    try { aplicarColores(JSON.parse(localStorage.getItem('pcg_colores') || '{}')); } catch (e) {}
     supaGet('ajustes?select=clave,valor')
-      .then(rows => aplicarTema(Object.fromEntries(rows.map(r => [r.clave, r.valor])), true))
+      .then(rows => { const aj = Object.fromEntries(rows.map(r => [r.clave, r.valor])); aplicarTema(aj, true); aplicarColores(aj, true); })
       .catch(() => { /* sin tabla o sin conexión: queda la decoración según la fecha */ });
     // ── end fechas especiales ────────────────────────────────────────────────
 

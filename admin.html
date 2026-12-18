@@ -107,6 +107,15 @@
   .catrow .em{width:40px;height:40px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:1.2rem}
   .catrow .cn b{display:block;font-weight:600}.catrow .cn small{color:var(--muted);font-size:.78rem}
   .catrow input{max-width:260px}.catrow .em input{width:40px;text-align:center;padding:6px 2px}
+  .cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .colrow{border:1px solid var(--line);border-radius:6px;padding:12px}
+  .colrow b{display:block;font-size:.9rem}.colrow small{display:block;color:var(--muted);font-size:.78rem;margin:2px 0 10px}
+  .sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .sw button{width:28px;height:28px;border-radius:6px;border:2px solid var(--line);cursor:pointer;padding:0}
+  .sw button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--acc)}
+  .sw button.def{background:repeating-linear-gradient(45deg,#fff 0 4px,#eee 4px 8px)!important;font-size:.6rem;width:auto;padding:0 8px;color:#555}
+  .sw input[type=color]{width:34px;height:30px;border:1px solid var(--line);border-radius:6px;padding:2px;background:var(--card);cursor:pointer}
+  #colMsg.ok{color:var(--ok)}
   .topts{display:grid;gap:8px}
   .topt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:6px;cursor:pointer;transition:border-color .12s,background .12s}
   .topt:hover{background:var(--soft)}
@@ -280,6 +289,7 @@
     <button class="nav" data-tab="cats"><svg class="i" data-ic="tag"></svg>Categorías</button>
     <button class="nav" data-tab="car"><svg class="i" data-ic="image"></svg>Carrusel</button>
     <button class="nav" data-tab="fechas"><svg class="i" data-ic="calendar"></svg>Fechas especiales</button>
+    <button class="nav" data-tab="colores"><svg class="i" data-ic="palette"></svg>Colores</button>
     <div class="navt">Herramientas</div>
     <a class="nav" href="./" target="_blank" rel="noopener"><svg class="i" data-ic="globe"></svg>Ver sitio</a>
     <button class="nav" id="backup"><svg class="i" data-ic="download"></svg>Descargar respaldo</button>
@@ -339,6 +349,22 @@
         </div>
         <div class="hint" style="margin:0;padding:12px 16px;border-bottom:1px solid var(--line)">Son las imágenes grandes de la portada. Si no hay ninguna visible, el carrusel se oculta automáticamente.</div>
         <div id="carList"></div>
+      </div>
+    </section>
+
+    <!-- COLORES -->
+    <section id="tab-colores" class="hidden">
+      <div class="panel">
+        <div class="phead"><h3>Colores de la página</h3><a class="btn ghost sm" href="./" target="_blank" rel="noopener">Ver sitio</a></div>
+        <div class="hint" style="margin:0;padding:12px 16px;border-bottom:1px solid var(--line)">Elegí el color de fondo de cada sección y el color principal (botones, etiquetas y detalles). Los colores claros se leen mejor. En modo oscuro la página mantiene sus colores originales.</div>
+        <form id="formColores" style="padding:16px">
+          <div class="cols" id="colList"></div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap">
+            <button class="btn" type="submit" id="colGuardar">Guardar</button>
+            <button class="btn ghost" type="button" id="colReset">Volver a los originales</button>
+            <span class="msg" id="colMsg"></span>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -448,6 +474,7 @@
     upload:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
     logout:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>',
     close:'<path d="M18 6L6 18M6 6l12 12"/>',
+    palette:'<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 000 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0022 9.8C22 5.5 17.5 2 12 2z"/>',
     calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h.01M12 15h.01M16 15h.01"/>',
     tag:'<path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><path d="M7 7h.01"/>'};
   const ic=n=>'<svg class="i" viewBox="0 0 24 24">'+(P[n]||'')+'</svg>';
@@ -481,12 +508,49 @@
   document.querySelectorAll('.nav[data-tab]').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.nav[data-tab]').forEach(x=>x.classList.toggle('on',x===b));
     const t=b.dataset.tab, p=t==='prods';
-    ['prods','cats','car','fechas'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t));
-    $('ttl').textContent={prods:'Productos',cats:'Categorías',car:'Carrusel',fechas:'Fechas especiales'}[t];$('newProd').classList.toggle('hidden',!p);
+    ['prods','cats','car','fechas','colores'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t));
+    $('ttl').textContent={prods:'Productos',cats:'Categorías',car:'Carrusel',fechas:'Fechas especiales',colores:'Colores'}[t];$('newProd').classList.toggle('hidden',!p);
     if(t==='cats')renderCatList();
     if(t==='fechas')cargarTema();
+    if(t==='colores')cargarColores();
     $('sub').style.display=p?'':'none';$('fab').style.display=p?'':'none';
   }));
+
+  /* ---------- colores de la página (tabla ajustes, claves color_*) ---------- */
+  const COLORES=[
+    ['color_principal','Color principal','Botones, etiquetas y detalles',['#9B7BC4','#C2417A','#E0679B','#2F7FD6','#2F9E6E','#E08A2E','#2E2438']],
+    ['color_inicio','Inicio','Portada con las fotos',['#F1E9FB','#FDE8F0','#E8F1FB','#E9F7EF','#FFF4E0','#FAF8FF','#FFFFFF']],
+    ['color_productos','Productos','Catálogo',['#FAF8FF','#FFFFFF','#FDF2F7','#F2F7FD','#F2FAF5','#FFF8EC','#F1E9FB']],
+    ['color_plantillas','Plantillas','Plantillas digitales',['#F0ECF7','#FFFFFF','#FDE8F0','#E8F1FB','#E9F7EF','#FFF4E0','#F1E9FB']],
+    ['color_envios','Envíos','Envíos y consulta de costo',['#FAF8FF','#FFFFFF','#FDF2F7','#F2F7FD','#F2FAF5','#FFF8EC','#F0ECF7']],
+    ['color_contacto','Contacto','Contacto, Sobre mí y ubicación',['#FAF8FF','#FFFFFF','#FDF2F7','#F2F7FD','#F2FAF5','#FFF8EC','#F1E9FB']],
+  ];
+  const colVal={};
+  function pintarColores(){
+    $('colList').innerHTML=COLORES.map(([k,n,d,sw])=>{const v=colVal[k]||'';return `<div class="colrow"><b>${n}</b><small>${d}</small><div class="sw" data-k="${k}">
+      <button type="button" class="def${v?'':' on'}" data-c="" title="Original">Original</button>
+      ${sw.map(c=>`<button type="button" data-c="${c}" class="${v.toLowerCase()===c.toLowerCase()?'on':''}" style="background:${c}" title="${c}" aria-label="Color ${c}"></button>`).join('')}
+      <input type="color" value="${v||sw[0]}" title="Elegir otro color" aria-label="Elegir otro color para ${n}"></div></div>`}).join('');
+  }
+  $('colList').addEventListener('click',e=>{const b=e.target.closest('.sw button');if(!b)return;colVal[b.parentElement.dataset.k]=b.dataset.c;pintarColores()});
+  $('colList').addEventListener('change',e=>{if(e.target.type!=='color')return;colVal[e.target.parentElement.dataset.k]=e.target.value;pintarColores()});
+  function colMsg(t,ok){$('colMsg').textContent=t;$('colMsg').className='msg'+(ok?' ok':'')}
+  async function cargarColores(){
+    colMsg('Cargando…',true);
+    const {data,error}=await sb.from('ajustes').select('clave,valor').like('clave','color_%');
+    if(error){colMsg('No se pudieron cargar: '+error.message);return}
+    COLORES.forEach(([k])=>colVal[k]='');data.forEach(x=>colVal[x.clave]=x.valor||'');
+    pintarColores();colMsg('');
+  }
+  $('colReset').addEventListener('click',()=>{COLORES.forEach(([k])=>colVal[k]='');pintarColores();colMsg('Tocá Guardar para aplicar los colores originales.',true)});
+  $('formColores').addEventListener('submit',async e=>{
+    e.preventDefault();$('colGuardar').disabled=true;colMsg('Guardando…',true);
+    const filas=COLORES.map(([k])=>({clave:k,valor:/^#[0-9a-f]{6}$/i.test(colVal[k]||'')?colVal[k]:''}));
+    const {error}=await sb.from('ajustes').upsert(filas,{onConflict:'clave'});
+    $('colGuardar').disabled=false;
+    if(error){colMsg('No se pudo guardar: '+error.message);return}
+    colMsg('Guardado. Recargá la página para verlo.',true);toast('Colores guardados');
+  });
 
   /* ---------- fechas especiales (tabla ajustes) ---------- */
   const FECHAS=[
