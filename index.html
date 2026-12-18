@@ -2705,10 +2705,10 @@
 
     /* ── Visitá la papelería + reseñas en Google ── */
     /* Sobre mí y papelería: tarjetas compactas, misma altura; foto y mapa del mismo tamaño arriba */
-    .duo-grid { max-width: 980px; margin-left: auto; margin-right: auto; gap: 24px; }
-    .about-card-foto { height: 250px; flex: none; }
-    .about-card-foto img { height: 100%; object-fit: cover; object-position: 50% 28%; }
-    .local-card .local-mapa { order: -1; flex: none; height: 250px; min-height: 0; margin: 0; border-width: 0 0 2px; border-radius: 0; }
+    .duo-grid { max-width: 1080px; margin-left: auto; margin-right: auto; gap: 24px; }
+    .about-card-foto { height: 400px; flex: none; }
+    .about-card-foto img { height: 100%; object-fit: cover; object-position: 50% 45%; }
+    .local-card .local-mapa { order: -1; flex: none; height: 400px; min-height: 0; margin: 0; border-width: 0 0 2px; border-radius: 0; }
     .local-card .local-mapa iframe { min-height: 0; height: 100%; }
     .duo-card .duo-body { padding: 20px 24px 18px; }
     .duo-card .duo-title { font-size: clamp(1.2rem, 2.2vw, 1.45rem); margin: 0 0 8px; }
@@ -2716,7 +2716,7 @@
     .duo-card .local-acciones { margin: auto 0 0; padding-top: 14px; }
     .duo-card .duo-body { flex: 1; }
     :root .duo-card#sobre-mi { padding: 0; scroll-margin-top: 110px; }
-    @media (max-width: 900px) { .about-card-foto, .local-card .local-mapa { height: 220px; } }
+    @media (max-width: 900px) { .about-card-foto, .local-card .local-mapa { height: 340px; } }
     .local-dir, .local-hora { display: flex; gap: 10px; align-items: flex-start; }
     .local-dir svg, .local-hora svg { flex: none; width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: #E0177A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .resenas {
@@ -2955,7 +2955,6 @@
             <p class="local-hora"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Lunes a sábado · 9 a 21 hs</span></p>
             <div class="local-acciones">
             <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Arist%C3%B3bulo%20del%20Valle%20228%2C%20San%20Pedro&amp;destination_place_id=ChIJhc0nFwAjupURBzUPqXWQFMk" target="_blank" rel="noopener">Cómo llegar</a>
-            <a class="btn local-btn-sec" href="https://wa.me/5493329336646?text=Hola!%20Quiero%20pasar%20por%20la%20papeler%C3%ADa" target="_blank" rel="noopener">Avisame que paso</a>
             </div>
           </div>
           <div class="local-mapa">
