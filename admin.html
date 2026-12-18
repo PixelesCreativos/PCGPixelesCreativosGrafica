@@ -308,7 +308,6 @@
     <button class="nav" data-tab="cats"><svg class="i" data-ic="tag"></svg>Categorías</button>
     <button class="nav" data-tab="car"><svg class="i" data-ic="image"></svg>Carrusel</button>
     <button class="nav" data-tab="fechas"><svg class="i" data-ic="calendar"></svg>Fechas especiales</button>
-    <button class="nav" data-tab="colores"><svg class="i" data-ic="palette"></svg>Colores</button>
     <div class="navt">Herramientas</div>
     <a class="nav" href="./" target="_blank" rel="noopener"><svg class="i" data-ic="globe"></svg>Ver sitio</a>
     <button class="nav" id="backup"><svg class="i" data-ic="download"></svg>Descargar respaldo</button>
@@ -369,28 +368,6 @@
         </div>
         <div class="hint" style="margin:0;padding:12px 16px;border-bottom:1px solid var(--line)">Son las imágenes grandes de la portada. Si no hay ninguna visible, el carrusel se oculta automáticamente.</div>
         <div id="carList"></div>
-      </div>
-    </section>
-
-    <!-- COLORES -->
-    <section id="tab-colores" class="hidden">
-      <div class="panel">
-        <div class="phead"><h3>Colores de la página</h3><a class="btn ghost sm" href="./" target="_blank" rel="noopener">Ver sitio</a></div>
-        <div class="hint" style="margin:0;padding:12px 16px;border-bottom:1px solid var(--line)">Elegí el color de fondo de cada sección y el color principal (botones, etiquetas y detalles). Los colores claros se leen mejor. En modo oscuro la página mantiene sus colores originales.</div>
-        <form id="formColores" style="padding:16px">
-          <div class="colwrap">
-            <div class="cols" id="colList"></div>
-            <div class="vista">
-              <div class="vista-top"><span>Vista previa (sin guardar)</span><small>Tocá una sección para ir a ella</small></div>
-              <div class="vista-marco"><iframe id="vistaFrame" title="Vista previa de la página" src="./?vista=panel&amp;tema=ninguno" loading="lazy"></iframe></div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap">
-            <button class="btn" type="submit" id="colGuardar">Guardar</button>
-            <button class="btn ghost" type="button" id="colReset">Volver a los originales</button>
-            <span class="msg" id="colMsg"></span>
-          </div>
-        </form>
       </div>
     </section>
 
@@ -535,56 +512,12 @@
   document.querySelectorAll('.nav[data-tab]').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.nav[data-tab]').forEach(x=>x.classList.toggle('on',x===b));
     const t=b.dataset.tab, p=t==='prods';
-    ['prods','cats','car','fechas','colores'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t));
-    $('ttl').textContent={prods:'Productos',cats:'Categorías',car:'Carrusel',fechas:'Fechas especiales',colores:'Colores'}[t];$('newProd').classList.toggle('hidden',!p);
+    ['prods','cats','car','fechas'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t));
+    $('ttl').textContent={prods:'Productos',cats:'Categorías',car:'Carrusel',fechas:'Fechas especiales'}[t];$('newProd').classList.toggle('hidden',!p);
     if(t==='cats')renderCatList();
     if(t==='fechas')cargarTema();
-    if(t==='colores')cargarColores();
     $('sub').style.display=p?'':'none';$('fab').style.display=p?'':'none';
   }));
-
-  /* ---------- colores de la página (tabla ajustes, claves color_*) ---------- */
-  const COLORES=[
-    ['color2_principal','Color de detalles','Subrayados y resaltados (elegí un color medio u oscuro)',['#E0177A','#E8322B','#2F6FE0','#1E8A4C','#7A3FD0','#141414']],
-    ['color2_inicio','Inicio','Portada con las fotos',['#F7EE3A','#FF6EB4','#6EEB8E','#7FD3FF','#FFA94D','#C7A6F2','#FFFFFF']],
-    ['color2_productos','Productos','Catálogo',['#FFFFFF','#FFF9D6','#FFE3F0','#E3FBEA','#E6F4FF','#F1E8FF']],
-    ['color2_plantillas','Plantillas','Plantillas digitales',['#6EEB8E','#F7EE3A','#FF6EB4','#7FD3FF','#FFA94D','#C7A6F2','#FFFFFF']],
-    ['color2_envios','Envíos','Envíos y consulta de costo',['#FF6EB4','#F7EE3A','#6EEB8E','#7FD3FF','#FFA94D','#C7A6F2','#FFFFFF']],
-    ['color2_contacto','Contacto','Contacto, Sobre mí y ubicación',['#C7A6F2','#F7EE3A','#FF6EB4','#6EEB8E','#7FD3FF','#FFA94D','#FFFFFF']],
-  ];
-  const colVal={};let colSel='';
-  const IR={color2_principal:'#inicio',color2_inicio:'#inicio',color2_productos:'#productos',color2_plantillas:'#plantillas',color2_envios:'#envios',color2_contacto:'#contacto'};
-  function vista(msg){const f=$('vistaFrame');if(f&&f.contentWindow)f.contentWindow.postMessage(Object.assign({pcg:'vista'},msg),location.origin)}
-  addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.pcg==='vista-lista')vista({colores:colVal})});
-  function pintarColores(){
-    $('colList').innerHTML=COLORES.map(([k,n,d,sw])=>{const v=colVal[k]||'';return `<div class="colrow${colSel===k?' sel':''}" data-row="${k}"><b>${n}</b><small>${d}</small><div class="sw" data-k="${k}">
-      <button type="button" class="def${v?'':' on'}" data-c="" title="Original">Original</button>
-      ${sw.map(c=>`<button type="button" data-c="${c}" class="${v.toLowerCase()===c.toLowerCase()?'on':''}" style="background:${c}" title="${c}" aria-label="Color ${c}"></button>`).join('')}
-      <input type="color" value="${v||sw[0]}" title="Elegir otro color" aria-label="Elegir otro color para ${n}"></div></div>`}).join('');
-  }
-  function elegir(k){if(colSel!==k){colSel=k;vista({ir:IR[k]})}}
-  $('colList').addEventListener('click',e=>{const row=e.target.closest('.colrow');if(!row)return;elegir(row.dataset.row);const b=e.target.closest('.sw button');if(b)colVal[row.dataset.row]=b.dataset.c;pintarColores();vista({colores:colVal})});
-  $('colList').addEventListener('input',e=>{if(e.target.type!=='color')return;const k=e.target.parentElement.dataset.k;elegir(k);colVal[k]=e.target.value;vista({colores:colVal})});
-  $('colList').addEventListener('change',e=>{if(e.target.type!=='color')return;pintarColores()});
-  function colMsg(t,ok){$('colMsg').textContent=t;$('colMsg').className='msg'+(ok?' ok':'')}
-  async function cargarColores(){
-    colMsg('Cargando…',true);
-    const {data,error}=await sb.from('ajustes').select('clave,valor').like('clave','color2_%');
-    if(error){colMsg('No se pudieron cargar: '+error.message);return}
-    COLORES.forEach(([k])=>colVal[k]='');data.forEach(x=>colVal[x.clave]=x.valor||'');
-    pintarColores();colMsg('');vista({colores:colVal});
-  }
-  $('colReset').addEventListener('click',()=>{COLORES.forEach(([k])=>colVal[k]='');pintarColores();vista({colores:colVal});colMsg('Tocá Guardar para aplicar los colores originales.',true)});
-  $('formColores').addEventListener('submit',async e=>{
-    e.preventDefault();$('colGuardar').disabled=true;colMsg('Guardando…',true);
-    const pr=colVal.color2_principal||'';
-    if(/^#[0-9a-f]{6}$/i.test(pr)){const n=parseInt(pr.slice(1),16);if(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255)>185){$('colGuardar').disabled=false;colMsg('El color principal es muy claro: los botones quedarían blancos sobre blanco. Elegí uno más oscuro.');return}}
-    const filas=COLORES.map(([k])=>({clave:k,valor:/^#[0-9a-f]{6}$/i.test(colVal[k]||'')?colVal[k]:''}));
-    const {error}=await sb.from('ajustes').upsert(filas,{onConflict:'clave'});
-    $('colGuardar').disabled=false;
-    if(error){colMsg('No se pudo guardar: '+error.message);return}
-    colMsg('Guardado. Recargá la página para verlo.',true);toast('Colores guardados');
-  });
 
   /* ---------- fechas especiales (tabla ajustes) ---------- */
   const FECHAS=[

@@ -1491,6 +1491,31 @@
     html.t-navidad .product-card::before { content: ""; position: absolute; left: -2px; right: -2px; top: -1px; height: 13px; z-index: 3; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0h120v6c-8 0-10 6-18 6s-8-7-16-7-10 6-20 6-10-7-20-7-12 9-22 9S12 6 0 7z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; filter: drop-shadow(0 2px 2px rgba(46,36,56,.25)); }
     html.t-navidad .whatsapp-float::after { content: ""; position: absolute; right: -6px; top: -14px; width: 32px; height: 28px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M5 26C10 10 22 1 34 7c-4 5-6 11-4 19z' fill='%23d6322f'/%3E%3Crect x='2' y='23' width='33' height='9' rx='4.5' fill='%23fff'/%3E%3Ccircle cx='35' cy='7' r='4.5' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain; transform: rotate(18deg) scaleX(-1); }
 
+
+    /* Navidad: más detalles livianos (luces, esferas colgando, acebo, nieve) */
+    html.t-navidad #navbar::after { bottom: -24px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26'%3E%3Cpath d='M0 3Q40 15 80 3T160 3' fill='none' stroke='%231d4d2f' stroke-width='2'/%3E%3Cg%3E%3Crect x='17' y='7' width='6' height='5' rx='1' fill='%232a2a2a'/%3E%3Cellipse cx='20' cy='17' rx='5' ry='7' fill='%23ff3b3b'/%3E%3Cellipse cx='18.3' cy='14.5' rx='1.4' ry='2.4' fill='%23fff' opacity='.7'/%3E%3C/g%3E%3Cg%3E%3Crect x='57' y='10' width='6' height='5' rx='1' fill='%232a2a2a'/%3E%3Cellipse cx='60' cy='20' rx='5' ry='7' fill='%23ffd23f'/%3E%3Cellipse cx='58.3' cy='17.5' rx='1.4' ry='2.4' fill='%23fff' opacity='.7'/%3E%3C/g%3E%3Cg%3E%3Crect x='97' y='7' width='6' height='5' rx='1' fill='%232a2a2a'/%3E%3Cellipse cx='100' cy='17' rx='5' ry='7' fill='%232fd27a'/%3E%3Cellipse cx='98.3' cy='14.5' rx='1.4' ry='2.4' fill='%23fff' opacity='.7'/%3E%3C/g%3E%3Cg%3E%3Crect x='137' y='10' width='6' height='5' rx='1' fill='%232a2a2a'/%3E%3Cellipse cx='140' cy='20' rx='5' ry='7' fill='%233ea6ff'/%3E%3Cellipse cx='138.3' cy='17.5' rx='1.4' ry='2.4' fill='%23fff' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 160px 26px repeat-x; animation: temaLuces 1.6s steps(2) infinite; }
+    html.t-navidad #hero { position: relative; }
+    html.t-navidad #hero::before, html.t-navidad #hero::after {
+      content: ""; position: absolute; top: 64px; z-index: 2; width: clamp(80px, 9vw, 150px); aspect-ratio: 160 / 190; pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 190'%3E%3Cpath d='M30 0V96' stroke='%23c9a227' stroke-width='1.6'/%3E%3Crect x='26' y='95' width='8' height='6' rx='1.5' fill='%23d9b44a'/%3E%3Ccircle cx='30' cy='120' r='20' fill='%23d6322f'/%3E%3Cpath d='M13 118q17 6 34 0' stroke='%23fff' stroke-opacity='.55' stroke-width='2' fill='none'/%3E%3Cellipse cx='22.0' cy='112.0' rx='4.4' ry='6.4' fill='%23fff' opacity='.6' transform='rotate(35 22.0 112.0)'/%3E%3Cpath d='M80 0V51' stroke='%23c9a227' stroke-width='1.6'/%3E%3Crect x='76' y='50' width='8' height='6' rx='1.5' fill='%23d9b44a'/%3E%3Ccircle cx='80' cy='70' r='15' fill='%23e0a92e'/%3E%3Cpath d='M68 68q12 6 24 0' stroke='%23fff' stroke-opacity='.55' stroke-width='2' fill='none'/%3E%3Cellipse cx='74.0' cy='64.0' rx='3.3' ry='4.8' fill='%23fff' opacity='.6' transform='rotate(35 74.0 64.0)'/%3E%3Cpath d='M128 0V124' stroke='%23c9a227' stroke-width='1.6'/%3E%3Crect x='124' y='123' width='8' height='6' rx='1.5' fill='%23d9b44a'/%3E%3Ccircle cx='128' cy='150' r='22' fill='%231f8f55'/%3E%3Cpath d='M109 148q19 6 38 0' stroke='%23fff' stroke-opacity='.55' stroke-width='2' fill='none'/%3E%3Cellipse cx='119.2' cy='141.2' rx='4.84' ry='7.04' fill='%23fff' opacity='.6' transform='rotate(35 119.2 141.2)'/%3E%3Cpath d='M104 0V40' stroke='%23c9a227' stroke-width='1.6'/%3E%3Cpath d='M104 38l3.5 7.5 8 1-6 5.5 1.6 8-7.1-4-7.1 4 1.6-8-6-5.5 8-1z' fill='%23ffd23f' stroke='%23c9961a' stroke-width='1'/%3E%3C/svg%3E") top / contain no-repeat; transform-origin: 50% 0; animation: temaMecer 3.6s ease-in-out infinite alternate;
+    }
+    html.t-navidad #hero::before { left: 1.2%; }
+    html.t-navidad #hero::after { right: 1.2%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 190'%3E%3Cpath d='M32 0V124' stroke='%23c9a227' stroke-width='1.6'/%3E%3Crect x='28' y='123' width='8' height='6' rx='1.5' fill='%23d9b44a'/%3E%3Ccircle cx='32' cy='150' r='22' fill='%233E8EDB'/%3E%3Cpath d='M13 148q19 6 38 0' stroke='%23fff' stroke-opacity='.55' stroke-width='2' fill='none'/%3E%3Cellipse cx='23.2' cy='141.2' rx='4.84' ry='7.04' fill='%23fff' opacity='.6' transform='rotate(35 23.2 141.2)'/%3E%3Cpath d='M84 0V69' stroke='%23c9a227' stroke-width='1.6'/%3E%3Crect x='80' y='68' width='8' height='6' rx='1.5' fill='%23d9b44a'/%3E%3Ccircle cx='84' cy='90' r='17' fill='%23d6322f'/%3E%3Cpath d='M70 88q14 6 28 0' stroke='%23fff' stroke-opacity='.55' stroke-width='2' fill='none'/%3E%3Cellipse cx='77.2' cy='83.2' rx='3.74' ry='5.44' fill='%23fff' opacity='.6' transform='rotate(35 77.2 83.2)'/%3E%3Cpath d='M132 0V101' stroke='%23c9a227' stroke-width='1.6'/%3E%3Crect x='128' y='100' width='8' height='6' rx='1.5' fill='%23d9b44a'/%3E%3Ccircle cx='132' cy='124' r='19' fill='%23e0a92e'/%3E%3Cpath d='M116 122q16 6 32 0' stroke='%23fff' stroke-opacity='.55' stroke-width='2' fill='none'/%3E%3Cellipse cx='124.4' cy='116.4' rx='4.18' ry='6.08' fill='%23fff' opacity='.6' transform='rotate(35 124.4 116.4)'/%3E%3Cpath d='M58 0V30' stroke='%23c9a227' stroke-width='1.6'/%3E%3Cpath d='M58 28l3.5 7.5 8 1-6 5.5 1.6 8-7.1-4-7.1 4 1.6-8-6-5.5 8-1z' fill='%23ffd23f' stroke='%23c9961a' stroke-width='1'/%3E%3C/svg%3E"); animation-delay: -1.8s; }
+    @keyframes temaMecer { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+    html.t-navidad .estante-titulo { position: relative; }
+    html.t-navidad .estante-titulo::after { content: ""; position: absolute; right: -22px; top: -22px; width: 52px; height: 36px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 32'%3E%3Cpath d='M22 18C16 10 8 12 2 6c1 4-2 6 0 9 3 0 4 3 3 5 5-2 11 1 17-2z' fill='%231f8f55' stroke='%230f5a33' stroke-width='1.2'/%3E%3Cpath d='M24 18c6-8 14-6 20-12-1 4 2 6 0 9-3 0-4 3-3 5-5-2-11 1-17-2z' fill='%232fa36b' stroke='%230f5a33' stroke-width='1.2'/%3E%3Ccircle cx='19' cy='21' r='4.2' fill='%23e23b3b'/%3E%3Ccircle cx='27' cy='21' r='4.2' fill='%23d6322f'/%3E%3Ccircle cx='23' cy='15' r='4.2' fill='%23ef4b4b'/%3E%3Ccircle cx='21.6' cy='13.6' r='1.2' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") center / contain no-repeat; rotate: 12deg; }
+    html.t-navidad .serv-titulo::before, html.t-navidad .promo::after { content: ""; position: absolute; top: -10px; width: 44px; height: 30px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 32'%3E%3Cpath d='M22 18C16 10 8 12 2 6c1 4-2 6 0 9 3 0 4 3 3 5 5-2 11 1 17-2z' fill='%231f8f55' stroke='%230f5a33' stroke-width='1.2'/%3E%3Cpath d='M24 18c6-8 14-6 20-12-1 4 2 6 0 9-3 0-4 3-3 5-5-2-11 1-17-2z' fill='%232fa36b' stroke='%230f5a33' stroke-width='1.2'/%3E%3Ccircle cx='19' cy='21' r='4.2' fill='%23e23b3b'/%3E%3Ccircle cx='27' cy='21' r='4.2' fill='%23d6322f'/%3E%3Ccircle cx='23' cy='15' r='4.2' fill='%23ef4b4b'/%3E%3Ccircle cx='21.6' cy='13.6' r='1.2' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") center / contain no-repeat; z-index: 3; }
+    html.t-navidad .serv-titulo::before { left: -12px; rotate: -16deg; }
+    html.t-navidad .promo::after { right: 12px; top: 8px; }
+    html.t-navidad .serv-item { position: relative; }
+    html.t-navidad .serv-item::before { content: ""; position: absolute; left: -2px; right: -2px; top: -2px; height: 11px; pointer-events: none; border-radius: 12px 12px 0 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0h120v6c-8 0-10 6-18 6s-8-7-16-7-10 6-20 6-10-7-20-7-12 9-22 9S12 6 0 7z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 1.5px 1.5px rgba(46,36,56,.25)); }
+    html.t-navidad .portada-btn { position: relative; }
+    html.t-navidad .portada-btn::after { content: ""; position: absolute; left: 8%; right: 8%; top: -.45cqw; height: .9cqw; min-height: 8px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0h120v6c-8 0-10 6-18 6s-8-7-16-7-10 6-20 6-10-7-20-7-12 9-22 9S12 6 0 7z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+    html.t-navidad .destaca { position: relative; }
+    html.t-navidad .destaca::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 16px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0h120v6c-8 0-10 6-18 6s-8-7-16-7-10 6-20 6-10-7-20-7-12 9-22 9S12 6 0 7z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 240px 100% repeat-x; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+    @media (max-width: 900px) { html.t-navidad #hero::before, html.t-navidad #hero::after { top: 96px; width: 64px; } }
+    @media (prefers-reduced-motion: reduce) { html.t-navidad #hero::before, html.t-navidad #hero::after, html.t-navidad #navbar::after { animation: none; } }
+
     /* dibujos de fondo que se trazan al bajar */
     .con-deco { position: relative; }
     .con-deco > :not(.deco-capa) { position: relative; z-index: 1; }
@@ -2653,6 +2678,10 @@
     .destaca-redes svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     @media (max-width: 700px) { .destaca { background-image: none; } .destaca-sep { display: none; } .destaca-in { gap: 14px; } .destaca-logo { width: 120px; } }
 
+    /* fondos de sección (los que estaban elegidos en el panel, ahora fijos) */
+    :root:not([data-theme="dark"]) section#productos { background: #F1E8FF; }
+    :root:not([data-theme="dark"]) section#envios, :root:not([data-theme="dark"]) section#contacto { background: #C7A6F2; }
+
     /* ── Pinceladas, puntitos y corazones a los costados (como la portada) ── */
     :root section#productos, :root section#envios, :root section#contacto { position: relative; isolation: isolate; overflow: clip; }
     :root section#productos::before, :root section#envios::before, :root section#contacto::before,
@@ -3770,7 +3799,7 @@
       medir(); addEventListener('resize', medir);
       const COL = colores || { nieve: ['#ffffff'], confeti: ['#9B7BC4', '#F472B6', '#f2b632', '#6cb2e6'], huevos: ['#f7b6c8', '#9fd6c3', '#fde2a7', '#c9b8f0', '#a8d8f0'] }[tipo];
       const sube = tipo === 'globos';
-      const R = { nieve: [5, 7.5], huevos: [5, 4], corazones: [5, 4], flores: [5, 3], globos: [9, 5] }[tipo] || [4, 4];
+      const R = { nieve: [6, 8], huevos: [5, 4], corazones: [5, 4], flores: [5, 3], globos: [9, 5] }[tipo] || [4, 4];
       const V = { nieve: [0.4, 0.9], huevos: [0.6, 0.7], corazones: [0.6, 0.7], flores: [0.5, 0.7], globos: [0.5, 0.6] }[tipo] || [1, 1.4];
       const nueva = (ini) => ({
         x: Math.random() * W, y: ini ? Math.random() * H : sube ? H + 30 : -20,
@@ -3784,8 +3813,10 @@
         const L = 64, Rr = 28, k = document.createElement('canvas');
         k.width = k.height = L;
         const g = k.getContext('2d');
-        g.translate(L / 2, L / 2); g.strokeStyle = g.fillStyle = '#fff'; g.lineCap = g.lineJoin = 'round'; g.lineWidth = 2.6;
-        g.shadowColor = 'rgba(60,40,100,.55)'; g.shadowBlur = 3;
+        g.translate(L / 2, L / 2); g.lineCap = g.lineJoin = 'round';
+        // dos pasadas: borde celeste grueso y copo blanco encima
+        [['#3E8EDB', 5.4, 4.6], ['#fff', 2.6, 3]].forEach(([col, ancho, pto]) => {
+        g.strokeStyle = g.fillStyle = col; g.lineWidth = ancho;
         const linea = (x1, y1, x2, y2) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
         for (let i = 0; i < 6; i++) {
           g.save(); g.rotate(i * Math.PI / 3);
@@ -3794,7 +3825,7 @@
             [[0.42, 0.3], [0.7, 0.22]].forEach(([d, b]) => { linea(0, -Rr * d, -Rr * b, -Rr * (d + b)); linea(0, -Rr * d, Rr * b, -Rr * (d + b)); });
           } else if (v === 1) {
             linea(0, -Rr * 0.18, 0, -Rr * 0.82); linea(-Rr * 0.16, -Rr * 0.52, Rr * 0.16, -Rr * 0.52);
-            g.beginPath(); g.arc(0, -Rr * 0.9, 3, 0, 6.28); g.fill();
+            g.beginPath(); g.arc(0, -Rr * 0.9, pto, 0, 6.28); g.fill();
           } else if (v === 2) {
             linea(0, -Rr * 0.36, 0, -Rr); linea(0, -Rr * 0.66, -Rr * 0.26, -Rr * 0.9); linea(0, -Rr * 0.66, Rr * 0.26, -Rr * 0.9);
             const a = Math.PI / 6; linea(Math.sin(a) * Rr * 0.4, -Math.cos(a) * Rr * 0.4, -Math.sin(a) * Rr * 0.4, -Math.cos(a) * Rr * 0.4);
@@ -3804,13 +3835,14 @@
           }
           g.restore();
         }
-        if (v === 1) { g.beginPath(); g.arc(0, 0, 4, 0, 6.28); g.fill(); }
+        if (v === 1) { g.beginPath(); g.arc(0, 0, pto + 1, 0, 6.28); g.fill(); }
+        });
         return k;
       });
       const ps = Array.from({ length: innerWidth < 700 ? (sube ? 10 : 30) : (sube ? 18 : 65) }, () => nueva(true));
       const forma = {
         nieve: (p) => {
-          if (p.v < 0) { ctx.fillStyle = document.documentElement.dataset.theme === 'dark' ? '#fff' : '#d9d2ea'; ctx.beginPath(); ctx.arc(0, 0, p.r * 0.35, 0, 6.28); ctx.fill(); return; }
+          if (p.v < 0) { ctx.fillStyle = document.documentElement.dataset.theme === 'dark' ? '#fff' : '#7DB8EC'; ctx.beginPath(); ctx.arc(0, 0, p.r * 0.4, 0, 6.28); ctx.fill(); return; }
           const t = p.r * 2.3; ctx.drawImage(copos[p.v], -t / 2, -t / 2, t, t);
         },
         huevos: (p) => { ctx.beginPath(); ctx.ellipse(0, 0, p.r * 0.78, p.r, 0, 0, 6.28); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.fillRect(-p.r * 0.7, -1, p.r * 1.4, 2); },
@@ -3836,49 +3868,8 @@
       cuadro();
     }
     try { aplicarTema(JSON.parse(localStorage.getItem('pcg_tema') || '{}')); } catch (e) { aplicarTema({}); }
-    // ── Colores elegidos en el panel (ajustes color_*) ──────────────────────
-    // Solo en modo claro; en modo oscuro se mantienen los colores originales.
-    function aplicarColores(aj, delServidor) {
-      const hex = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v : '';
-      // claves color2_*: las del diseño anterior (color_*) no se aplican a este
-      const SECC = { color2_inicio: '#hero', color2_productos: '#productos', color2_plantillas: '#plantillas', color2_envios: '#envios', color2_contacto: '#contacto' };
-      const L = ':root:not([data-theme="dark"]) ';
-      const oscuro = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) < 140; };
-      let css = '';
-      for (const k in SECC) {
-        const c = hex(aj[k]); if (!c) continue;
-        const sel = L + SECC[k];
-        css += `${sel}{background:${c}!important}`;
-        // fondo oscuro: títulos y textos del encabezado en claro (las tarjetas quedan igual)
-        if (oscuro(c)) css += `${sel} :is(.section-title,.section-sub,.hero-title,.hero-desc,.hero-script,.env2-info .section-sub){color:#fff!important}`;
-      }
-      const acc = hex(aj.color2_principal);
-      // un color principal muy claro deja los botones blancos sobre blanco: se ignora
-      const claro = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 185; };
-      if (acc && !claro(acc)) css += `${L}{--rose:${acc};--rose-light:color-mix(in srgb,${acc} 60%,#fff);--rose-pale:color-mix(in srgb,${acc} 18%,#fff)}`;
-      let st = document.getElementById('pcg-colores');
-      if (!st) { st = document.createElement('style'); st.id = 'pcg-colores'; document.head.appendChild(st); }
-      st.textContent = css;
-      if (delServidor) try {
-        const g = {}; for (const k in aj) if (k.startsWith('color2_')) g[k] = aj[k];
-        localStorage.setItem('pcg_colores2', JSON.stringify(g));
-      } catch (e) {}
-    }
-    // Vista previa dentro del panel (?vista=panel): modo claro, sin guardar nada, colores llegan por mensaje
-    const VISTA_PANEL = new URLSearchParams(location.search).get('vista') === 'panel';
-    if (VISTA_PANEL) {
-      document.documentElement.setAttribute('data-theme', 'light');
-      addEventListener('message', e => {
-        if (e.origin !== location.origin || !e.data || e.data.pcg !== 'vista') return;
-        if (e.data.colores) aplicarColores(e.data.colores);
-        if (e.data.ir) { const el = document.querySelector(e.data.ir); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
-      });
-      if (parent !== window) parent.postMessage({ pcg: 'vista-lista' }, location.origin);
-    } else {
-      try { aplicarColores(JSON.parse(localStorage.getItem('pcg_colores2') || '{}')); } catch (e) {}
-    }
     supaGet('ajustes?select=clave,valor')
-      .then(rows => { const aj = Object.fromEntries(rows.map(r => [r.clave, r.valor])); aplicarTema(aj, !VISTA_PANEL); if (!VISTA_PANEL) aplicarColores(aj, true); })
+      .then(rows => { const aj = Object.fromEntries(rows.map(r => [r.clave, r.valor])); aplicarTema(aj, true); })
       .catch(() => { /* sin tabla o sin conexión: queda la decoración según la fecha */ });
     // ── end fechas especiales ────────────────────────────────────────────────
 
